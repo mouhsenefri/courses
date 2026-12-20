@@ -1414,6 +1414,34 @@ dialog#modal.terms:hover{text-decoration:none;color:var(--ink)}
 .cards86{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}.cards86 section{display:flex;flex-direction:column;background:white;border-radius:16px;padding:clamp(16px,1.6vw,26px);border:1px solid #d3e1de;border-top:5px solid #00776c}.cards86 section:nth-child(2){border-top-color:#346592}.cards86 section:last-child{border-top-color:#bf572e}
 .cards86 small{font:bold 14px system-ui;color:#007368}.cards86 h2,#dl85 .cards86 h2{font:bold clamp(20px,1.7vw,27px)/1.15 system-ui;margin:13px 0}.cards86 p{flex:1}.cards86 b{font:600 15px/1.45 system-ui;margin-top:16px;padding-top:12px;border-top:1px solid #d8e4e0}.compare86 details{background:#e2f2ee;padding:14px;border-radius:11px;font:600 16px/1.45 system-ui}.compare86 summary{cursor:pointer;color:#00655d}.actions86{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 @media(max-width:840px){.tour86,.cards86{display:flex;flex-direction:column;gap:12px}.tour86>*{width:100%}.player86 video{max-height:none}.intro86 p,.compare86 p{font-size:16px}.cards86 section{width:100%;box-sizing:border-box}}
+</style><style>#page.open86:has(.tour87){padding:clamp(12px,2.2vw,40px);background:#f5f8f6}
+.tour87{max-width:1420px;margin:auto;color:#102d35;font:16px/1.35 system-ui}
+.tour87 .head87,.tour87 .list87,.tour87 .meta87{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tour87 .head87{margin:0 0 20px;flex-wrap:wrap}.tour87 .head87 small{color:#00766a;font-size:12px;letter-spacing:.14em;font-weight:750}
+#page .tour87 h1{margin:.15em 0 0;font:bold clamp(27px,2.8vw,42px)/1.08 system-ui;letter-spacing:-.045em}
+.tour87 .go87{background:#00766a;color:white;border-radius:12px;padding:13px 19px;font-weight:650;font-size:15px;height:auto}
+.stage87{display:grid;grid-template-columns:minmax(0,1fr) minmax(322px,28%);gap:20px;align-items:start}
+.screen87{overflow:hidden;border-radius:18px;background:#071d28;color:white;box-shadow:0 12px 32px #18333318}
+#page .screen87 video{position:static;display:block;width:100%;height:auto;max-height:69vh;aspect-ratio:16/9;object-fit:contain;background:#040f17}
+.rail87{height:3px;background:#173d44}.rail87 i{display:block;height:100%;background:#6fe7c8;transform-origin:left;transition:transform .25s linear}
+.tour87 .meta87{padding:11px 18px;font-size:13px;flex-wrap:wrap;color:#9ce8d8}.meta87 span{margin-right:auto}.meta87 a,.meta87 button{background:none;color:white;font:600 13px system-ui;padding:6px;text-decoration:none;height:auto}
+.tour87 aside{background:#fff;border:1px solid #d6e4de;overflow:hidden;border-radius:18px}
+.tour87 .list87{padding:15px 16px}.list87 span,.tour87 time{color:#536d71;font:600 13px ui-monospace,monospace}
+.tour87 [data-cue87]{border-radius:0;background:white;border:0;border-top:1px solid #ebf1ee;padding:clamp(9px,1.4vh,17px) 12px;display:grid;grid-template-columns:32px 1fr auto;gap:10px;align-items:center;width:100%;height:auto;text-align:left;white-space:normal;color:#122e36;font:15px/1.3 system-ui;transition:background .22s}
+.tour87 [data-cue87] small{display:block;color:#506b6f;margin-top:4px;font:13px/1.3 system-ui}
+.tour87 [data-cue87]:hover{background:#f0f7f4}.tour87 [aria-current=true]{background:#e2f5ef;box-shadow:inset 4px 0 #00766a}.index87{border-radius:50%;display:grid;place-items:center;width:32px;height:32px;background:#edf3f1;color:#315054;font-size:13px;font-weight:700}
+.tour87 [aria-current=true] .index87{color:white;background:#007569}.playing87 [aria-current=true] .index87{animation:ripple87 2s infinite}.hint87{color:#50666a;font:14px/1.5 system-ui;margin:14px 0}
+.wide87 .stage87{display:block}.wide87 aside{display:none}#page .wide87 video{max-height:76vh}
+@keyframes ripple87{0%{box-shadow:0 0 0 0 #00827355}85%,100%{box-shadow:0 0 0 8px #00827300}}
+@keyframes reveal87{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){.tour87,.cards86 section,.reel81 video,.reel81 canvas,#dl85 .body85{animation:reveal87 .38s ease-out both}.cards86 section:nth-child(2){animation-delay:.09s}.cards86 section:nth-child(3){animation-delay:.18s}#tiles .topic81{transition:transform .2s,box-shadow .2s}#tiles .topic81:hover{transform:translateY(-3px)}}
+@media(max-width:930px){.stage87{display:flex;flex-direction:column;gap:14px}.stage87>*{width:100%;box-sizing:border-box}.tour87 .meta87{padding:10px 12px;gap:6px}.tour87 .head87{margin-bottom:12px}.tour87 .go87{font-size:14px;padding:10px 12px}.tour87 .meta87 span{flex:1 0 100%}.tour87 .meta87 button{padding-left:0}.tour87 [data-cue87]{padding:12px}.tour87 .screen87{border-radius:13px}}
+@media(prefers-reduced-motion:reduce){.playing87 [aria-current=true] .index87{animation:none}}
+
+.reel81 canvas{display:block;width:100%;height:100%}
+.reel81 .motion87{position:absolute;bottom:.8rem;left:44%;border:1px solid #ffffff60;background:#0b2a36;color:white;z-index:3;width:34px;height:34px;justify-content:center;border-radius:50%;padding:0;font-size:14px}
+@media(max-width:650px){.reel81 .motion87{left:47%;width:29px;height:29px;bottom:10px}.reel81 .reelCaption81{font-size:13px;padding-inline:9px}}
+#engRoom #film84 svg{display:block;width:100%;max-height:42vh}
 </style></head>
 <body><script>window.__hubHash=location.hash;addEventListener('keydown',function(e){if(window.__v42key)window.__v42key(e)},true)</script>
 <header>
@@ -3254,7 +3282,7 @@ function paperExplanation(s,v){
 
 // Source order follows the two numbered frames per PDF page, not the older internal lesson footers.
 const coursePath=[null,...`
-How to use ML Studio|Watch the application tour to explore lessons, labs and practice.|Open https://mouhsenefri.github.io/courses/#course-1 for the video. Select a topic to jump to that section.|How can you revisit a lesson?|Open Core library and select the lesson by title or number.
+How to use ML Studio|Watch the six-chapter video guide to explore lessons, labs and practice.|Open https://mouhsenefri.github.io/courses/#course-1 for the video. Select a topic to jump to that section.|How can you revisit a lesson?|Open Core library and select the lesson by title or number.
 ML, deep learning & LLMs|Machine learning learns patterns from data. Deep learning uses neural networks with multiple layers. Modern large language models use deep learning for language.|Compare a failure predictor using sensor readings, a crack detector using photos and a maintenance report summarizer.|Is every deep learning model a language model?|No. An image classifier can use deep learning without modeling language.
 Turing’s question|In 1950 Alan Turing proposed judging a machine by an observable task. The imitation game uses written conversation.|A judge exchanges messages and tries to tell a human from a machine. The judgment is the observable outcome.|What does a successful performance demonstrate?|It shows how convincing the responses were under those conditions. Other abilities need their own tests.
 Deep Blue and Kasparov|In chess, the program can search possible moves, evaluate the resulting positions and select a strong continuation.|Read the match results in order. Kasparov won in 1996. Deep Blue won the 1997 rematch.|What makes chess suitable for search?|Each position has legal moves, known rules and a clear outcome. A program can compare the consequences of alternative moves.
@@ -4085,14 +4113,32 @@ function compare86(){
  ['03','Large language models','Summarize a repair','A Transformer trained on large amounts of text generates a summary token by token. Check its claims against the report.','Technician’s notes','Draft summary']
  ].map(([n,name,task,desc,x,y])=>'<section><small>'+n+' · '+name+'</small><h2>'+task+'</h2><p>'+desc+'</p><b>'+x+' → '+y+'</b></section>').join('')+'</div><details><summary>Is every deep learning model an LLM?</summary><p>No. A network that classifies cracks in images uses deep learning without being a language model. Choose the method that fits your data and the output you need.</p></details></div>'
 }
+function tour87(){
+ const topics=[[0,'Explore ML Studio','Home, course map and library'],[45.6,'Work through a lesson','Answers, notes and calculations'],[87,'Meet the neural network','Part 6 and its ten lessons'],[106.5,'Train in the lab','Layers, boundaries and validation'],[170.3,'Practice and review','Challenges, glossary and progress'],[220.6,'Learn on any device','Laptop and phone access']];
+ const time=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
+ const file='assets/video/ML-Studio-Tour.mp4';
+ page.innerHTML='<div class="tour87"><div class="head87"><div><small>ML STUDIO &nbsp; / &nbsp; VIDEO GUIDE</small><h1>How to use ML Studio</h1></div><button class="go87" data-src="2">Continue to the course →</button></div><div class="stage87"><div class="screen87"><video playsinline controls preload="metadata" aria-label="ML Studio tour with English narration and on-screen subtitles" poster="assets/video/tour87.jpg" src="'+file+'"></video><div class="rail87"><i></i></div><div class="meta87"><span id="now87"></span><button id="size87" aria-pressed="false">Theater view</button><a href="'+file+'" target="_blank" rel="noopener">Open MP4 ↗</a></div></div><aside><div class="list87"><b>In this video</b><span>04:20</span></div>'+topics.map(([s,t,d],i)=>'<button data-cue87="'+i+'"><span class="index87">0'+(i+1)+'</span><span><b>'+t+'</b><small>'+d+'</small></span><time>'+time(s)+'</time></button>').join('')+'</aside></div><p class="hint87">Choose a chapter to play from that point. Use the video controls for speed, sound and full screen.</p></div>';
+ const video=page.querySelector('video'),box=page.querySelector('.tour87'),btns=[...box.querySelectorAll('[data-cue87]')],meter=box.querySelector('.rail87 i'),caption=box.querySelector('#now87'),wide=box.querySelector('#size87');
+ let current=-1;
+ function update(){
+ let at=topics.reduce((a,[s],j)=>video.currentTime>=s?j:a,0);
+ if(current!==at){current=at;btns.forEach((b,j)=>b.setAttribute('aria-current',String(j===at)));caption.textContent='0'+(at+1)+' / 06   ·   '+topics[at][1]}
+ meter.style.transform='scaleX('+video.currentTime/(video.duration||260.32)+')';box.classList.toggle('playing87',!video.paused)
+ }
+ btns.forEach((b,j)=>b.onclick=()=>{video.currentTime=topics[j][0];video.play().catch(()=>{});video.scrollIntoView({block:'nearest'});update()});
+ ['timeupdate','play','pause','loadedmetadata','seeked'].forEach(e=>video.addEventListener(e,update));update();
+ wide.onclick=()=>{let on=box.classList.toggle('wide87');wide.setAttribute('aria-pressed',String(on));wide.textContent=on?'Show chapters':'Theater view';video.scrollIntoView({block:'nearest'})};
+ video.onended=()=>{caption.textContent='Tour complete';box.querySelector('.go87').focus({preventScroll:true})};
+ video.onerror=()=>{box.querySelector('.hint87').textContent='If the player cannot load the video, select Open MP4 to view it directly.'};
+}
 function opening86(i){
  page.className='open86';page.scrollTop=0;
- page.innerHTML=i===1?'<div class="tour86"><div class="intro86"><p class="k86">Getting started · 3 min 56 sec</p><h1>How to use ML Studio</h1><p>Follow the video or jump to a topic. The tour shows an earlier layout. Use <b>Core library</b> for the original lessons and <b>Part 6</b> for deep learning.</p></div><div class="player86"><video controls playsinline preload="metadata" aria-label="ML Studio video tutorial with English subtitles" poster="assets/video/guide.jpg" src="assets/video/guide.mp4"></video><a href="assets/video/guide.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a></div><div class="jump86">'+[[0,'Home and navigation'],[35,'Answer a question'],[71,'Find a lesson'],[88,'Try a neural network lab'],[137,'Practice and review'],[180,'Glossary and progress'],[208,'Study on your phone']].map(([sec,name])=>'<button data-time86="'+sec+'"><b>'+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+'</b>'+name+'</button>').join('')+'<button class="go86" data-src="2">Continue to ML, DL &amp; LLMs →</button></div></div>':'<div class="wrap86">'+compare86()+'<div class="actions86"><button data-src="3" class="go86">Continue to AI history →</button><button data-dl="1">Start neural networks ↗</button></div></div>';
- if(i===1){
- let video=page.querySelector('video');
- page.querySelectorAll('[data-time86]').forEach(b=>b.onclick=()=>{video.currentTime=+b.dataset.time86;video.play().catch(()=>{});video.scrollIntoView({block:'nearest'})});
- video.onended=()=>page.querySelector('.go86')?.focus({preventScroll:true});
- }
+ if(i===1){tour87();return}page.innerHTML='<div class="wrap86">'+compare86()+'<div class="actions86"><button data-src="3" class="go86">Continue to AI history →</button><button data-dl="1">Start neural networks ↗</button></div></div>';
+
+
+
+
+
 }
 function renderCourse28(){
  if(orig===1||orig===2){opening86(orig);return}
@@ -5247,7 +5293,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 // ML Studio · Learning resources and course controls
 (function(){
 "use strict";
-const VERSION='V85', TOTAL=122;
+const VERSION='V87', TOTAL=122;
 
 
 
@@ -6374,6 +6420,43 @@ function chapterCards81(){
 
 let homeMedia81='nn';
 const movies81={nn:['Neural networks','ann'],kmeans:['Finding groups','kmeans'],linreg:['Fitting a line','multiple']};
+function flow87(target){
+ target.innerHTML='<canvas role="img" aria-label="Neural network. Signals travel from three inputs through two hidden layers to two outputs."></canvas><button class="motion87" aria-label="Pause network animation">Ⅱ</button><div class="reelCaption81"><span>Neural networks</span><button data-studio="ann">'+icon('flask')+'Open lab</button></div>';
+ const canvas=target.querySelector('canvas'),ctx=canvas.getContext('2d'),toggle=target.querySelector('button');
+ let active=true,prev=0,clock=0,raf;
+ function paint(now){
+ if(!canvas.isConnected)return;
+ if(active)raf=requestAnimationFrame(paint);
+ if(prev&&now-prev<30&&active)return;
+ if(prev&&active)clock+=Math.min(90,now-prev)/1000;prev=now;
+ const w=target.clientWidth,h=target.clientHeight,dpr=Math.min(2,window.devicePixelRatio||1);if(!w||!h)return;
+ if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ let bg=ctx.createRadialGradient(w*.52,h*.4,0,w*.52,h*.4,w*.65);bg.addColorStop(0,'#15454a');bg.addColorStop(1,'#061b29');ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ function dot(x,y,r,c){ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
+ for(let x=12;x<w;x+=20)for(let y=12;y<h;y+=20)dot(x,y,.75,'#8cebdc30');
+ let scale=Math.min(w/640,h/290),r=Math.max(4,9*scale),mid=(h-25)*.5,span=h-115;
+ let layers=[3,5,4,2].map((count,l)=>Array.from({length:count},(_,j)=>[w*(.135+.243*l),mid+(j-(count-1)/2)*span/4]));
+ let phase=(clock%4.8)/1.2;
+ layers.forEach((points,k)=>{
+ if(!k)return;
+ layers[k-1].forEach(([x,y],i)=>points.forEach(([u,v],j)=>{
+ let t=phase-k+1-(j+i)*.028;
+ ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(u,v);ctx.lineWidth=1;ctx.strokeStyle=t>0&&t<1?'#8ef5de75':'#96cec338';ctx.stroke();
+ if(t>=0&&t<=1){let f=t*t*(3-2*t),px=x+(u-x)*f,py=y+(v-y)*f;dot(px,py,r*.75,'#7cf9ce21');dot(px,py,r*.31,'#dbfff1')}
+ }))
+ });
+ layers.forEach((points,k)=>{
+ ctx.fillStyle='#d8f4f0';ctx.font='600 '+Math.max(10,Math.min(14,w*.022))+'px system-ui';ctx.textAlign='center';ctx.fillText(['Input','Hidden 1','Hidden 2','Output'][k],points[0][0],23);
+ points.forEach(([x,y],j)=>{
+ let pulse=Math.exp(-Math.pow((phase-k-j*.028)*4,2)),c=k===3?'#ff9c70':'#65e1bf';
+ dot(x,y,r*(1.75+pulse*1.4),k===3?'#ff966421':'#61eece22');dot(x,y,r*(1+pulse*.35),c);dot(x,y,r*.68,'#0a303d');dot(x,y,r*(.34+pulse*.4),pulse>.45?'white':c)
+ })
+ })
+ }
+ toggle.onclick=()=>{active=!active;toggle.textContent=active?'Ⅱ':'▶';toggle.setAttribute('aria-label',(active?'Pause':'Resume')+' network animation');if(active){prev=0;raf=requestAnimationFrame(paint)}else cancelAnimationFrame(raf)};
+ raf=requestAnimationFrame(paint)
+}
 function feature81(type){
  let target=page.querySelector('.reel81');if(!target)return;
  homeMedia81=type;
@@ -6399,6 +6482,7 @@ function feature81(type){
    requestAnimationFrame(animate);
    return;
  }
+ if(type==='nn'){flow87(target);return}
  let [name,id]=movies81[type];
  target.innerHTML='<video autoplay muted loop playsinline preload="auto" aria-label="'+name+'" poster="assets/video/'+type+'.jpg" src="assets/video/'+type+'.mp4"></video><div class="reelCaption81"><span>'+name+'</span><button data-studio="'+id+'">'+icon('flask')+'Open lab</button></div>';
  const video=target.querySelector('video');
@@ -8321,16 +8405,55 @@ const clips=[
 let clip=-1,paused=false,phase=0;
 function watch(){
  if(clip<0)clip=[0,1,2,3,5,7,8,9,11][ch];let c=clips[clip];paused=false;phase=0;
- return row('<select id="clip84" aria-label="Choose a mini lesson">'+clips.map((t,i)=>'<option value="'+i+'" '+(clip===i?'selected':'')+'>Slide '+t[0]+' · '+t[1]+'</option>').join('')+'</select>'+btn('motion','Pause')+btn('voice','Listen')+btn('mute','Stop voice'))+box('<h2>'+c[2]+'</h2><div id="film84" aria-hidden="true"></div><p>'+c[4].split('|').join(' → ')+'</p><p class="prev84">'+c[3]+'</p>'+lesson(c[0]))}
+ return row('<select id="clip84" aria-label="Choose a mini lesson">'+clips.map((t,i)=>'<option value="'+i+'" '+(clip===i?'selected':'')+'>Slide '+t[0]+' · '+t[1]+'</option>').join('')+'</select>'+btn('motion','Pause')+btn('voice','Listen')+btn('mute','Stop voice'))+box('<h2>'+c[2]+'</h2><div id="film84" aria-hidden="true"></div><p>'+c[4].split('|').map((s,j)=>'<span style="display:block;margin:.35em 0">'+(j+1)+' · '+safe(s)+'</span>').join('')+'</p><p class="prev84">'+c[3]+'</p>'+lesson(c[0]))}
+function draw87(film,lines,i,t){
+ const ink='#d9fcf2',aqua='#63e4c3',orange='#ff9f72';
+ let body='',f=t*t*(3-2*t);
+ function dot(x,y,r,c=aqua){body+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'}
+ function line(x,y,u,v,c='#417078',w=2){body+='<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-linecap="round"/>'}
+ function label(x,y,s,c=ink,z=20){body+='<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+c+'" font-size="'+z+'" font-weight="600">'+safe(s)+'</text>'}
+ if(clip===5||clip===8){
+ for(let k=0;k<2;k++){
+ let x=213+270*k,y=138-k*48;
+ if(clip===5){
+ for(let j=0;j<15;j++){let px=x+68*Math.cos(j*4.2)*(1-j/25),py=y+44*Math.sin(j*2.3);if(i>0)line(px,py,x+(k?55:-55)*(i===2?1-f:1),y,'#35616a');dot(px,py,5,i===0?ink:k?aqua:orange)}
+ label(x+(k?55:-55)*(i===2?1-f:1),y+9,'✚','white',30)
+ }else{
+ let v=[1,2,3,4,3.5,5],p=[0,0,0,1,0,1];for(let j=k*3;j<k*3+3;j++)dot(70+v[j]*95,152-p[j]*70,11,p[j]?orange:aqua)
+ }}
+ if(clip===8){let x=70+[2,3.333,4.8][i]*95;line(x,47,x,183,ink,3);dot(x,47+136*f,6,ink)}
+ }else if([6,7,9].includes(clip)){
+ line(115,182,573,182);line(115,182,115,40);
+ if(clip===7){let pts=[[100,300],[95,285],[90,270],[80,240],[80,235],[70,200],[70,205],[60,180]];
+ let slope=i===2?3-.52375*f:3;
+ for(let [x,y] of pts)dot(135+(x-60)*10,180-(y-135)*.78,6);
+ line(135,180-(slope*60-134)*.78,535,180-(slope*100-134)*.78,orange,4)
+ }else{let pts=clip===9?[1,0,1,0]:[-.5,.4,.7,-.2,-.7,.2,.6,-.5];
+ line(140,165,550,55,aqua,3);pts.forEach((e,j)=>{let x=140+j*410/(pts.length-1),y=165-(x-140)*110/410;if(i>0)line(x,y,x,y-e*23*(i===1?f:1),orange,4);dot(x,y-e*23,7,ink)})}
+ }else if(clip===11){
+ line(105,110,580,110);let z=x=>175-130/(1+Math.exp(-x));for(let j=-100;j<100;j++)line(345+j*2.1,z(j/20),345+(j+1)*2.1,z((j+1)/20),aqua,4);
+ let x=-5+10*f;dot(345+x*42,z(x),9,orange);label(540,160,'p = '+(1/(1+Math.exp(-x))).toFixed(2))
+ }else if(clip===4||clip===10||clip===3){
+ let v=clip===4?[.99,.99,0]:clip===10?[.85,.85,85/90]:[1,4/22,4/22],s=clip===4?['Normal','Accuracy','Recall']:clip===10?['85 of 100','Precision','Recall']:['Range','Offset / range','Scaled age'];
+ v.forEach((p,j)=>{let y=62+j*55;label(137,y+5,s[j],j===i?ink:'#93b7b6',18);line(236,y,598,y,'#244e55',16);if(j<=i&&p)line(236,y,236+362*p*(i===j?f:1),y,j===i?orange:aqua,15);if(!p&&j===i)dot(236,y,7,orange)})
+ }else{
+ let names=[['Input','Predict','Check'],['Collect','Prepare','Evaluate'],['Sensors','Estimate','Assay']][clip];
+ for(let j=0;j<2;j++){let x=135+210*j;line(x,96,x+210,96);dot(x+210*((t+j*.5)%1),6+90,6,orange)}
+ names.forEach((s,j)=>{let x=135+210*j;dot(x,96,33,j===i?aqua:'#315a65');dot(x,96,27,'#10313c');label(x,104,String(j+1));label(x,164,s,j===i?aqua:ink,23)})
+ }
+ label(350,237,lines[i],ink,Math.min(30,990/lines[i].length));
+ for(let j=0;j<3;j++){let x=38+212*j;line(x,269,x+194,269,'#38606b',5);if(j<=i)line(x,269,x+194*(j<i?1:t),269,aqua,5)}
+ film.innerHTML='<svg viewBox="0 0 700 294" style="display:block;width:100%;background:#0a2733;border-radius:17px;font-family:system-ui">'+body+'</svg>'
+}
 function animate(){
- let prev=performance.now();
+ let prev=performance.now(),painted=false;
  function tick(now){
  if(!el('film84')||!room.open)return;
- if(!paused)phase=(phase+Math.min(now-prev,120))%12000;prev=now;
+ if((paused&&painted)||now-prev<32){if(paused)prev=now;frame=requestAnimationFrame(tick);return}painted=true; if(!paused)phase=(phase+Math.min(now-prev,120))%12000;prev=now;
  let i=Math.floor(phase/4000),t=phase/4000-i;
  let lines=clips[clip][4].split('|');
- let mentor='<g transform="translate(607 '+(111+3*Math.sin(phase/650))+')"><path fill="#7197a5" d="M-60 80V55Q-58 28 0 28T60 55V80Z"/><path fill="#f2f7fa" d="M-53 80V53L-23 38L0 69L23 38L53 53V80Z"/><rect x="-18" y="12" width="36" height="32" rx="8" fill="#8fbac4"/><g transform="rotate('+(-6+3*Math.sin(phase/1100))+')"><path fill="#deebef" d="M-42-43Q-41-72-4-72T34-45V2L16 23H-25L-42 1Z"/><rect x="-44" y="-45" width="73" height="40" rx="13" fill="#1b4655"/><path stroke="#75ffe1" stroke-linecap="round" stroke-width="'+(phase%3100<140?1:6)+'" d="M-31-25h10M1-25h10"/><circle cx="34" cy="-18" r="10" fill="#75dac8"/><rect x="-21" y="6" width="27" height="'+(speaking?3+4*Math.abs(Math.sin(phase/90)):3)+'" rx="2" fill="#254255"/></g></g>';
- el('film84').innerHTML='<svg viewBox="0 0 700 235"><rect width="700" height="235" rx="18" fill="#102f39"/>'+mentor+lines.map((l,j)=>'<circle cx="42" cy="'+(48+j*65)+'" r="17" fill="'+(j===i?'#6de4ca':'#b4c9cf')+'"/><text x="42" y="'+(54+j*65)+'" text-anchor="middle" fill="#123640" font-size="18">'+(j+1)+'</text><text x="80" y="'+(56+j*65)+'" font-size="'+Math.min(23,775/l.length)+'" fill="'+(i===j?'#70efd0':'white')+'">'+safe(l)+'</text>').join('')+'<rect x="25" y="213" width="'+650*(i+t)/3+'" height="4" fill="#6de4ca"/></svg>';
+
+ draw87(el('film84'),lines,i,t);
  frame=requestAnimationFrame(tick)
  }frame=requestAnimationFrame(tick)
 }

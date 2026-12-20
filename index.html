@@ -1458,7 +1458,7 @@ function heat(rows,names){
  names.forEach((t,i)=>{b+=tx(x+w*(i+.5),77,t,19,ink,600)+tx(x-17,y+h*(i+.5)+6,t,19,ink,600,'end');rows[i].forEach((v,j)=>{let a=x+w*j,d=y+h*i,q=i===j,k=v/max(1,sum(rows[i])),dark=k>.59;b+=rect(a+2,d,w-5,h-5,dark?(q?teal:'#b64025'):v?(q?pale:peach):'#f2f5f4',10)+tx(a+w/2,d+h/2+(n===2?1:9),v,32,dark?'white':q?teal:v?'#9b341e':muted,700);if(n===2)b+=tx(a+w/2,d+h/2+31,[['True positive','False negative'],['False positive','True negative']][i][j],17,dark?'white':ink,500)})});return b
 }
 const R=(key,name,lo,hi,step,val,fmt=null)=>({key,name,lo,hi,step,val,fmt}),choice=(key,name,items,val=0)=>({key,name,items,val}),act=(name,fn,primary=false)=>({name,fn,primary}),run=(n=12,ms=520)=>({run:n,ms}),view=(picture,...metrics)=>({picture,metrics});
-const chapters=['Foundations','Data pipeline','Industrial AI','Data preparation','Learning strategies','Regression & optimization','Classification','Neural networks · beyond Part 1','Practice & review'];
+const chapters=['Foundations','Data pipeline','Industrial AI','Data preparation','Learning strategies','Regression & optimization','Classification','Neural networks · Part 6','Practice & review'];
 const pages=[];let ch=0;
 function add(ref,title,lead,math,q,a,lab,controls,render,route=''){
  pages.push({ch,ref,title,lead,math,q,a,lab,controls,render,route,values:Object.fromEntries(controls.filter(v=>v.key).map(v=>[v.key,v.val])),answer:false});
@@ -2811,7 +2811,7 @@ function guidedStudio(s){
  {id:'ann',hash:'ann18-train',title:'07 · Neural network depth',task:'Choose binary circle classification. Train a network with zero hidden layers (A), then one or more hidden layers (B). Keep other settings and epoch count the same.',hint:'Use the same seed, training duration and optimizer.',change:'H',check:(a,b)=>a.cfg.task==='binary'&&a.cfg.dataset==='circle'&&Array.isArray(a.cfg.H)&&Array.isArray(b.cfg.H)&&a.cfg.H.length===0&&b.cfg.H.length>0&&a.epoch===b.epoch,why:'Same binary circle experiment and epochs; zero → hidden layers'},
  {id:'project',hash:'project19-4',title:'08 · Engineering model selection',task:'Train all four models on Building energy (A). Change only tree maximum depth and retrain (B). Compare validation MSE across models.',hint:'Use the same dataset, features and preprocessing.',change:'depth',check:(a,b)=>a.dataset==='Building energy'&&b.dataset==='Building energy'&&a.cfg.depth!==b.cfg.depth&&a.signature===b.signature,why:'Same building data and preparation; different tree depth'}];
 const catalog={
- ann:['Neural networks','Train, evaluate and export a network · beyond Part 1',7],
+ ann:['Neural networks','Train, evaluate and export a network · Part 6',7],
  kmeans:['K-means clustering','Centroids, inertia and silhouette',4],
  multiple:['Multiple regression','Least squares, gradients and ridge',5],
  poly:['Polynomial regression','Degree, noise and overfitting',5],
@@ -2821,8 +2821,8 @@ const catalog={
  prep:['Data preparation','11 examples from audit to validation',1],
  project:['Engineering projects','Six datasets or your own CSV',8],
  iris:['Iris classification','Compare four models on petal data',8],
- forward:['Forward propagation','Follow signals and weights · beyond Part 1',7],
- keras:['Keras in Python','Build a model and export the script · beyond Part 1',7],
+ forward:['Forward propagation','Follow signals and weights · Part 6',7],
+ keras:['Keras in Python','Build a model and export the script · Part 6',7],
  linear:['Linear regression','Fit the slope and assess residuals',0],
  bandit:['Reinforcement learning','Explore a three-action bandit',4],
  scale:['Feature scaling','Min–max and standardization',3],
@@ -3239,8 +3239,8 @@ function paperExplanation(s,v){
 
 // Source order follows the two numbered frames per PDF page, not the older internal lesson footers.
 const coursePath=[null,...`
-AI & machine learning|The course starts with a question about intelligence and ends with a model comparison on Iris flowers.|Follow five parts, four worked exercises and the recap. Each example includes a visual and a question.|What should a prediction project specify first?|Name the input, the desired output and how you will judge success on new examples.
-The course roadmap|First decide what to predict. Then prepare the data and choose a learning method.|Regression predicts a number. Classification selects a category. The exercises bring both tasks together.|Which parts cover the two prediction tasks?|Part 4 develops regression. Part 5 uses the same idea of a score to make classification decisions.
+AI & machine learning|How can a machine learn from examples? Start with a task, prepare the data and compare models on new cases.|Follow six parts from the first prediction to a trained neural network. Use the worked exercises to check your reasoning.|What should a prediction project specify first?|Name the input, the desired output and how you will judge success on new examples.
+The course roadmap|Define the task, prepare the data and choose a learning method. Then compare ways to make a prediction.|Regression predicts a number. Classification selects a category. In Part 6, neural networks learn features for either task.|Which parts introduce the two prediction tasks, and how does deep learning connect them?|Part 4 covers regression and Part 5 covers classification. Part 6 uses a linear output for a numerical target or a sigmoid output for a binary label.
 Turing’s question|In 1950 Alan Turing proposed judging a machine by an observable task. The imitation game uses written conversation.|A judge exchanges messages and tries to tell a human from a machine. The judgment is the observable outcome.|What does a successful performance demonstrate?|It shows how convincing the responses were under those conditions. Other abilities need their own tests.
 Deep Blue and Kasparov|In chess, the program can search possible moves, evaluate the resulting positions and select a strong continuation.|Read the match results in order. Kasparov won in 1996. Deep Blue won the 1997 rematch.|What makes chess suitable for search?|Each position has legal moves, known rules and a clear outcome. A program can compare the consequences of alternative moves.
 From brain to model|The biological analogy helps us remember the parts of an artificial neuron. Signals arrive, combine and produce an output.|Follow the inputs through their weights. Add a bias and apply an activation to turn the combined signal into a response.|What does a larger weight do?|It amplifies the contribution of that input. Whether the combined score rises or falls also depends on the input’s sign.
@@ -3369,7 +3369,7 @@ if(coursePath.length!==123||coursePath.slice(1).some(a=>a.length!==5))throw Erro
 coursePath.forEach((a,i)=>{if(i)pack.labels[i]=a[0]});
 
 function helpKey(){if(networkOpen||isLecture())explainAction();else{if(walk27){walk27=null}focus=false;expanded28.has(orig)?expanded28.delete(orig):expanded28.add(orig);render()}}
-const segments=[[1,'Introduction'],[17,'Data preprocessing'],[55,'ML fundamentals'],[65,'Linear regression'],[92,'Classification'],[108,'Exercises & solutions'],[116,'Recap & Iris']];
+const segments=[[1,'Introduction'],[17,'Data preprocessing'],[55,'ML fundamentals'],[65,'Linear regression'],[92,'Classification'],[108,'Exercises & solutions'],[116,'Core recap']];
 const tag27=i=>segments.filter(g=>i>=g[0]).at(-1)[1];
 const links27={3:1,4:1,5:36,6:2,7:2,10:2,12:3,13:3,14:4,15:5,16:3,18:6,19:6,20:7,24:10,25:33,31:9,33:10,34:11,35:11,36:12,37:13,38:14,39:14,40:13,41:16,42:15,43:15,44:17,45:19,46:18,47:19,48:17,49:19,50:20,51:20,52:6,53:6,54:8,55:6,57:3,58:3,59:21,60:24,61:4,62:22,63:5,64:23,65:24,66:24,67:24,68:2,69:24,70:24,71:24,72:24,73:24,74:24,75:24,76:2,77:25,78:25,80:27,81:27,82:27,83:28,84:28,85:29,86:29,87:29,88:29,89:29,90:16,91:30,92:31,93:32,94:31,95:31,96:32,97:37,98:32,100:32,101:32,102:32,103:32,104:34,105:35,107:41,108:11,109:12,110:44,111:44,112:45,113:45,114:46,115:46,117:3,118:16,119:22,120:45,121:35,122:53};
 const presets27={43:{x:32},50:{n:1,w:1},53:{tr:60,va:20},73:{b:4,w:.5},74:{b:4.85,w:.491},75:{b:4.85,w:.491},78:{last:75},86:{rate:.002,step:0},87:{rate:.002,step:1},88:{rate:.002,step:1},89:{rate:.002,step:2},95:{fp:180,fn:10},97:{x:0},100:{b:-3,w:1.5,t:.5},101:{b:-5,w:1.5,t:.5},102:{b:-6,w:1.25,t:.5},103:{b:-6,w:1.25,t:.5}};
@@ -3581,7 +3581,11 @@ function showcase28(){
   for(let j=0;j<88;j++){let x=r()*5.7-2.85,y=r()*3.7-1.85,k=+(y<.35*x+.72*Math.sin(1.65*x)+(r()-.5)*.28);a+=Number(k===+(y<fn(x)));b+=marker(X(x),Y(y),k,5.9)}
   return s28(g.draw(b),'The dark line makes a decision for every point. Bend it and count how many of the 88 fixed examples lie on their class’s side.',['Correct',a+' / 88'],['Accuracy',pct(a/88,1)])
  },[['bend','Boundary curvature',0,1.8,.05,.65]],'logistic');
- story(2,'Five parts of the course',[['Introduction','Define the task','target','What do we need to predict?'],['Prepare data','Clean and scale','table','Which measurements can the model use?'],['ML basics','Choose a method','tree','Do we have labels, groups or rewards?'],['Regression','Predict a value','curve','How large is each numerical error?'],['Classification','Predict a class','chart','Which type of mistake matters most?']]);
+scene(2,'Six parts of the course',({st})=>{
+ const items=[['Introduction','Define the task','target','What needs to be predicted?'],['Prepare data','Clean and scale','table','Which inputs will be available?'],['ML basics','Choose a method','tree','What feedback can we learn from?'],['Regression','Predict a value','curve','How large is the prediction error?'],['Classification','Predict a class','chart','Which mistakes cost the most?'],['Deep learning','Neural networks','layers','How do hidden layers learn features?']];
+ let b=items.map(([h,t,k],j)=>{let x=139+j%3*240,y=47+Math.floor(j/3)*135,c=j===st-1?teal:ink;return rect(x-114,y-40,228,130,j===st-1?pale:fog28,14)+symbol28(x,y-9,k,j===st-1?'white':colors[j%5],24,j===st-1?teal:shade28[j%5])+txt28(x,y+42,(j+1)+' · '+h,217,25,c,720)+txt28(x,y+71,t,212,22,muted,500)}).join('');
+ return s28(b+txt28(380,321,items[st-1][3],700,26,ink,650))
+},[int28('st','Follow the steps',1,6,1)],'forward');
  scene(3,'The imitation game · 1950',({reveal})=>{
   let b=symbol28(380,63,'lens',ink,45,fog28)+tx(380,136,'Judge',22,ink,680);
   for(let j=0;j<2;j++){let x=j?565:195,c=colors[j];b+=arrow(328+j*104,72,x,163,c)+rect(x-145,174,290,105,shade28[j],16)+tx(x,209,'Reply '+'AB'[j],21,c,700)+[0,1].map(k=>line(x-90,236+19*k,x+(k?35:86),236+19*k,c,5)).join('')+pill(x,321,reveal?['Person','Machine'][j]:'Identity hidden',c,shade28[j],188)}
@@ -4604,10 +4608,11 @@ function repaint(keepScroll=true){let y=hubEl.scrollTop;paint();if(keepScroll)hu
 function stageList(){
  return '<div class="stages">'+STAGES.map((st,i)=>{let p=stagePct(st);return '<button class="stagebtn'+(p>=80?' done':'')+'" data-h="stage" data-v="'+st.id+'" aria-pressed="'+(H.stage===st.id)+'"><span class="no">'+pad(i+1)+'</span><b>'+esc(st.title)+'</b><span class="muted small">Lessons '+slideRanges(st)+' · '+st.minutes+' min · '+p+'%</span><span></span><div class="bar" aria-hidden="true"><i style="width:'+p+'%"></i></div></button>'}).join('')+'</div>'
 }
+document.addEventListener('dl85open',()=>{if(H.open)closeHub()});
 function vRoadmap(){
  let st=stageOf(H.stage),i=STAGES.indexOf(st),g=goalsOf(st.id),b=HS.best[st.id];
  let first=st.slides[0][0];
- let flow='<div class="flowline">'+STAGES.map((s,k)=>'<span class="'+(k===i?'on':'')+'">'+pad(k+1)+' '+esc(s.short)+'</span>'+(k<STAGES.length-1?'›':'')).join('')+'</div>';
+ let flow='<button class="out" data-dl="resume">Part 6 · Neural networks and deep learning →</button><div class="flowline">'+STAGES.map((s,k)=>'<span class="'+(k===i?'on':'')+'">'+pad(k+1)+' '+esc(s.short)+'</span>'+(k<STAGES.length-1?'›':'')).join('')+'</div>';
  let plan=[
   ['Warm-up question','5 min','Ask the class before showing any lesson. Collect two or three answers.',''],
   ['Course lessons '+slideRanges(st),Math.round(st.minutes*.3)+' min','Explore each example and explain what changes in the visual.','<div class="links">'+st.slides.map(([a,b])=>'<button class="out" data-h="slide" data-v="'+a+'">'+icon('book')+'Open lesson '+a+'</button>').join('')+'</div>'],
@@ -5201,7 +5206,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 // ML Studio · Learning resources and course controls
 (function(){
 "use strict";
-const VERSION='V84', TOTAL=122;
+const VERSION='V85', TOTAL=122;
 
 
 
@@ -5468,6 +5473,7 @@ function openPicture81(n){
  dialog.showModal();
 }
 function addStudy81(n){
+ if([2,91,107,122].includes(n)&&!focus&&!walk27)page.querySelector('.copy')?.insertAdjacentHTML('beforeend','<button class="to85" data-dl="1">Part 6 · Deep learning →</button>');
  if(walk27||focus)return;
  let col=page.querySelector('.copy');if(!col)return;
  let a=coursePath[n],note=S.note?.[n]||'';
@@ -6314,13 +6320,16 @@ function augmentCourse(){
 // Chapter images refer to real illustrations and animation previews.
 const covers81=['13','pipeline','flotation','34','kmeans','linreg','logistic','gd','nn'];
 const names81=["Introduction to AI","Working with data","AI in industry","Preparing features","How machines learn","Linear regression","Classification","Exercises & solutions","Review & conclusion"];
-const concepts81=['Labels, groups and rewards','Data types and collection','Sensors and forecasts','Cleaning, scaling and splits','Learning from feedback','Fitting and measuring error','Probabilities and decisions','Four worked problems','Review the five parts'];
+const concepts81=['Labels, groups and rewards','Data types and collection','Sensors and forecasts','Cleaning, scaling and splits','Learning from feedback','Fitting and measuring error','Probabilities and decisions','Four worked problems','Review Parts 1–5'];
 const image81=k=>photos81[k]||'assets/video/'+k+'.jpg';
 function chapterCards81(){
- return PARTS.map((p,i)=>{let seen=seenCount(p.a,p.b),count=p.b-p.a+1;
- return '<button class="topic81" data-src="'+p.a+'" title="'+esc42(partName(p))+'"><span class="thumb81 img'+covers81[i]+'"><img alt="" src="'+image81(covers81[i])+'"></span><span class="desc81"><small>'+pad(i+1)+' <i></i> Lessons '+p.a+'–'+p.b+'</small><b>'+names81[i]+'</b><span>'+concepts81[i]+'</span>'+(seen?'<span class="track81" aria-label="'+seen+' of '+count+' visited"><i style="width:'+100*seen/count+'%"></i></span>':'')+'</span></button>'
- }).join('')
+ let parts=[['Introduction to AI','Tasks, examples and feedback',1,16,'13'],['Data preparation','Industry cases and features',17,54,'pipeline'],['ML fundamentals','Labels, groups and rewards',55,64,'kmeans'],['Linear regression','Fit a line and measure error',65,91,'linreg'],['Classification','Scores, thresholds and errors',92,107,'logistic'],['Deep learning','Neurons, layers and architectures',0,0,'nn']];
+ return parts.map(([h,t,a,b,k],i)=>'<button class="topic81" '+(a?'data-src="'+a+'"':'data-dl="resume"')+'><span class="thumb81"><img alt="" src="'+image81(k)+'"></span><span class="desc81"><small>Part '+(i+1)+' <i></i> '+(a?'Lessons '+a+'–'+b:'10 lessons')+'</small><b>'+h+'</b><span>'+t+'</span>'+(a?'<span class="track81"><i style="width:'+100*seenCount(a,b)/(b-a+1)+'%"></i></span>':'<span class="track81"><i id="dlMeter"></i></span>')+'</span></button>').join('')+'<div class="more85"><button data-src="23">Industry cases · 23–33</button><button data-src="34">Features · 34–54</button><button data-src="108">Exercises · 108–115</button><button data-src="116">Review · 116–122</button></div>'
 }
+
+
+
+
 let homeMedia81='nn';
 const movies81={nn:['Neural networks','ann'],kmeans:['Finding groups','kmeans'],linreg:['Fitting a line','multiple']};
 function feature81(type){
@@ -6358,8 +6367,8 @@ renderHome=function(){
  let last=S.last&&S.last>1?clampN(S.last):0;
  let go=last?'Continue · '+pad(last):'Start course';
  let reviews=Object.values(S.mark).filter(t=>t==='rev').length;
- page.innerHTML='<div class="home81"><div class="hero81"><div class="intro81">'+logos()+'<h1>AI &amp; Machine<br><i>Learning</i></h1><div class="names81"><strong>Prof. FRI Mouhsene</strong><small>Euromed Polytechnic School</small></div><div class="heroBtns81"><button class="primary" data-src="'+(last||1)+'" title="'+esc42(title42(last||1))+'">'+icon('play')+go+'</button><button class="outline81" data-v42="deck">'+icon('deck')+'All 122 lessons</button></div></div><section class="feature81" aria-label="Featured experiments"><div class="reel81"></div><div class="boundary81" hidden><div class="viz" id="viz"></div><div class="introctl">'+controlsHTML(pages[0])+'<div id="status"></div>'+icButton('reset','reset','Reset boundary')+'</div></div><div class="mediaTabs81">'+[['nn','Network'],['kmeans','Clusters'],['linreg','Line fit'],['boundary','Boundary']].map(([k,l])=>'<button data-movie81="'+k+'">'+l+'</button>').join('')+'</div></section></div>'+
- '<section class="topics81"><div class="bar81"><h2>Chapters</h2><div><button data-go="workshops">'+icon('flask')+'Labs</button><button data-v42="practice">'+icon('pencil')+'Practice</button><button data-v42="progress">'+icon('ok')+seenCount()+' / 122</button></div></div><div id="tiles">'+chapterCards81()+'</div></section>'+
+ page.innerHTML='<div class="home81"><div class="hero81"><div class="intro81">'+logos()+'<h1>AI &amp; Machine<br><i>Learning</i></h1><div class="names81"><strong>Prof. FRI Mouhsene</strong><small>Euromed Polytechnic School</small></div><div class="heroBtns81"><button class="primary" data-src="'+(last||1)+'" title="'+esc42(title42(last||1))+'">'+icon('play')+go+'</button><button class="outline81" data-v42="deck">'+icon('deck')+'Core library · 122</button></div></div><section class="feature81" aria-label="Featured experiments"><div class="reel81"></div><div class="boundary81" hidden><div class="viz" id="viz"></div><div class="introctl">'+controlsHTML(pages[0])+'<div id="status"></div>'+icButton('reset','reset','Reset boundary')+'</div></div><div class="mediaTabs81">'+[['nn','Network'],['kmeans','Clusters'],['linreg','Line fit'],['boundary','Boundary']].map(([k,l])=>'<button data-movie81="'+k+'">'+l+'</button>').join('')+'</div></section></div>'+
+ '<section class="topics81"><div class="bar81"><h2>Course map</h2><div><button data-go="workshops">'+icon('flask')+'Labs</button><button data-v42="practice">'+icon('pencil')+'Practice</button><button data-v42="progress">'+icon('ok')+seenCount()+' / 122</button></div></div><div id="tiles">'+chapterCards81()+'</div></section>'+
  '<div class="homeFoot81"><div><button data-hpath="roadmap">'+icon('book')+'Learning path</button><button data-v42="gloss">'+icon('gloss')+'Glossary</button><button data-go="activities">'+icon('grid')+'Interactive lessons</button>'+(q82count()?'<button data-v42="qrev">'+icon('reset')+'Review questions'+(q82due().length?' · '+q82due().length+' due':'')+'</button>':'')+'<button id="install81" data-v42="install" hidden>Install app</button></div><small>AI26 Part 1 · AI &amp; Machine Learning</small></div></div>';
  page.querySelectorAll('[data-movie81]').forEach(b=>b.onclick=()=>feature81(b.dataset.movie81));
  feature81(homeMedia81);update();paintInstall()
@@ -6956,7 +6965,7 @@ function deckBuild(){
  let sts=[['all','Any status'],['new','Not seen yet'],['rev','To review'],['ok','Got it']].map(([k,t])=>'<button data-v42="dst" data-v="'+k+'" aria-pressed="'+(k==='all')+'">'+t+'</button>').join('');
  let cts=[['all','All lessons'],['try','Your turn · '+Object.keys(TRY).length],['fig','Illustrations'],['lab','With a lab']].map(([k,t])=>'<button data-v42="dct" data-v="'+k+'" aria-pressed="'+(k==='all')+'">'+t+'</button>').join('');
  document.body.insertAdjacentHTML('beforeend','<div id="v42deck" class="v42ov light" role="dialog" aria-modal="true" aria-label="Lesson library" hidden>'+
-  '<div class="v42bar"><div class="v42t"><b>Lesson library</b><span id="v42dsum"></span></div><div class="v42acts"><button data-v42="close" title="Close (Esc)" aria-label="Close">'+icon('x')+'</button></div></div>'+
+  '<div class="v42bar"><div class="v42t"><b>Lesson library</b><span id="v42dsum"></span></div><div class="v42acts"><button data-dl="resume">Part 6 · Deep learning</button><button data-v42="close" title="Close (Esc)" aria-label="Close">'+icon('x')+'</button></div></div>'+
   '<div class="v42filters"><div class="v42chips" role="group" aria-label="Part">'+parts+'</div><div class="v42chips" role="group" aria-label="Status">'+sts+'</div><div class="v42chips" role="group" aria-label="Content">'+cts+'</div><input id="v42dq" type="search" placeholder="Search the lessons (topic, word, number)" aria-label="Search the lessons" autocomplete="off"><button class="v42study" data-v42="studyshown" id="v42study">'+icon('play')+'<span>Study these lessons</span></button><button class="v42studylink" data-v42="studylink" id="v42studyLink" title="Copy a link that opens these lessons in sequence, for example to share today’s lessons with the class">'+icon('link')+'<span>Copy link</span></button></div>'+
   '<div class="v42deckbody" id="v42dbody"></div></div>');
  document.getElementById('v42dq').addEventListener('input',e=>{DK.q=e.target.value;deckPaint()});
@@ -8020,7 +8029,7 @@ let userToggle=0;
 document.addEventListener('click',e=>{if(e.target.closest('.v42try summary'))userToggle=Date.now()},true);
 document.addEventListener('toggle',e=>{let d=e.target;if(d.classList&&d.classList.contains('v42try')){let n=+d.dataset.n,mine=Date.now()-userToggle<800;if(mine){S.try[n]={...(S.try[n]||{}),open:d.open?1:0};save()}hideAnswers();if(d.open&&mine)setTimeout(()=>{try{d.scrollIntoView({block:'nearest',behavior:'smooth'})}catch{}},30)}},true);
 function syncChips(){document.querySelectorAll('[data-v42=dct]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===DK.ct));document.querySelectorAll('[data-v42=dpart]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===DK.part));document.querySelectorAll('[data-v42=dst]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===DK.st))}
-window.__v42key=e=>{if(document.querySelector('#engRoom[open]')){e.stopImmediatePropagation();return}if(document.querySelector('.figureDialog81[open]')){e.stopImmediatePropagation();return}
+window.__v42key=e=>{if(document.querySelector('#dl85[open]')){e.stopImmediatePropagation();return}if(document.querySelector('#engRoom[open]')){e.stopImmediatePropagation();return}if(document.querySelector('.figureDialog81[open]')){e.stopImmediatePropagation();return}
 
  if(kbOpen()){if(e.key==='?'){document.getElementById('v42kb').close();e.preventDefault()}e.stopImmediatePropagation();return}
  if(e.key==='?'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||'')&&!(e.target&&e.target.isContentEditable)){kbShow();e.preventDefault();e.stopImmediatePropagation();return}
@@ -8229,7 +8238,7 @@ function show(){
 }
 function guide(){
  const u=units[ch],fr=D.fr?1:0,p=ranges[ch],st=st82(p.a);
- return tag('Chapter '+num(ch+1)+' · Lessons '+p.a+'–'+p.b+' · '+safe(st.t))+'<h2 lang="'+(fr?'fr':'en')+'">'+u[fr]+'</h2>'+row(btn('fr',fr?'English':'Résumé en français')+btn('tab1',fr?'Voir l’animation':'Watch explanation','go84')+btn('lab','Open '+safe(catalog[u[4]][0])+' ↗'))+
+ return tag('Chapter '+num(ch+1)+' · Lessons '+p.a+'–'+p.b+' · '+safe(st.t))+'<h2 lang="'+(fr?'fr':'en')+'">'+u[fr]+'</h2>'+row('<button data-dl="resume">Part 6 · Deep learning</button>'+btn('fr',fr?'English':'Résumé en français')+btn('tab1',fr?'Voir l’animation':'Watch explanation','go84')+btn('lab','Open '+safe(catalog[u[4]][0])+' ↗'))+
  '<div class="grid84">'+box('<h3>'+(fr?'Idée essentielle':'Key idea')+'</h3><p lang="'+(fr?'fr':'en')+'">'+u[2+fr]+'</p>'+tag(fr?'Application':'Engineering task')+'<p>'+u[6]+'</p>'+btn('task','Try a decision')+' '+btn('tab5','Write report'))+
  box('<h3>'+(fr?'Leçons essentielles':'Core lessons')+'</h3>'+u[5].map(n=>'<p>'+lesson(n)+'</p>').join(''))+'</div>'+
  box(tag('Learning path')+'<p>'+st.g.map(safe).join('</p><p>')+'</p>'+row(btn('tab2','Run a paired experiment')+btn('tab3','Check understanding')+(ch<8?btn('next','Next chapter →'):'')))}
@@ -8377,6 +8386,76 @@ room.onclick=e=>{
 room.addEventListener('keydown',e=>e.stopPropagation());
 })();
 
+(()=>{
+const lessons=[
+['From a line to a neuron','Start with the house prices in lesson 87. Let x be floor area in square metres. A neuron multiplies the input by a weight and adds a bias. Its activation then determines how to use this score.','z = wx + b = 3x + 1','Area (m²)',60,100,80,1,x=>'Predicted price = '+(3*x+1)+' units. With an identity activation, the output equals the score. A single linear neuron implements simple linear regression.','At 80 m² the observed price is 235. What is the residual ŷ − y?',['−6','6','241'],1,'The prediction is 241. Subtracting 235 gives 6.','linear'],
+['From scores to decisions','Change the target to a binary label. A vibration sensor supplies a standardized reading x. A sigmoid maps the score to a probability estimate. The decision threshold is a separate choice.','z = 2x − 1     •     p = 1 / (1 + e⁻ᶻ)','Sensor reading',-2,3,1,.1,x=>'Score '+(2*x-1).toFixed(2)+' gives p = '+(1/(1+Math.exp(1-2*x))).toFixed(3)+'. At a threshold of 0.5, '+(x>=.5?'raise an alert.':'keep monitoring.'),'If p = 0.73 and the threshold rises from 0.5 to 0.8, what changes?',['The alert turns off','The probability rises','The weights change'],0,'The threshold acts on a fixed prediction. It does not retrain the model.','logistic'],
+['Why use hidden layers?','A motor can fail at unusually low or high temperature. One straight line cannot assign high risk at both extremes and low risk in the middle. Two hidden units can detect the two extremes separately.','ReLU(z) = max(0, z)','Temperature deviation',-4,4,2,.25,x=>'Cold unit = '+Math.max(0,-x-1)+' · Hot unit = '+Math.max(0,x-1)+'. Their sum is '+Math.max(0,Math.abs(x)-1)+'. This is a risk score in arbitrary units.','What happens if every activation in a stack of dense layers is the identity?',['It learns any curve','It always predicts zero','It reduces to one affine map'],2,'Composing linear transformations with biases still gives a linear transformation plus a bias.','forward'],
+['Build a dense network','Use vibration and temperature to predict a fault. Each unit in a dense layer receives every output of the preceding layer. Width counts units in a layer. Depth counts successive transformations.','2 inputs → h units → 3 units → 1 output','First hidden layer width',1,8,4,1,h=>'First layer 3 × '+h+' = '+3*h+' parameters. Second layer 3 × '+(h+1)+' = '+3*(h+1)+'. Output layer 3 + 1 = 4. Total = '+(6*h+7)+' trainable parameters, including biases.','How many trainable parameters does the 2 → 4 → 3 → 1 network have?',['23','31','35'],1,'Count weights and one bias per receiving unit. The three layers contribute 12, 15 and 4.','ann'],
+['Trace a forward pass','Follow a smaller network by hand. The input is a normalized vibration measurement. The first layer extracts two features. The output layer combines both before applying the sigmoid.','a = ReLU(2x − 1)    •    b = ReLU(1 − x)','Vibration',0,2,1,.1,x=>{let a=Math.max(0,2*x-1),b=Math.max(0,1-x),z=a-b-.5;return 'a = '+a.toFixed(2)+' and b = '+b.toFixed(2)+'. The output score a − b − 0.5 = '+z.toFixed(2)+'. Fault probability ≈ '+(1/(1+Math.exp(-z))).toFixed(3)+'.'},'At x = 1, what score reaches the sigmoid?',['0.5','1.5','0'],0,'The hidden activations are 1 and 0, so the score is 1 − 0 − 0.5.','forward'],
+['Measure the loss','A confirmed fault has label y = 1. Binary cross-entropy penalizes confident mistakes heavily. For a negative example, replace p with 1 − p in the expression below.','For y = 1, L = −ln(p)','Predicted probability',.01,.99,.8,.01,p=>'Loss = '+(-Math.log(p)).toFixed(3)+'. Compare p = 0.1 and p = 0.9. Both the class and the confidence affect the penalty.','Which output and loss fit a continuous house price with squared-error evaluation?',['Sigmoid and binary cross-entropy','Softmax and class accuracy','Linear output and MSE'],2,'A linear output supports unrestricted numerical predictions. MSE scores their squared errors.','ann'],
+['Backpropagation by hand','Backpropagation uses the chain rule to assign the loss gradient to each weight. Take x = 2, hidden activation a = ReLU(wx), output ŷ = 3a and target y = 4. Start with w = 1 and keep the output weight fixed.','L = ½(ŷ − 4)²     •     ∂L/∂w = 2 × 3 × 1 × 2 = 12','Learning rate',0,.2,.02,.005,r=>{let w=1-12*r,y=3*Math.max(0,2*w);return 'w becomes '+w.toFixed(3)+'. Prediction = '+y.toFixed(3)+'. Loss moves from 2 to '+(.5*(y-4)**2).toFixed(3)+'. Try 0.10 and inspect the hidden unit.'},'Which step changes the weights?',['Forward pass','Optimizer update','Gradient calculation'],1,'Backpropagation computes gradients. Gradient descent then subtracts the learning rate times the gradient.','optim'],
+['When to stop training','Train on one subset, tune on validation data and reserve a test set for the final evaluation. For repeated measurements, keep readings from a machine together when the goal is to generalize to new machines.','Choose the checkpoint with lowest validation loss','Epoch',1,6,4,1,i=>'Training loss '+[.8,.56,.4,.29,.2,.14][i-1]+' · Validation loss '+[.85,.62,.46,.39,.44,.56][i-1]+'. These are illustrative values. A rising validation curve alongside falling training loss suggests overfitting.','Which checkpoint should you restore for these six epochs?',['Epoch 4','Epoch 6','The best test epoch'],0,'Validation loss reaches 0.39 at epoch 4. Repeatedly choosing on the test set makes the final score optimistic.','ann'],
+['Choose an architecture','Start with the structure of the input. Compare a simple baseline with a network under the same split and metric. Choose using validation performance, inference time and memory.','One inspection task, four ways to represent the input','Input type',1,4,2,1,i=>['Sensor summary table · Try a dense multilayer perceptron (MLP). Compare with logistic regression and a tree model.','Inspection image · A convolutional network (CNN) shares filters across locations to detect patterns such as cracks.','Vibration sequence · A recurrent network such as an LSTM updates a state over time. Compare it with a 1D CNN for local patterns.','Maintenance report · A Transformer uses attention to relate tokens across the report. Compare with a bag-of-words baseline.'][i-1],'What gives a CNN a useful starting assumption for surface defects?',['It needs no labels','It guarantees perfect accuracy','It can reuse a local filter across the image'],2,'A shared filter can recognize a familiar pattern at multiple positions. Validate it on unseen parts.','keras'],
+['Design a fault detector','Build a binary classifier for faults on unseen machines. Use temperature and vibration. Split by machine before fitting the scaler. Train logistic regression and a small dense network on the same training rows.','Validation sample · 20 faults and 80 normal cases','Threshold setting',1,3,2,1,i=>{let tp=[19,17,12][i-1],fp=[22,8,2][i-1];return 'Threshold '+[.3,.5,.8][i-1]+' · TP '+tp+' · FP '+fp+' · FN '+(20-tp)+' · TN '+(80-fp)+'. Recall '+5*tp+'%. Cost at 5 per miss and 1 per false alarm = '+(5*(20-tp)+fp)+'.'},'Which threshold minimizes cost on this validation sample?',['0.3','0.5','0.8'],1,'The costs are 27, 23 and 42. Lock the model and threshold, then report test recall, false alarms, cost and latency. Explain whether the network earns its extra complexity.','ann']
+];
+const dialog=document.createElement('dialog');dialog.id='dl85';dialog.setAttribute('aria-label','Part 6 · Deep learning');document.body.append(dialog);
+const css=document.createElement('style');css.textContent=`
+.more85{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.45rem}.more85 button,.to85{color:#006f65;background:#e3f3ee;padding:.65em 1em;border-radius:10px;font-weight:650;white-space:normal}
+#dl85{box-sizing:border-box;width:min(960px,96vw);height:min(760px,95dvh);max-width:100vw;max-height:100dvh;padding:0;margin:auto;border:0;border-radius:22px;background:#f7faf9;color:#122e36;font:16px/1.5 system-ui,sans-serif;overflow:hidden}
+#dl85::backdrop{background:#071e29be}#dl85[open]{display:flex;flex-direction:column}
+#dl85 *{box-sizing:border-box}#dl85 button,#dl85 select{font:600 15px/1.3 system-ui;color:#10594f;background:white;border:1px solid #c6dcd7;padding:10px 13px;border-radius:10px;height:auto;min-height:42px;white-space:normal;cursor:pointer;max-width:100%}
+#dl85 button:focus-visible,#dl85 select:focus-visible{outline:3px solid #f5a465}
+#dl85 .top85,#dl85 .nav85{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 22px;background:white;flex-wrap:wrap}
+#dl85 .top85{background:#102f39;color:white}#dl85 select{min-width:0;flex:1}
+#dl85 .body85{overflow:auto;padding:22px;flex:1;min-height:0}
+#dl85 .cols85{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#dl85 h2{font:bold clamp(24px,3vw,36px)/1.13 system-ui;letter-spacing:-.04em;margin:5px 0 14px}
+#dl85 p{margin:10px 0 16px}#dl85 .box85{border-radius:16px;padding:17px;background:white;border:1px solid #d8e6e2;min-width:0}
+#dl85 .lab85,#dl85 .next85{background:#00766b;color:white}#dl85 .eq85{padding:14px;border-radius:10px;background:#dff3ed;font-weight:600;overflow-wrap:anywhere}
+#dl85 .test85{margin-top:16px}#dl85 .test85 button{margin:4px 4px 0 0;text-align:left}
+#dl85 [aria-pressed=true]{background:#fff0d9;border-color:#cc8520;color:#663800}#dl85 .good85[aria-pressed=true]{color:#005c48;background:#d6f5ea;border-color:#00766b}
+#dl85 input{width:100%;accent-color:#00766b;display:block;margin:8px 0 12px;height:26px}
+#dl85 svg{width:100%;height:auto;display:block;margin-bottom:12px;border-radius:12px}
+#dl85 small{font:bold 13px system-ui;color:#00766b}#dl85 button:disabled{opacity:.5;cursor:default}
+@media(max-width:700px){#dl85{width:100vw;height:100dvh;border-radius:0}#dl85 .cols85{grid-template-columns:1fr;gap:14px}#dl85 .top85,#dl85 .nav85,#dl85 .body85{padding:12px;gap:6px}#dl85 .top85 strong{width:100%;font-size:14px}#dl85 button{font-size:14px;padding:9px}#dl85 .nav85 small{font-size:12px}.more85{display:grid;grid-template-columns:1fr 1fr}.more85 button{font-size:14px}}
+`;document.head.append(css);
+let i=0,done={},back='',last=1;
+try{let d=JSON.parse(localStorage.getItem('dl85'))||{};done=d.done||{};last=d.last||1}catch{}
+function progress85(){let n=Object.keys(done).length;let m=document.getElementById('dlMeter');if(m)m.style.width=n*10+'%';return n}
+function save(){try{localStorage.setItem('dl85',JSON.stringify({last:i+1,done}))}catch{}last=i+1;progress85()}
+function graph(x){
+ let s='<svg viewBox="0 0 360 154" aria-hidden="true"><rect width="360" height="154" fill="#102e38"/>',line=(x,y,u,v,c='#75979e')=>'<path stroke="'+c+'" stroke-width="2" d="M'+x+' '+y+'L'+u+' '+v+'"/>',dot=(x,y,r=5,c='#65e1c3')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',label=(x,y,t,c='white')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="13" fill="'+c+'">'+t+'</text>';
+ if([0,1,2,5,7].includes(i)){
+ let fn=[t=>.1+.8*t,t=>1/(1+Math.exp(5-10*t)),t=>Math.max(0,Math.abs(8*t-4)-1)/3,null,null,t=>-Math.log(.01+.98*t)/4.61][i];
+ s+=line(25,12,25,120)+line(25,120,335,120);
+ if(i===7){[[.8,.56,.4,.29,.2,.14],[.85,.62,.46,.39,.44,.56]].forEach((a,k)=>{let c=k?'#ffac7d':'#65e1c3';a.forEach((v,j)=>{if(j)s+=line(30+60*(j-1),120-115*a[j-1],30+j*60,120-115*v,c);s+=dot(30+60*j,120-115*v,j+1===x?6:3,c)});s+=label(100+k*150,143,k?'Validation':'Training',c)})}
+ else{let t=(x-lessons[i][4])/(lessons[i][5]-lessons[i][4]);for(let j=0;j<100;j++)s+=line(25+3.1*j,120-105*fn(j/100),25+3.1*(j+1),120-105*fn((j+1)/100),'#65e1c3');s+=dot(25+310*t,120-105*fn(t),6,'#ffac7d')+label(180,143,['Area → price','Reading → probability','Deviation → risk',0,0,'Probability → loss'][i])}
+ }else if(i===9){[27,23,42].forEach((v,j)=>{let c=j+1===x?'#65e1c3':'#96acb4';s+='<rect x="'+(35+j*115)+'" y="'+(120-2*v)+'" width="60" height="'+2*v+'" fill="'+c+'"/>'+label(65+j*115,112-2*v,'Cost '+v)+label(65+j*115,141,[.3,.5,.8][j])})}
+ else if(i===8){let a=[['Table','Dense layers','MLP'],['Image','Local filters','CNN'],['Sequence','Memory state','LSTM'],['Tokens','Attention','Transformer']][x-1];a.forEach((v,j)=>{if(j)s+=line(60+(j-1)*120,60,60+j*120,60);s+=dot(60+j*120,60,22,j===1?'#ffac7d':'#65e1c3')+label(60+j*120,117,v)})}
+ else{let sizes=i===3?[2,x,3,1]:i===4?[1,2,1]:[1,1,1],layers=sizes.map((n,j)=>Array.from({length:n},(_,k)=>[38+j*284/(sizes.length-1),64+Math.min(36,104/Math.max(n-1,1))*(k-(n-1)/2)]));layers.forEach((a,j)=>a.forEach(p=>{if(j)layers[j-1].forEach(q=>s+=line(...q,...p))}));layers.forEach((a,j)=>{a.forEach(p=>s+=dot(...p,6,j===layers.length-1?'#ffac7d':'#65e1c3'));s+=label(a[0][0],142,j===0?'Input':j===layers.length-1?'Output':'Hidden '+j)})}
+ return s+'</svg>'
+}
+function leave(){dialog.close();history.replaceState(null,'',back||'#course')}
+function show(n){
+ i=Math.max(0,Math.min(9,(Number(n)||1)-1));let [title,body,eq,unit,min,max,value,step,result,q,options,answer,why,lab]=lessons[i];
+ if(!dialog.open){deckClose();back=location.hash.startsWith('#deep-learning')?'#course':location.hash;dialog.showModal()}
+ history.replaceState(null,'','#deep-learning-'+(i+1));save();
+ dialog.innerHTML='<div class="top85"><strong>Part 6 · Deep learning</strong><select aria-label="Deep learning lesson">'+lessons.map(([t],j)=>'<option value="'+(j+1)+'" '+(i===j?'selected':'')+'>'+(done[j]?'✓ ':'')+(j+1)+' · '+t+'</option>').join('')+'</select><button id="exit85">Close ×</button></div><div class="body85" tabindex="-1"><div class="cols85"><div><small>LESSON '+(i+1)+' OF 10</small><h2>'+title+'</h2><p>'+body+'</p><p class="eq85">'+eq+'</p><button class="lab85">Open '+catalog[lab][0]+' ↗</button></div><div class="box85"><div id="graph85"></div><label>'+unit+' · <b id="val85"></b><input type="range" min="'+min+'" max="'+max+'" value="'+value+'" step="'+step+'"></label><div id="result85" aria-live="polite"></div></div></div><div class="box85 test85"><small>CHECK YOUR UNDERSTANDING</small><p>'+q+'</p>'+options.map((o,j)=>'<button data-opt="'+j+'">'+o+'</button>').join('')+'<div role="status"></div></div></div><div class="nav85"><button id="prev85">'+(i?'← Back':'Course map')+'</button><small id="score85">'+progress85()+'/10 solved</small><button class="next85">'+(i===9?'Finish ✓':'Next →')+'</button></div>';
+ let $=q=>dialog.querySelector(q),slider=$('input');
+ slider.oninput=()=>{let v=+slider.value;$('#val85').textContent=v;$('#result85').textContent=result(v);$('#graph85').innerHTML=graph(v)};slider.oninput();
+ $('select').onchange=e=>show(e.target.value);$('#exit85').onclick=leave;$('#prev85').onclick=()=>i?show(i):(leave(),selectSlide(0));$('.next85').onclick=()=>i===9?(leave(),selectSlide(0)):show(i+2);
+ $('.lab85').onclick=()=>{leave();network.launch(lab);let btn=document.createElement('button');btn.textContent='← Part 6 · Lesson '+(i+1);btn.className='to85';btn.dataset.dl=i+1;let host=page.querySelector('h2,h1');if(host)host.after(btn)};
+ dialog.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{let ok=+b.dataset.opt===answer;dialog.querySelectorAll('[data-opt]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));b.classList.toggle('good85',ok);$('[role=status]').textContent=ok?'Correct. '+why:'Try again. '+why;if(ok){done[i]=true;save();$('#score85').textContent=progress85()+'/10 solved';$('select').options[i].textContent='✓ '+(i+1)+' · '+title}});
+ $('.body85').focus({preventScroll:true})
+}
+dialog.oncancel=e=>{e.preventDefault();leave()};
+document.addEventListener('click',e=>{let b=e.target.closest('[data-dl]');if(b){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#engRoom[open]')?.close();document.dispatchEvent(new Event('dl85open'));show(b.dataset.dl==='resume'?last:b.dataset.dl)}},true);
+function route(h){let m=h.match(/^#deep-learning(?:-([1-9]|10))?$/);if(m)show(m[1]||1);else if(dialog.open)dialog.close()}
+window.addEventListener('hashchange',e=>route(new URL(e.newURL).hash));
+let initial=window.__hubHash||location.hash;if(initial.startsWith('#deep-learning'))setTimeout(()=>route(initial),0);
+new MutationObserver(progress85).observe(page,{childList:true});progress85();
+})();
 window.__v42={S,TRY,PARTS,openDeck:deckOpenAt,prGen,prOk,PRT,chTargets:k=>CH.items[k].f.map(f=>Math.round(f[1]*10000)/10000)};
 })();
 

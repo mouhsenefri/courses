@@ -1403,6 +1403,17 @@ dialog#modal.terms:hover{text-decoration:none;color:var(--ink)}
 #page.cover .intro81{container-type:inline-size;min-width:0}
 #page.cover .intro81 h1{font-size:clamp(25px,9.65cqw,78px);line-height:1.08;max-width:100%;text-wrap:balance}
 #page.cover .intro81 h1 i{font-size:1.1em}
+</style><style>#page.open86{display:block!important;width:100%;height:100%;overflow:auto;padding:clamp(14px,3vw,48px);box-sizing:border-box}
+.tour86,.wrap86{width:100%;max-width:1340px;margin:auto}
+.tour86{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(285px,1fr);gap:1.15rem 2.1rem;align-items:start}
+.intro86{grid-column:2}.player86{grid-area:1/1/3/2;align-self:center;min-width:0}.player86 video{display:block;width:100%;max-height:68vh;aspect-ratio:16/9;background:#102f39;border-radius:17px;object-fit:contain}.player86 a{display:inline-block;color:#00685f;margin-top:10px;font-size:14px}
+.jump86{grid-column:2;display:grid;gap:5px}.jump86 button,.actions86 button{white-space:normal;text-align:left;justify-content:flex-start;padding:10px 14px;border-radius:10px;background:white;color:#15323a;font:600 15px/1.35 system-ui;height:auto;border:1px solid #d6e3df}.jump86 button:hover,.actions86 button:hover{background:#e3f4ef}.jump86 b{font-variant-numeric:tabular-nums;color:#007569;margin-right:12px}
+.jump86 .go86,.actions86 .go86{background:#00766b;color:white}.go86:hover{background:#005d54!important}
+#page.open86 h1,#dl85 .compare86 h1{font-size:clamp(27px,3vw,49px);line-height:1.1;letter-spacing:-.04em;margin:8px 0 16px}
+.intro86 p,.compare86 p{font:400 clamp(16px,1.2vw,20px)/1.5 system-ui;margin:0;color:#39555b}.intro86 .k86,.compare86 .k86{font:bold 13px/1.4 system-ui;color:#006f63;letter-spacing:.08em;text-transform:uppercase}
+.cards86{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin:22px 0}.cards86 section{display:flex;flex-direction:column;background:white;border-radius:16px;padding:clamp(16px,1.6vw,26px);border:1px solid #d3e1de;border-top:5px solid #00776c}.cards86 section:nth-child(2){border-top-color:#346592}.cards86 section:last-child{border-top-color:#bf572e}
+.cards86 small{font:bold 14px system-ui;color:#007368}.cards86 h2,#dl85 .cards86 h2{font:bold clamp(20px,1.7vw,27px)/1.15 system-ui;margin:13px 0}.cards86 p{flex:1}.cards86 b{font:600 15px/1.45 system-ui;margin-top:16px;padding-top:12px;border-top:1px solid #d8e4e0}.compare86 details{background:#e2f2ee;padding:14px;border-radius:11px;font:600 16px/1.45 system-ui}.compare86 summary{cursor:pointer;color:#00655d}.actions86{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+@media(max-width:840px){.tour86,.cards86{display:flex;flex-direction:column;gap:12px}.tour86>*{width:100%}.player86 video{max-height:none}.intro86 p,.compare86 p{font-size:16px}.cards86 section{width:100%;box-sizing:border-box}}
 </style></head>
 <body><script>window.__hubHash=location.hash;addEventListener('keydown',function(e){if(window.__v42key)window.__v42key(e)},true)</script>
 <header>
@@ -3243,8 +3254,8 @@ function paperExplanation(s,v){
 
 // Source order follows the two numbered frames per PDF page, not the older internal lesson footers.
 const coursePath=[null,...`
-AI, Machine Learning & Deep Learning|How can a machine learn from examples? Start with a task, prepare the data and compare models on new cases.|Follow six parts from the first prediction to a trained neural network. Use the worked exercises to check your reasoning.|What should a prediction project specify first?|Name the input, the desired output and how you will judge success on new examples.
-The course roadmap|Define the task, prepare the data and choose a learning method. Then compare ways to make a prediction.|Regression predicts a number. Classification selects a category. In Part 6, neural networks learn features for either task.|Which parts introduce the two prediction tasks, and how does deep learning connect them?|Part 4 covers regression and Part 5 covers classification. Part 6 uses a linear output for a numerical target or a sigmoid output for a binary label.
+How to use ML Studio|Watch the application tour to explore lessons, labs and practice.|Open https://mouhsenefri.github.io/courses/#course-1 for the video. Select a topic to jump to that section.|How can you revisit a lesson?|Open Core library and select the lesson by title or number.
+ML, deep learning & LLMs|Machine learning learns patterns from data. Deep learning uses neural networks with multiple layers. Modern large language models use deep learning for language.|Compare a failure predictor using sensor readings, a crack detector using photos and a maintenance report summarizer.|Is every deep learning model a language model?|No. An image classifier can use deep learning without modeling language.
 Turing’s question|In 1950 Alan Turing proposed judging a machine by an observable task. The imitation game uses written conversation.|A judge exchanges messages and tries to tell a human from a machine. The judgment is the observable outcome.|What does a successful performance demonstrate?|It shows how convincing the responses were under those conditions. Other abilities need their own tests.
 Deep Blue and Kasparov|In chess, the program can search possible moves, evaluate the resulting positions and select a strong continuation.|Read the match results in order. Kasparov won in 1996. Deep Blue won the 1997 rematch.|What makes chess suitable for search?|Each position has legal moves, known rules and a clear outcome. A program can compare the consequences of alternative moves.
 How Deep Blue won the rematch|In New York in May 1997, Garry Kasparov and IBM’s Deep Blue played six games. Each win earned one point and each draw gave both sides half a point.|Kasparov won the first game. Deep Blue won the second. After three draws, the score was tied before the final game.|How could Deep Blue win the match with only two victories?|Two wins plus three draws gave Deep Blue 3½ points. Kasparov had one win and three draws, for 2½ points.
@@ -3578,18 +3589,19 @@ function network28(sizes,lit=1){
  ps.forEach((p,i)=>{let c=i===0?ink:i===ps.length-1?coral:teal;b+=p.map(([x,y])=>dot(x,y,17,c,'white',3)+dot(x-3,y-4,3.8,'#ffffff65','none')).join('')+txt28(p[0][0],331,i===0?'Inputs':i===ps.length-1?'Output':'Hidden '+i,135,19,c,680)});return b
 }
 function showcase28(){
- scene(1,'How a model separates two classes',({bend})=>{
-  let g=plot([-3,3,-2,2],'Feature 1','Feature 2',{xs:[-3,-2,-1,0,1,2,3],legend:[['Class A',teal],['Class B',coral,'box'],['Boundary',ink,'line']]}),{X,Y}=g,r=rng(143),fn=x=>.35*x+.72*bend*Math.sin(x*1.65),a=0;
-  let top=seq(91,i=>[X(i/15-3),Y(fn(i/15-3))]);
-  let b=rect(g.L,g.T,g.R-g.L,g.B-g.T,'#e1f4ee')+path(points(top)+'L720 287L81 287Z','none',0,'#ffebdf')+series(top,ink,3.5);
-  for(let j=0;j<88;j++){let x=r()*5.7-2.85,y=r()*3.7-1.85,k=+(y<.35*x+.72*Math.sin(1.65*x)+(r()-.5)*.28);a+=Number(k===+(y<fn(x)));b+=marker(X(x),Y(y),k,5.9)}
-  return s28(g.draw(b),'The dark line makes a decision for every point. Bend it and count how many of the 88 fixed examples lie on their class’s side.',['Correct',a+' / 88'],['Accuracy',pct(a/88,1)])
- },[['bend','Boundary curvature',0,1.8,.05,.65]],'logistic');
-scene(2,'Six parts of the course',({st})=>{
- const items=[['Introduction','Define the task','target','What needs to be predicted?'],['Prepare data','Clean and scale','table','Which inputs will be available?'],['ML basics','Choose a method','tree','What feedback can we learn from?'],['Regression','Predict a value','curve','How large is the prediction error?'],['Classification','Predict a class','chart','Which mistakes cost the most?'],['Deep learning','Neural networks','layers','How do hidden layers learn features?']];
- let b=items.map(([h,t,k],j)=>{let x=139+j%3*240,y=47+Math.floor(j/3)*135,c=j===st-1?teal:ink;return rect(x-114,y-40,228,130,j===st-1?pale:fog28,14)+symbol28(x,y-9,k,j===st-1?'white':colors[j%5],24,j===st-1?teal:shade28[j%5])+txt28(x,y+42,(j+1)+' · '+h,217,25,c,720)+txt28(x,y+71,t,212,22,muted,500)}).join('');
- return s28(b+txt28(380,321,items[st-1][3],700,26,ink,650))
-},[int28('st','Follow the steps',1,6,1)],'forward');
+scene(1,'Using ML Studio',()=>s28(['Choose a chapter','Try a lesson','Explore a lab','Review your results'].map((v,j)=>txt28(380,65+j*75,(j+1)+' · '+v,680,30,teal,660)).join('')));
+scene(2,'Three maintenance tasks',()=>s28(['ML · Sensor readings → failure risk','Deep learning · Image → defect class','LLM · Technician notes → summary'].map((v,j)=>txt28(380,80+j*100,v,695,29,teal,660)).join('')));
+
+
+
+
+
+
+
+
+
+
+
  scene(3,'The imitation game · 1950',({reveal})=>{
   let b=symbol28(380,63,'lens',ink,45,fog28)+tx(380,136,'Judge',22,ink,680);
   for(let j=0;j<2;j++){let x=j?565:195,c=colors[j];b+=arrow(328+j*104,72,x,163,c)+rect(x-145,174,290,105,shade28[j],16)+tx(x,209,'Reply '+'AB'[j],21,c,700)+[0,1].map(k=>line(x-90,236+19*k,x+(k?35:86),236+19*k,c,5)).join('')+pill(x,321,reveal?['Person','Machine'][j]:'Identity hidden',c,shade28[j],188)}
@@ -3989,8 +4001,8 @@ courseClass28()
 
 // Course copy accompanies the actual interactive visual on each page.
 function revise28(i,v){for(let k in v)coursePath[i][k]=v[k]}
-revise28(1,{2:'Move the boundary between the two groups. The points stay fixed, but the number of correct decisions changes.'});
-revise28(2,{1:'First define the prediction task. Then prepare the observations, choose a learning method and decide how to measure its errors.'});
+
+
 revise28(3,{2:'The judge sees two written replies. Reveal the identities after making a choice. The quality being tested is conversational performance.'});
 revise28(4,{2:'Kasparov won the 1996 match. Deep Blue won in 1997. The small search tree illustrates why evaluating more moves ahead requires more computation.'});
 
@@ -4066,7 +4078,24 @@ function update28(){
  page.querySelectorAll('[data-option28]').forEach(b=>b.setAttribute('aria-pressed',d.v[b.dataset.option28]===+b.dataset.value));
  setPace()
 }
+function compare86(){
+ return '<div class="compare86"><p class="k86">One maintenance problem · Three approaches</p><h1>ML, deep learning &amp; LLMs</h1><p class="summary86">Machine learning (ML) is the broad field. Deep learning is a branch of ML. Modern large language models (LLMs) use deep learning to process and generate language.</p><div class="cards86">'+[
+ ['01','Machine learning','Predict a failure','A decision tree uses columns such as average vibration, temperature and operating hours.','Sensor table','Failure risk'],
+ ['02','Deep learning','Detect a crack','A convolutional neural network learns visual features such as edges and cracks from inspection images.','Camera image','Defect class'],
+ ['03','Large language models','Summarize a repair','A Transformer trained on large amounts of text generates a summary token by token. Check its claims against the report.','Technician’s notes','Draft summary']
+ ].map(([n,name,task,desc,x,y])=>'<section><small>'+n+' · '+name+'</small><h2>'+task+'</h2><p>'+desc+'</p><b>'+x+' → '+y+'</b></section>').join('')+'</div><details><summary>Is every deep learning model an LLM?</summary><p>No. A network that classifies cracks in images uses deep learning without being a language model. Choose the method that fits your data and the output you need.</p></details></div>'
+}
+function opening86(i){
+ page.className='open86';page.scrollTop=0;
+ page.innerHTML=i===1?'<div class="tour86"><div class="intro86"><p class="k86">Getting started · 3 min 56 sec</p><h1>How to use ML Studio</h1><p>Follow the video or jump to a topic. The tour shows an earlier layout. Use <b>Core library</b> for the original lessons and <b>Part 6</b> for deep learning.</p></div><div class="player86"><video controls playsinline preload="metadata" aria-label="ML Studio video tutorial with English subtitles" poster="assets/video/guide.jpg" src="assets/video/guide.mp4"></video><a href="assets/video/guide.mp4" target="_blank" rel="noopener">Open video in a new tab ↗</a></div><div class="jump86">'+[[0,'Home and navigation'],[35,'Answer a question'],[71,'Find a lesson'],[88,'Try a neural network lab'],[137,'Practice and review'],[180,'Glossary and progress'],[208,'Study on your phone']].map(([sec,name])=>'<button data-time86="'+sec+'"><b>'+Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')+'</b>'+name+'</button>').join('')+'<button class="go86" data-src="2">Continue to ML, DL &amp; LLMs →</button></div></div>':'<div class="wrap86">'+compare86()+'<div class="actions86"><button data-src="3" class="go86">Continue to AI history →</button><button data-dl="1">Start neural networks ↗</button></div></div>';
+ if(i===1){
+ let video=page.querySelector('video');
+ page.querySelectorAll('[data-time86]').forEach(b=>b.onclick=()=>{video.currentTime=+b.dataset.time86;video.play().catch(()=>{});video.scrollIntoView({block:'nearest'})});
+ video.onended=()=>page.querySelector('.go86')?.focus({preventScroll:true});
+ }
+}
 function renderCourse28(){
+ if(orig===1||orig===2){opening86(orig);return}
  let i=orig,d=scenes[i],a=coursePath[i],answered=explainedSlide===i,canWalk=workAt27[i],more=links27[i],changed=d.knobs.length;
  page.className=focus?'lesson guidedCourse focus newCourse':'lesson guidedCourse newCourse';
  let details=expanded28.has(i);
@@ -5485,7 +5514,7 @@ function openPicture81(n){
  dialog.showModal();
 }
 function addStudy81(n){
- if([2,91,107,122].includes(n)&&!focus&&!walk27)page.querySelector('.copy')?.insertAdjacentHTML('beforeend','<button class="to85" data-dl="1">Part 6 · Deep learning →</button>');
+ if([2,91,107,122].includes(n)&&!focus&&!walk27)page.querySelector('.copy')?.insertAdjacentHTML('beforeend','<button class="to85" data-dl="resume">Part 6 · Deep learning →</button>');
  if(walk27||focus)return;
  let col=page.querySelector('.copy');if(!col)return;
  let a=coursePath[n],note=S.note?.[n]||'';
@@ -6305,6 +6334,7 @@ function paintMarks(){
 function augmentCourse(){
  let n=orig;if(!n||n<1)return;
  S.seen[n]=1;S.last=n;save();
+ if(n<=2)return;
  let panel=page.querySelector('.panel28');
  if(panel&&!walk27){
   fixTabRoles(panel);addFigures81(n,panel);
@@ -6377,9 +6407,9 @@ function feature81(type){
 }
 renderHome=function(){
  let last=S.last&&S.last>1?clampN(S.last):0;
- let go=last?'Continue · '+pad(last):'Start course';
+ let go=last?'Continue · '+pad(last):'Start · Video tour';
  let reviews=Object.values(S.mark).filter(t=>t==='rev').length;
- page.innerHTML='<div class="home81"><div class="hero81"><div class="intro81">'+logos()+'<h1>AI, Machine Learning<br> <i>&amp; Deep Learning</i></h1><div class="names81"><strong>Prof. FRI Mouhsene</strong><small>Euromed Polytechnic School</small></div><div class="heroBtns81"><button class="primary" data-src="'+(last||1)+'" title="'+esc42(title42(last||1))+'">'+icon('play')+go+'</button><button class="outline81" data-v42="deck">'+icon('deck')+'Core library · 122</button></div></div><section class="feature81" aria-label="Featured experiments"><div class="reel81"></div><div class="boundary81" hidden><div class="viz" id="viz"></div><div class="introctl">'+controlsHTML(pages[0])+'<div id="status"></div>'+icButton('reset','reset','Reset boundary')+'</div></div><div class="mediaTabs81">'+[['nn','Network'],['kmeans','Clusters'],['linreg','Line fit'],['boundary','Boundary']].map(([k,l])=>'<button data-movie81="'+k+'">'+l+'</button>').join('')+'</div></section></div>'+
+ page.innerHTML='<div class="home81"><div class="hero81"><div class="intro81">'+logos()+'<h1>AI, Machine Learning<br> <i>&amp; Deep Learning</i></h1><div class="names81"><strong>Prof. FRI Mouhsene</strong><small>Euromed Polytechnic School</small></div><div class="heroBtns81"><button class="primary" data-src="'+(last||1)+'" title="'+esc42(title42(last||1))+'">'+icon('play')+go+'</button>'+(last?'<button class="outline81" data-src="1">Video tour</button>':'')+'<button class="outline81" data-v42="deck">'+icon('deck')+'Core library · 122</button></div></div><section class="feature81" aria-label="Featured experiments"><div class="reel81"></div><div class="boundary81" hidden><div class="viz" id="viz"></div><div class="introctl">'+controlsHTML(pages[0])+'<div id="status"></div>'+icButton('reset','reset','Reset boundary')+'</div></div><div class="mediaTabs81">'+[['nn','Network'],['kmeans','Clusters'],['linreg','Line fit'],['boundary','Boundary']].map(([k,l])=>'<button data-movie81="'+k+'">'+l+'</button>').join('')+'</div></section></div>'+
  '<section class="topics81"><div class="bar81"><h2>Course map</h2><div><button data-go="workshops">'+icon('flask')+'Labs</button><button data-v42="practice">'+icon('pencil')+'Practice</button><button data-v42="progress">'+icon('ok')+seenCount()+' / 122</button></div></div><div id="tiles">'+chapterCards81()+'</div></section>'+
  '<div class="homeFoot81"><div><button data-hpath="roadmap">'+icon('book')+'Learning path</button><button data-v42="gloss">'+icon('gloss')+'Glossary</button><button data-go="activities">'+icon('grid')+'Interactive lessons</button>'+(q82count()?'<button data-v42="qrev">'+icon('reset')+'Review questions'+(q82due().length?' · '+q82due().length+' due':'')+'</button>':'')+'<button id="install81" data-v42="install" hidden>Install app</button></div><small>AI26 Part 1 · AI, Machine Learning &amp; Deep Learning</small></div></div>';
  page.querySelectorAll('[data-movie81]').forEach(b=>b.onclick=()=>feature81(b.dataset.movie81));
@@ -8041,7 +8071,7 @@ let userToggle=0;
 document.addEventListener('click',e=>{if(e.target.closest('.v42try summary'))userToggle=Date.now()},true);
 document.addEventListener('toggle',e=>{let d=e.target;if(d.classList&&d.classList.contains('v42try')){let n=+d.dataset.n,mine=Date.now()-userToggle<800;if(mine){S.try[n]={...(S.try[n]||{}),open:d.open?1:0};save()}hideAnswers();if(d.open&&mine)setTimeout(()=>{try{d.scrollIntoView({block:'nearest',behavior:'smooth'})}catch{}},30)}},true);
 function syncChips(){document.querySelectorAll('[data-v42=dct]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===DK.ct));document.querySelectorAll('[data-v42=dpart]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.v===DK.part));document.querySelectorAll('[data-v42=dst]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===DK.st))}
-window.__v42key=e=>{if(document.querySelector('#dl85[open]')){e.stopImmediatePropagation();return}if(document.querySelector('#engRoom[open]')){e.stopImmediatePropagation();return}if(document.querySelector('.figureDialog81[open]')){e.stopImmediatePropagation();return}
+window.__v42key=e=>{if(e.target?.tagName==='VIDEO'||(e.target?.closest?.('.open86 button,.open86 summary,.open86 a')&&['Enter',' '].includes(e.key))){e.stopImmediatePropagation();return}if(document.querySelector('#dl85[open]')){e.stopImmediatePropagation();return}if(document.querySelector('#engRoom[open]')){e.stopImmediatePropagation();return}if(document.querySelector('.figureDialog81[open]')){e.stopImmediatePropagation();return}
 
  if(kbOpen()){if(e.key==='?'){document.getElementById('v42kb').close();e.preventDefault()}e.stopImmediatePropagation();return}
  if(e.key==='?'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/INPUT|TEXTAREA|SELECT/.test((e.target&&e.target.tagName)||'')&&!(e.target&&e.target.isContentEditable)){kbShow();e.preventDefault();e.stopImmediatePropagation();return}
@@ -8449,21 +8479,27 @@ function graph(x){
  return s+'</svg>'
 }
 function leave(){dialog.close();history.replaceState(null,'',back||'#course')}
+function before86(){
+ if(!dialog.open){deckClose();back=location.hash.startsWith('#deep-learning')?'#course':location.hash;dialog.showModal()}
+ history.replaceState(null,'','#deep-learning');
+ dialog.innerHTML='<div class="top85"><strong>Part 6 · Before neural networks</strong><button id="exit85">Close ×</button></div><div class="body85" tabindex="-1">'+compare86()+'</div><div class="nav85"><button id="begin86" class="next85">Start neural networks →</button>'+(last>1?'<button id="resume86">Resume lesson '+last+' →</button>':'')+'</div>';
+ dialog.querySelector('#exit85').onclick=leave;dialog.querySelector('#begin86').onclick=()=>show(1);let resume=dialog.querySelector('#resume86');if(resume)resume.onclick=()=>show(last);dialog.querySelector('.body85').focus({preventScroll:true});
+}
 function show(n){
  i=Math.max(0,Math.min(9,(Number(n)||1)-1));let [title,body,eq,unit,min,max,value,step,result,q,options,answer,why,lab]=lessons[i];
  if(!dialog.open){deckClose();back=location.hash.startsWith('#deep-learning')?'#course':location.hash;dialog.showModal()}
  history.replaceState(null,'','#deep-learning-'+(i+1));save();
- dialog.innerHTML='<div class="top85"><strong>Part 6 · Deep learning</strong><select aria-label="Deep learning lesson">'+lessons.map(([t],j)=>'<option value="'+(j+1)+'" '+(i===j?'selected':'')+'>'+(done[j]?'✓ ':'')+(j+1)+' · '+t+'</option>').join('')+'</select><button id="exit85">Close ×</button></div><div class="body85" tabindex="-1"><div class="cols85"><div><small>LESSON '+(i+1)+' OF 10</small><h2>'+title+'</h2><p>'+body+'</p><p class="eq85">'+eq+'</p><button class="lab85">Open '+catalog[lab][0]+' ↗</button></div><div class="box85"><div id="graph85"></div><label>'+unit+' · <b id="val85"></b><input type="range" min="'+min+'" max="'+max+'" value="'+value+'" step="'+step+'"></label><div id="result85" aria-live="polite"></div></div></div><div class="box85 test85"><small>CHECK YOUR UNDERSTANDING</small><p>'+q+'</p>'+options.map((o,j)=>'<button data-opt="'+j+'">'+o+'</button>').join('')+'<div role="status"></div></div></div><div class="nav85"><button id="prev85">'+(i?'← Back':'Course map')+'</button><small id="score85">'+progress85()+'/10 solved</small><button class="next85">'+(i===9?'Finish ✓':'Next →')+'</button></div>';
+ dialog.innerHTML='<div class="top85"><strong>Part 6 · Deep learning</strong><select aria-label="Deep learning lesson">'+lessons.map(([t],j)=>'<option value="'+(j+1)+'" '+(i===j?'selected':'')+'>'+(done[j]?'✓ ':'')+(j+1)+' · '+t+'</option>').join('')+'</select><button id="exit85">Close ×</button></div><div class="body85" tabindex="-1"><div class="cols85"><div><small>LESSON '+(i+1)+' OF 10</small><h2>'+title+'</h2><p>'+body+'</p><p class="eq85">'+eq+'</p><button class="lab85">Open '+catalog[lab][0]+' ↗</button></div><div class="box85"><div id="graph85"></div><label>'+unit+' · <b id="val85"></b><input type="range" min="'+min+'" max="'+max+'" value="'+value+'" step="'+step+'"></label><div id="result85" aria-live="polite"></div></div></div><div class="box85 test85"><small>CHECK YOUR UNDERSTANDING</small><p>'+q+'</p>'+options.map((o,j)=>'<button data-opt="'+j+'">'+o+'</button>').join('')+'<div role="status"></div></div></div><div class="nav85"><button id="prev85">'+(i?'← Back':'← Compare')+'</button><small id="score85">'+progress85()+'/10 solved</small><button class="next85">'+(i===9?'Finish ✓':'Next →')+'</button></div>';
  let $=q=>dialog.querySelector(q),slider=$('input');
  slider.oninput=()=>{let v=+slider.value;$('#val85').textContent=v;$('#result85').textContent=result(v);$('#graph85').innerHTML=graph(v)};slider.oninput();
- $('select').onchange=e=>show(e.target.value);$('#exit85').onclick=leave;$('#prev85').onclick=()=>i?show(i):(leave(),selectSlide(0));$('.next85').onclick=()=>i===9?(leave(),selectSlide(0)):show(i+2);
+ $('select').onchange=e=>show(e.target.value);$('#exit85').onclick=leave;$('#prev85').onclick=()=>i?show(i):before86();$('.next85').onclick=()=>i===9?(leave(),selectSlide(0)):show(i+2);
  $('.lab85').onclick=()=>{leave();network.launch(lab);let btn=document.createElement('button');btn.textContent='← Part 6 · Lesson '+(i+1);btn.className='to85';btn.dataset.dl=i+1;let host=page.querySelector('h2,h1');if(host)host.after(btn)};
  dialog.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{let ok=+b.dataset.opt===answer;dialog.querySelectorAll('[data-opt]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));b.classList.toggle('good85',ok);$('[role=status]').textContent=ok?'Correct. '+why:'Try again. '+why;if(ok){done[i]=true;save();$('#score85').textContent=progress85()+'/10 solved';$('select').options[i].textContent='✓ '+(i+1)+' · '+title}});
  $('.body85').focus({preventScroll:true})
 }
 dialog.oncancel=e=>{e.preventDefault();leave()};
-document.addEventListener('click',e=>{let b=e.target.closest('[data-dl]');if(b){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#engRoom[open]')?.close();document.dispatchEvent(new Event('dl85open'));show(b.dataset.dl==='resume'?last:b.dataset.dl)}},true);
-function route(h){let m=h.match(/^#deep-learning(?:-([1-9]|10))?$/);if(m)show(m[1]||1);else if(dialog.open)dialog.close()}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-dl]');if(b){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#engRoom[open]')?.close();document.dispatchEvent(new Event('dl85open'));if(b.dataset.dl==='resume')before86();else show(b.dataset.dl)}},true);
+function route(h){let m=h.match(/^#deep-learning(?:-([1-9]|10))?$/);if(m&&!m[1])before86();else if(m)show(m[1]);else if(dialog.open)dialog.close()}
 window.addEventListener('hashchange',e=>route(new URL(e.newURL).hash));
 let initial=window.__hubHash||location.hash;if(initial.startsWith('#deep-learning'))setTimeout(()=>route(initial),0);
 new MutationObserver(progress85).observe(page,{childList:true});progress85();

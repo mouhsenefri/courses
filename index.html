@@ -6328,12 +6328,30 @@ function feature81(type){
  let boundary=type==='boundary';
  page.querySelector('.boundary81').hidden=!boundary;target.hidden=boundary;
  page.querySelectorAll('[data-movie81]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.movie81===type));
- target.innerHTML='';if(boundary)return;
+ target.replaceChildren();
+ if(boundary){
+   const slider=page.querySelector('.boundary81 input[type=range]');
+   if(!slider)return;
+   const start=performance.now();
+   let manual=false;
+   slider.addEventListener('input',e=>{if(e.isTrusted)manual=true});
+   function animate(now){
+     if(manual||!slider.isConnected||homeMedia81!=='boundary'||target.animationStart!==start)return;
+     const lo=Number(slider.min||0),hi=Number(slider.max||100);
+     const prev=slider.value;
+     slider.value=lo+(hi-lo)*(.5-.45*Math.cos((now-start)*Math.PI/5000));
+     if(prev!==slider.value)slider.dispatchEvent(new Event('input',{bubbles:true}));
+     requestAnimationFrame(animate);
+   }
+   target.animationStart=start;
+   requestAnimationFrame(animate);
+   return;
+ }
  let [name,id]=movies81[type];
- target.innerHTML='<video muted loop playsinline preload="none" aria-label="'+name+'" poster="assets/video/'+type+'.jpg" src="assets/video/'+type+'.mp4"></video><button class="clip81" aria-label="Play '+name+'">'+icon('play')+'<span>Play</span></button><div class="reelCaption81"><span>'+name+'</span><button data-studio="'+id+'">'+icon('flask')+'Open lab</button></div>';
- let video=target.querySelector('video'),play=target.querySelector('button');
- const ui=()=>{let t=video.paused?'Play':'Pause';play.setAttribute('aria-label',t+' '+name);play.innerHTML=icon(video.paused?'play':'pause')+'<span>'+t+'</span>'};
- play.onclick=video.onclick=()=>video.paused?video.play().catch(()=>toast('Open the lab to explore this model.')):video.pause();video.onpause=video.onplay=ui
+ target.innerHTML='<video autoplay muted loop playsinline preload="auto" aria-label="'+name+'" poster="assets/video/'+type+'.jpg" src="assets/video/'+type+'.mp4"></video><div class="reelCaption81"><span>'+name+'</span><button data-studio="'+id+'">'+icon('flask')+'Open lab</button></div>';
+ const video=target.querySelector('video');
+ video.muted=true;
+ video.play().catch(()=>{if(video.isConnected)video.controls=true});
 }
 renderHome=function(){
  let last=S.last&&S.last>1?clampN(S.last):0;

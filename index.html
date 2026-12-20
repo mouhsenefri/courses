@@ -3243,7 +3243,7 @@ AI & machine learning|How can a machine learn from examples? Start with a task, 
 The course roadmap|Define the task, prepare the data and choose a learning method. Then compare ways to make a prediction.|Regression predicts a number. Classification selects a category. In Part 6, neural networks learn features for either task.|Which parts introduce the two prediction tasks, and how does deep learning connect them?|Part 4 covers regression and Part 5 covers classification. Part 6 uses a linear output for a numerical target or a sigmoid output for a binary label.
 Turing’s question|In 1950 Alan Turing proposed judging a machine by an observable task. The imitation game uses written conversation.|A judge exchanges messages and tries to tell a human from a machine. The judgment is the observable outcome.|What does a successful performance demonstrate?|It shows how convincing the responses were under those conditions. Other abilities need their own tests.
 Deep Blue and Kasparov|In chess, the program can search possible moves, evaluate the resulting positions and select a strong continuation.|Read the match results in order. Kasparov won in 1996. Deep Blue won the 1997 rematch.|What makes chess suitable for search?|Each position has legal moves, known rules and a clear outcome. A program can compare the consequences of alternative moves.
-From brain to model|The biological analogy helps us remember the parts of an artificial neuron. Signals arrive, combine and produce an output.|Follow the inputs through their weights. Add a bias and apply an activation to turn the combined signal into a response.|What does a larger weight do?|It amplifies the contribution of that input. Whether the combined score rises or falls also depends on the input’s sign.
+How Deep Blue won the rematch|In New York in May 1997, Garry Kasparov and IBM’s Deep Blue played six games. Each win earned one point and each draw gave both sides half a point.|Kasparov won the first game. Deep Blue won the second. After three draws, the score was tied before the final game.|How could Deep Blue win the match with only two victories?|Two wins plus three draws gave Deep Blue 3½ points. Kasparov had one win and three draws, for 2½ points.
 Learning from examples|A traditional program receives rules and data. A supervised learning algorithm receives examples with answers and estimates a prediction rule.|Follow the arrows in each diagram. The rule is supplied in the first and learned in the second.|Where do the answers enter supervised learning?|During training, known targets let us measure mistakes. At prediction time the model receives only the available inputs.
 When rules become difficult|Writing every exception by hand is difficult when many signals interact or the patterns change over time.|Compare the two columns. A learned rule can be fitted again on recent examples, provided reliable outcomes are available.|How would we detect an outdated model?|Track error on recent cases with known outcomes. A sustained deterioration is a reason to investigate.
 Where AI is used|The examples span speech, images, health, cities, advertising and generated content. Each requires a concrete task.|Choose one application. Describe what enters the system and what the user expects to receive.|What might a speech system learn?|It can learn to turn a recorded sound signal into a sequence of words using recordings paired with transcripts.
@@ -3371,7 +3371,7 @@ coursePath.forEach((a,i)=>{if(i)pack.labels[i]=a[0]});
 function helpKey(){if(networkOpen||isLecture())explainAction();else{if(walk27){walk27=null}focus=false;expanded28.has(orig)?expanded28.delete(orig):expanded28.add(orig);render()}}
 const segments=[[1,'Introduction'],[17,'Data preprocessing'],[55,'ML fundamentals'],[65,'Linear regression'],[92,'Classification'],[108,'Exercises & solutions'],[116,'Core recap']];
 const tag27=i=>segments.filter(g=>i>=g[0]).at(-1)[1];
-const links27={3:1,4:1,5:36,6:2,7:2,10:2,12:3,13:3,14:4,15:5,16:3,18:6,19:6,20:7,24:10,25:33,31:9,33:10,34:11,35:11,36:12,37:13,38:14,39:14,40:13,41:16,42:15,43:15,44:17,45:19,46:18,47:19,48:17,49:19,50:20,51:20,52:6,53:6,54:8,55:6,57:3,58:3,59:21,60:24,61:4,62:22,63:5,64:23,65:24,66:24,67:24,68:2,69:24,70:24,71:24,72:24,73:24,74:24,75:24,76:2,77:25,78:25,80:27,81:27,82:27,83:28,84:28,85:29,86:29,87:29,88:29,89:29,90:16,91:30,92:31,93:32,94:31,95:31,96:32,97:37,98:32,100:32,101:32,102:32,103:32,104:34,105:35,107:41,108:11,109:12,110:44,111:44,112:45,113:45,114:46,115:46,117:3,118:16,119:22,120:45,121:35,122:53};
+const links27={3:1,4:1,6:2,7:2,10:2,12:3,13:3,14:4,15:5,16:3,18:6,19:6,20:7,24:10,25:33,31:9,33:10,34:11,35:11,36:12,37:13,38:14,39:14,40:13,41:16,42:15,43:15,44:17,45:19,46:18,47:19,48:17,49:19,50:20,51:20,52:6,53:6,54:8,55:6,57:3,58:3,59:21,60:24,61:4,62:22,63:5,64:23,65:24,66:24,67:24,68:2,69:24,70:24,71:24,72:24,73:24,74:24,75:24,76:2,77:25,78:25,80:27,81:27,82:27,83:28,84:28,85:29,86:29,87:29,88:29,89:29,90:16,91:30,92:31,93:32,94:31,95:31,96:32,97:37,98:32,100:32,101:32,102:32,103:32,104:34,105:35,107:41,108:11,109:12,110:44,111:44,112:45,113:45,114:46,115:46,117:3,118:16,119:22,120:45,121:35,122:53};
 const presets27={43:{x:32},50:{n:1,w:1},53:{tr:60,va:20},73:{b:4,w:.5},74:{b:4.85,w:.491},75:{b:4.85,w:.491},78:{last:75},86:{rate:.002,step:0},87:{rate:.002,step:1},88:{rate:.002,step:1},89:{rate:.002,step:2},95:{fp:180,fn:10},97:{x:0},100:{b:-3,w:1.5,t:.5},101:{b:-5,w:1.5,t:.5},102:{b:-6,w:1.25,t:.5},103:{b:-6,w:1.25,t:.5}};
 let explainedSlide=0,returnFrom=0;
 function explore27(){
@@ -3597,7 +3597,15 @@ scene(2,'Six parts of the course',({st})=>{
   for(let d=0;d<=depth;d++)for(let j=0;j<2**d;j++){let [x,y]=pos(d,j);b+=dot(x,y,d===0?15:10,j?blue:teal);if(d===depth)b+=txt28(x+24,y+6,['+3','+2','+1','−2','+2','0','−1','−3'][j],65,18,j?muted:teal,650,'start')}
   return s28(b,'This small search tree gives each position two continuations. Each extra level doubles the number of final positions to evaluate.',['Depth',depth],['Final positions',2**depth],['All positions',2**(depth+1)-1])
  },[int28('depth','Moves ahead',1,3,3)]);
- bridge(5,36,{name:'Two inputs, one artificial neuron',lab:'forward'});
+ scene(5,'The 1997 rematch · game by game',({game})=>{
+ let scores=[0,1,.5,.5,.5,1],bluePts=scores.slice(0,game).reduce((s,x)=>s+x,0),human=game-bluePts;
+ let b=txt28(380,39,'New York · May 1997',680,24,ink,700);
+ ['Kasparov','Deep Blue'].forEach((name,r)=>{
+ let y=152+75*r;b+=txt28(16,y,name,151,24,ink,680,'start')+txt28(694,y,String(r?bluePts:human),90,30,teal,700);
+ scores.forEach((v,j)=>{let x=206+j*77,p=r?v:1-v;if(!r)b+=tx(x,91,String(j+1),22,muted,600);b+=rect(x-33,y-40,66,60,j>=game?fog28:p===1?teal:p===0?peach:pale,10)+tx(x,y,j>=game?'–':p===.5?'½':String(p),27,j<game&&p===1?'white':ink,700)})});
+ b+=tx(694,91,'Total',22,muted,600)+tx(75,91,'Game',22,muted,600)+txt28(380,312,['Kasparov takes the lead','Deep Blue equalizes','Draw · 1½ each','Draw · 2 each','Draw · 2½ each','Deep Blue wins 3½–2½'][game-1],715,28,teal,700);
+ return s28(b,['Kasparov wins the opening game.','Deep Blue wins game two and ties the match.','Both players earn half a point.','A second consecutive draw keeps the scores level.','Three consecutive draws leave the match tied.','Deep Blue wins game six and takes the match.'][game-1])
+ },[int28('game','Games played',1,6,6)]);
  scene(6,'What is given and what is learned?',({k})=>{
  let b='';[['Programming','Data + rules','Answers'],['Supervised learning','Data + answers','Prediction rule']].forEach(([l,a,c],j)=>{
   let y=97+167*j,col=colors[j];b+=rect(25,y-65,710,130,k===j?shade28[j]:'#f5f8f7',16)+tag28(57,y-27,l,col,260,20).replace('text-anchor="middle"','text-anchor="start"')+txt28(172,y+24,a,230,23,ink,640)+arrow(295,y+17,353,y+17,col)+symbol28(399,y+17,j?'brain':'gear',col,34,'white')+arrow(445,y+17,488,y+17,col)+txt28(607,y+24,c,197,23,col,680)
@@ -3981,7 +3989,7 @@ revise28(1,{2:'Move the boundary between the two groups. The points stay fixed, 
 revise28(2,{1:'First define the prediction task. Then prepare the observations, choose a learning method and decide how to measure its errors.'});
 revise28(3,{2:'The judge sees two written replies. Reveal the identities after making a choice. The quality being tested is conversational performance.'});
 revise28(4,{2:'Kasparov won the 1996 match. Deep Blue won in 1997. The small search tree illustrates why evaluating more moves ahead requires more computation.'});
-revise28(5,{1:'An artificial neuron combines weighted inputs and transforms the result. The analogy with a biological neuron helps us name the parts of the model.'});
+
 revise28(9,{1:'A voice assistant must connect sound with an intended action. A photo service uses a related sequence to turn pixels into a tag.'});
 revise28(13,{2:'Observe the input and the answer together. After three solved problems, apply the proposed rule to a new input.'});
 revise28(14,{2:'Follow the mixed collection into three groups. Compare the shapes and colors within each output group.'});
@@ -4060,7 +4068,7 @@ function renderCourse28(){
  let details=expanded28.has(i);
  let extra=walk27?'':'<button class="teach" data-go="explain">'+icon('book')+(details?'Lesson':'Explain')+'</button>';
  let question='<div class="check '+(answered?'sol':'')+'"><div class="key">'+icon(answered?'ok':'ask')+(answered?'Answer':'Question')+'<span id="which28">'+(walk27||changed28(d)?' · Course example':'')+'</span></div><p>'+(answered?a[4]:a[3])+'</p><div class="flex">'+extra+'<button class="link" data-go="answer">'+(answered?'Hide answer':'Reveal answer')+icon(answered?'up':'down')+'</button><button class="terms" data-go="terms">Glossary</button></div></div>';
- let copy='<div class="copy"><div class="over">'+tag27(i)+' <em>/</em> '+pad(i)+'</div><h1>'+a[0]+'</h1><p class="lead">'+a[1]+'</p><div class="example27" id="reading27" aria-live="polite"></div>'+question+'</div>';
+ let copy='<div class="copy"><div class="over">'+tag27(i)+' <em>/</em> '+pad(i)+'</div><h1>'+a[0]+'</h1><p class="lead">'+a[1]+'</p>'+(i===4?'<figure style="margin:0 0 .8rem"><a href="https://www.computerhistory.org/chess/stl-431e1a07b22e1/" target="_blank" rel="noopener noreferrer" style="display:block;color:#006d64"><img src="https://images.computerhistory.org/chess/kasparov-vs-deep-blue.may-1997.corbis-nf1108205.jpg?w=600" alt="Garry Kasparov playing against IBM’s Deep Blue in May 1997" referrerpolicy="no-referrer" style="display:block;width:100%;height:auto;max-height:clamp(165px,28vh,310px);object-fit:contain;background:#102e38;border-radius:12px"><figcaption style="font-size:max(12px,.78em);line-height:1.4;margin-top:.35rem">Kasparov vs. Deep Blue · May 1997<br>© Najlah Feanny/CORBIS SABA · Computer History Museum ↗</figcaption></a></figure>':'')+'<div class="example27" id="reading27" aria-live="polite"></div>'+question+'</div>';
  if(details&&!walk27){
   let result=d.render(d.v);
   copy='<div class="copy studySteps"><div class="over">'+tag27(i)+' <em>/</em> '+pad(i)+'</div><h1>'+a[0]+'</h1>'+stepBox(1,'Main idea',a[1])+stepBox(2,'Reasoning',a[2])+stepBox(3,result.reading?'Read the visual':'Key question','<span id="reading27" aria-live="polite"></span>')+'<div class="coachEnd"><button class="teach" data-go="explain">'+icon('left')+'Lesson</button>'+(more?'<button class="terms" data-go="explore">Related lesson</button>':'')+'<button class="terms" data-go="terms">Glossary</button></div></div>'
@@ -4185,14 +4193,14 @@ const STAGES=[
  warm:'Name one decision in your engineering field where you could write the rule yourself, and one where you could not.',
  warmA:'A unit-price calculation follows a written rule. Predicting which machine will fail next week depends on many interacting signals, so it is a better candidate for learning from examples.',
  goals:['Explain Turing’s 1950 question and why Deep Blue’s 1997 win is a milestone for search-based AI.',
-  'Describe an artificial neuron as weighted inputs, a bias and an activation.',
+  'Use wins and draws to explain the outcome of the 1997 chess match.',
   'Decide whether a problem needs an explicit equation or machine learning.',
   'Tell supervised, unsupervised and reinforcement learning apart from the feedback available.'],
  ideas:['Machine learning estimates a rule from data instead of receiving it from a programmer.',
   'Use an equation when the rule is explicit, deterministic, has few known exceptions and must be audited.',
   'Use ML when many variables interact, rules are hard to write, representative data exist and errors can be measured.',
   'Labels → supervised. No labels → unsupervised. Rewards from trial and error → reinforcement.'],
- formulas:[['Known rule','price = quantity × unit price'],['Learned model','ŷ = f(X), estimated from examples'],['Artificial neuron','output = activation(w₁x₁ + … + wₙxₙ + b)']],
+ formulas:[['Known rule','price = quantity × unit price'],['Learned model','ŷ = f(X), estimated from examples'],['Chess match','Points = wins + ½ × draws']],
  myths:[['AI means machines that think like humans.','Most AI systems solve one narrow, well-defined task, such as recognizing speech or predicting a failure.',8],
   ['Machine learning always beats a formula.','When a reliable rule exists, the equation is exact, cheaper and easier to audit.',10],
   ['Reinforcement learning needs a labeled answer sheet.','It learns from the consequences of its actions: rewards and penalties.',15]]},
@@ -4302,7 +4310,7 @@ s1:[['s1a','In 1950, what did Alan Turing propose to judge?',['Whether a judge c
  ['s1b','A chess program beat the world champion in 1997. What does that win show?',['The program searches and evaluates chess positions very well','The program thinks like a human in general','The program has passed the Turing test'],0,'Deep Blue searched and evaluated moves within the rules of one game. Each ability needs its own test: chess says nothing about conversation (lesson 3).',4],
  ['s1c','Total price = quantity × unit price. Should you train a model?',['No, the rule is explicit and exact','Yes, ML is always more accurate','Yes, as soon as there are many rows'],0,'Multiplication gives the exact result. A learned approximation would only add error.',10],
  ['s1d','A baby smiles after tasting chocolate and rejects a rock. Which learning type does this illustrate?',['Supervised learning','Unsupervised learning','Reinforcement learning'],2,'The learner acts, receives positive or negative feedback, and changes future choices.',15],
- ['s1e','In an artificial neuron, what does a larger weight do?',['It amplifies that input’s contribution to the combined score','It removes the bias','It makes the output always positive'],0,'Each input is multiplied by its weight before the sum and the activation.',5]],
+ ['s1e','How many points did Deep Blue earn from two wins and three draws?',['3½','2','5'],0,'Each draw is worth half a point, so 2 + 3 × ½ = 3½.',5]],
 s2:[['s2a','Age is numeric, strongly skewed and has a few extreme values. Which imputation fits?',['Mean','Median','Mode'],1,'The median is robust to skew and outliers. The mean would be pulled toward the extremes.',35],
  ['s2b','Ages are 28, 32, 36 and 50. What is the min–max scaled value of 32?',['0.18','0.25','0.50'],0,'(32 − 28) / (50 − 28) = 4 / 22 ≈ 0.18.',43],
  ['s2c','Favorite color has r = 0.08 with income, computed on four rows with arbitrary color codes. What should you do?',['Compare validation scores with and without the color feature','Drop it: a weak correlation proves it is useless','Keep it: any non-zero correlation helps'],0,'With arbitrary codes and four rows, 0.08 is weak evidence either way. Test the decision on validation data, as lesson 47 does.',47],
@@ -6049,7 +6057,7 @@ const spoken=t=>String(t).replace(/<[^>]+>/g,'').replace(/\s*\([^)]*\)/g,'').tri
 // French equivalents and lesson links for the V41 glossary terms
 const GLX={
  'Accuracy':['exactitude (taux de bonnes prédictions)',[95,100,101,102,114,115,121]],
- 'Activation':['fonction d’activation',[5,96,97,107]],
+ 'Activation':['fonction d’activation',[96,97,107]],
  'AUC':['aire sous la courbe ROC',[]],
  'Baseline':['modèle de référence',[11,55,56,106,122]],
  'Batch':['lot (mini-lot)',[91]],
@@ -6096,7 +6104,7 @@ const GLN=[
  ['Artificial intelligence (AI)','intelligence artificielle (IA)','Systems that perform tasks that usually need human intelligence: understanding speech, playing chess, recognizing images or anticipating a machine failure.',[3,4,8,9]],
  ['Machine learning','apprentissage automatique','Learning a prediction rule from examples instead of writing the rule by hand. The model improves as it sees more data.',[6,7,10]],
  ['Turing test','test de Turing','Alan Turing’s 1950 test: a judge exchanges text messages with a person and a machine. If the judge cannot reliably tell them apart, the machine passes.',[3,117]],
- ['Neural network','réseau de neurones','Layers of simple units inspired by neurons. Each unit computes a weighted sum of its inputs and applies an activation; training adjusts the weights.',[5,107]],
+ ['Neural network','réseau de neurones','Layers of simple units inspired by neurons. Each unit computes a weighted sum of its inputs and applies an activation; training adjusts the weights.',[107]],
  ['Deep learning','apprentissage profond','Neural networks with many layers that learn their own features from raw data such as images, sound or signals. They need more data and computing power than classical models.',[107]],
  ['Supervised learning','apprentissage supervisé','Learning from examples that include the expected answer (the label). Regression and classification are supervised tasks.',[12,13,16,57,58]],
  ['Unsupervised learning','apprentissage non supervisé','Learning from inputs without answers, to discover structure such as groups of similar observations.',[12,14,16,61,62]],
@@ -7753,7 +7761,7 @@ function hubStudy(){fixTabRoles(document.getElementById('hub'));
 // the model answer; questions marked "Review later" come back after 1, 3 and 7 days; the lessons that use
 // personal data carry a responsible-AI prompt; lessons 106, 116 and 122 show how a report is judged.
 const STAGE82=[
- {id:'s1',t:'Introduction & history',r:[[1,16]],g:['Explain Turing’s 1950 question and why Deep Blue’s 1997 win is a milestone for search-based AI.','Describe an artificial neuron as weighted inputs, a bias and an activation.','Decide whether a problem needs an explicit equation or machine learning.','Tell supervised, unsupervised and reinforcement learning apart from the feedback available.']},
+ {id:'s1',t:'Introduction & history',r:[[1,16]],g:['Explain Turing’s 1950 question and why Deep Blue’s 1997 win is a milestone for search-based AI.','Use wins and draws to explain the outcome of the 1997 chess match.','Decide whether a problem needs an explicit equation or machine learning.','Tell supervised, unsupervised and reinforcement learning apart from the feedback available.']},
  {id:'s2',t:'Data preprocessing',r:[[17,22],[34,54]],g:['Describe the seven preparation tasks and split before fitting transformations.','Choose mean, median, mode or deletion for missing values, and fix duplicates, outliers and inconsistent categories.','Encode categories with one-hot or label codes and scale features with min–max or standardization.','Select features with Pearson correlation, weight rare classes and split the data without leakage.']},
  {id:'s3',t:'Industrial AI case studies',r:[[23,33]],g:['Turn an industrial question into an ML task: inputs X, target y, regression or classification.','Explain a virtual sensor that predicts a laboratory value before it is available.','Compare candidate models, for example linear regression, a random forest or a neural network, on the same split and with the same metric.','Choose a metric that matches the operating decision: maintenance, quality or energy.']},
  {id:'s4',t:'ML fundamentals',r:[[55,64]],g:['Identify supervised training pairs (X, y) and tell classification from regression.','Explain how clustering groups unlabeled observations and what dimensionality reduction does.','Describe the reinforcement loop: agent, action, reward and policy, with exploration versus exploitation.','Match a scenario to a learning type and an algorithm, as in Exercise 2.']},

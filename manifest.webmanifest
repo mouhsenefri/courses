@@ -1,7 +1,7 @@
 {
-  "name": "AI & Machine Learning Studio",
+  "name": "AI, Machine Learning & Deep Learning · ML Studio",
   "short_name": "ML Studio",
-  "description": "Interactive machine learning lessons, experiments and practice for desktop and mobile.",
+  "description": "Interactive AI, machine learning and deep learning lessons, experiments and practice for desktop and mobile.",
   "id": "./",
   "start_url": "./?edition=fri-mouhsene",
   "scope": "./",

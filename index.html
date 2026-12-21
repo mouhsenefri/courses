@@ -3026,6 +3026,8 @@ function guidedStudio(s){
  {id:'ann',hash:'ann18-train',title:'07 · Neural network depth',task:'Choose binary circle classification. Train a network with zero hidden layers (A), then one or more hidden layers (B). Keep other settings and epoch count the same.',hint:'Use the same seed, training duration and optimizer.',change:'H',check:(a,b)=>a.cfg.task==='binary'&&a.cfg.dataset==='circle'&&Array.isArray(a.cfg.H)&&Array.isArray(b.cfg.H)&&a.cfg.H.length===0&&b.cfg.H.length>0&&a.epoch===b.epoch,why:'Same binary circle experiment and epochs; zero → hidden layers'},
  {id:'project',hash:'project19-4',title:'08 · Engineering model selection',task:'Train all four models on Building energy (A). Change only tree maximum depth and retrain (B). Compare validation MSE across models.',hint:'Use the same dataset, features and preprocessing.',change:'depth',check:(a,b)=>a.dataset==='Building energy'&&b.dataset==='Building energy'&&a.cfg.depth!==b.cfg.depth&&a.signature===b.signature,why:'Same building data and preparation; different tree depth'}];
 const catalog={
+ cnn:['CNN Studio','Image classification · Filters and feature maps',7],
+ lstm:['LSTM Studio','Sequence classification · Gates and memory',7],
  ann:['Neural networks','Train, evaluate and export a network · Part 6',7],
  kmeans:['K-means clustering','Centroids, inertia and silhouette',4],
  multiple:['Multiple regression','Least squares, gradients and ridge',5],
@@ -3049,7 +3051,9 @@ function advancedFor(s){return ({3:'linear',6:'prep',7:'project',8:'project',9:'
 function tinyArt(k){
  const q=(x,y,r=3,col=teal)=>dot(x,y,r,col,'none');
  let v='';
- if(['ann','forward','keras'].includes(k)){for(let i=0;i<3;i++)for(let j=0;j<4;j++)v+=line(9,10+14*i,30,5+13*j,'#84bcb2',1.4)+line(30,5+13*j,52,16+16*(i%2),'#b8cbc9',1);
+ if(k==='cnn')v=seq(16,i=>rect(4+12*(i%4),2+12*Math.floor(i/4),10,10,i%4===2?teal:'#cbe6e0',2)).join('');
+ else if(k==='lstm')v=line(6,25,54,25,teal,3)+seq(3,i=>rect(2+20*i,17,16,16,i===1?coral:teal,4)+path('M'+(6+20*i)+' 17v-9h9v9',teal,2)).join('');
+ else if(['ann','forward','keras'].includes(k)){for(let i=0;i<3;i++)for(let j=0;j<4;j++)v+=line(9,10+14*i,30,5+13*j,'#84bcb2',1.4)+line(30,5+13*j,52,16+16*(i%2),'#b8cbc9',1);
  v+=seq(3,i=>q(9,10+14*i,3.6)).join('')+seq(4,i=>q(30,5+i*13,3.5,ink)).join('')+q(52,16,4,coral)+q(52,32,4,coral)}
  else if(k==='kmeans'||k==='iris')v=seq(3,j=>seq(6,i=>q([14,44,32][j]+9*Math.sin(i*6.8),[16,8,35][j]+6*Math.cos(i*7.8),2.7,colors[j])).join('')).join('');
  else if(k==='svm'||k==='logistic')v=path(k==='svm'?'M6 45L51 4':'M5 43C34 43 24 5 53 5',ink,2.6)+[[7,25],[18,17],[15,8],[34,33],[49,26],[45,39]].map(([x,y],i)=>q(x,y,3.6,i<3?teal:coral)).join('');
@@ -3061,7 +3065,7 @@ let browserTab=0;
 function studioLibrary(q){
  const nav='<div class="libnav">'+['Studios','Guided exercises · '+allLabs.length,'Practice & review'].map((a,i)=>'<button data-wx="library" data-value="'+i+'" aria-pressed="'+(browserTab===i)+'">'+a+'</button>').join('')+'</div>';
  let entries=Object.entries(catalog).filter(([id])=>id!=='keras').filter(([id,[a,b]])=>q?(a+' '+b+' '+id).toLowerCase().includes(q):!browserTab?!['study','trials'].includes(id):browserTab===2&&['study','trials'].includes(id));
- const groups=[['Part 1 · Introduction to AI','bandit'],['Part 2 · Data preparation','prep','scale'],['Part 3 · ML fundamentals','kmeans'],['Part 4 · Linear regression','linear','multiple','poly','optim'],['Part 5 · Classification','logistic','svm','iris'],['Part 6 · Deep learning','forward','ann'],['Practice & review','project','study','trials']];
+ const groups=[['Part 1 · Introduction to AI','bandit'],['Part 2 · Data preparation','prep','scale'],['Part 3 · ML fundamentals','kmeans'],['Part 4 · Linear regression','linear','multiple','poly','optim'],['Part 5 · Classification','logistic','svm','iris'],['Part 6 · Deep learning','forward','ann','cnn','lstm'],['Practice & review','project','study','trials']];
  let cards=groups.flatMap(([name,...ids])=>{const items=ids.map(id=>entries.find(([k])=>k===id)).filter(Boolean);return items.length?['<h3 style="grid-column:1/-1;margin:12px 0 0">'+name+'</h3>',...items.map(([k,[a,b]])=>'<button data-studio="'+k+'">'+tinyArt(k)+'<span><strong>'+a+'</strong><small>'+b+'</small></span>'+icon('right')+'</button>')]:[]});
  let previous=-1;
  let guided=(!q&&browserTab!==1)?'':allLabs.map(p=>{let a=p.activity;if(q&&!(a.title+' '+a.lab+' '+chapters[p.ch]).toLowerCase().includes(q))return '';let group=p.no>=116?'Review':p.no>=108?'Exercises':p.no===107?'Part 6 · Deep learning':topicLabel26(p.ch)+' / '+chapters[p.ch];let head=previous!==group?'<h3>'+group+'</h3>':'';previous=group;return head+'<button data-lab="'+p.index+'"><span class="idx">'+pad(no6(p.no))+'</span><span>'+a.title+'<small>'+a.lab+'</small></span>'+icon('right')+'</button>'}).join('');
@@ -3093,7 +3097,230 @@ function pairPanel(id,result){
  popup('trial',ch.title,'<p>'+ch.task+'</p><div class="pairGrid">'+cols+'</div>'+compare+(!result?.trained?wxText('Train the model before saving this run.'):'')+'<div class="pythonbtn">'+wb('resume','Return to lab','',true)+(A&&B?wb('trialcsv','Results CSV',id):'')+'</div>')
 }
 function rawCSV(rows){return rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\n')}
+function deepStudio(kind){
+ const cnn=kind==='cnn',name=kind.toUpperCase(),tabs=['Data','Architecture','Training','Predictions','Python'];
+ const arr=(n,f=()=>0)=>Array.from({length:n},(_,i)=>f(i)),sig=x=>1/(1+Math.exp(-x)),fmt=x=>x.toFixed(2),pct=x=>Math.round(100*x)+'%',labels=cnn?['Horizontal','Vertical']:['Negative','Positive'];
+ const defaults={width:4,noise:25,lr:0.05,sample:1,unit:1,frame:1};
+ let cfg,rows,h,w,m,v,offset,epoch,history,tab=0;
+ function reset(){cfg={...defaults};init()}
+ function init(){
+ const rand=rng(418),noise=()=>cfg.noise/100*(rand()*2-1);
+ rows=arr(100,i=>{
+ const y=i%2,pos=1+Math.floor(rand()*4);
+ const x=cnn?arr(36,j=>Math.min(1,Math.max(0,Number((y?j%6:Math.floor(j/6))===pos)+noise()))):arr(8,j=>j?noise():(2*y-1));
+ return {x,y}
+ });
+ h=cfg.width;offset=cnn?10*h:4*h*(h+2);
+ const r=rng(37);
+ w=arr(offset+h+1,()=>r()-.5);
+ for(let j=0;j<h;j++){if(cnn)w[10*j+9]=.1;else w[(h+j)*(h+2)+h+1]=1}
+ m=arr(w.length);v=arr(w.length);epoch=0;history=[];record()
+ }
+ function pass({x,y},grad){
+ let features=arr(h),maps=[],states=[];
+ if(cnn){
+ for(let j=0;j<h;j++){
+ let a=10*j;
+ maps[j]=arr(16,p=>{
+ let b=6*Math.floor(p/4)+p%4,z=w[a+9];
+ for(let q=0;q<9;q++)z+=w[a+q]*x[b+6*Math.floor(q/3)+q%3];
+ features[j]+=Math.max(0,z)/16;return Math.max(0,z)
+ })
+ }
+ }else{
+ let cell=arr(h);
+ for(let u of x){
+ const input=[u,...features,1],prev=cell;
+ // Gate order matches PyTorch: input, forget, candidate, output.
+ const gates=arr(4*h,k=>{
+ let z=0;for(let a=0;a<h+2;a++)z+=input[a]*w[k*(h+2)+a];
+ return k>=2*h&&k<3*h?Math.tanh(z):sig(z)
+ });
+ cell=arr(h,j=>prev[j]*gates[h+j]+gates[j]*gates[2*h+j]);
+ features=arr(h,j=>gates[3*h+j]*Math.tanh(cell[j]));
+ states.push({input,prev,gates,cell,features})
+ }
+ }
+ let z=w[offset+h];for(let j=0;j<h;j++)z+=w[offset+j]*features[j];
+ const p=sig(z),loss=Math.max(0,z)-y*z+Math.log1p(Math.exp(-Math.abs(z)));
+ if(grad){
+ const e=p-y;grad[offset+h]+=e;
+ let dh=arr(h,j=>{grad[offset+j]+=e*features[j];return e*w[offset+j]});
+ if(cnn){
+ for(let j=0;j<h;j++)for(let a=0;a<16;a++)if(maps[j][a]>0){
+ let b=6*Math.floor(a/4)+a%4;
+ grad[j*10+9]+=dh[j]/16;
+ for(let q=0;q<9;q++)grad[j*10+q]+=dh[j]*x[b+6*Math.floor(q/3)+q%3]/16
+ }
+ }else{
+ let dc=arr(h);
+ for(let t=states.length-1;t>=0;t--){
+ const {input,prev,gates:g,cell}=states[t],back=arr(h);
+ for(let j=0;j<h;j++){
+ let a=g[j],f=g[h+j],c=g[2*h+j],o=g[3*h+j],u=Math.tanh(cell[j]);
+ let d=dc[j]+dh[j]*o*(1-u*u);dc[j]=d*f;
+ const dz=[d*c*a*(1-a),d*prev[j]*f*(1-f),d*a*(1-c*c),dh[j]*u*o*(1-o)];
+ for(let k=0;k<4;k++)for(let l=0;l<h+2;l++){
+ let b=(k*h+j)*(h+2)+l;
+ grad[b]+=dz[k]*input[l];if(l>0&&l<=h)back[l-1]+=dz[k]*w[b]
+ }
+ }
+ dh=back
+ }
+ }
+ }
+ return {features,maps,states,p,loss}
+ }
+ function record(){
+ let train=0,val=0,correct=0;
+ rows.forEach((r,i)=>{const a=pass(r);if(i<80)train+=a.loss/80;else{val+=a.loss/20;correct+=Number((a.p>=.5)===!!r.y)}});
+ history.push({train,val,correct})
+ }
+ function train(){
+ if(epoch>=100)return;
+ const g=arr(w.length);for(let i=0;i<80;i++)pass(rows[i],g);
+ epoch++;
+ w.forEach((_,j)=>{let a=g[j]/80;m[j]=.9*m[j]+.1*a;v[j]=.999*v[j]+.001*a*a;
+ w[j]-=cfg.lr*(m[j]/(1-.9**epoch))/(Math.sqrt(v[j]/(1-.999**epoch))+1e-8)});
+ record()
+ }
+ reset()
+
+ const blue='#475ba4',grey='#526773',bg='#eaf4f2';
+ function grid(a,n,x,y,d,pick=()=>false){
+ return a.map((v,i)=>{
+ let u=x+i%n*d,b=y+Math.floor(i/n)*d,high=pick(i);
+ return rect(u,b,d-2,d-2,v<0?coral:teal,4,`fill-opacity="${.07+.84*Math.min(1,Math.abs(v))}" stroke="${high?'#df652a':'#d8e5e2'}" stroke-width="${high?3:1}"`)+(d>=42?tx(u+d/2-1,b+d/2+4,fmt(v),14,Math.abs(v)>.76?'white':ink,650):'')
+ }).join('')
+ }
+ function diagram(i,r,a){
+ let j=cfg.unit-1,t=cfg.frame-1;
+ if(i===2){
+ let top=Math.max(.75,...history.flatMap(b=>[b.train,b.val]))*1.1;
+ let out=tx(164,27,'Training loss',18,teal)+tx(371,27,'Validation loss',18,blue);
+ for(let n=0;n<=4;n++)out+=line(70,60+60*n,720,60+60*n,'#dee9e7')+tx(38,66+60*n,fmt(top*(4-n)/4),15,grey);
+ for(let n=0;n<=100;n+=20)out+=tx(70+n*6.5,324,n,15,grey);
+ for(let k of ['train','val']){
+ let pts=history.map((b,l)=>[70+l*6.5,300-240*b[k]/top]),col=k==='train'?teal:blue;
+ out+=series(pts,col,3,k==='val'?'6 6':'')+dot(...pts[epoch],6,col)
+ }
+ return out+tx(395,353,'Epoch',16)
+ }
+ if(i===1&&cnn){
+ const row=Math.floor(t/4),col=t%4;
+ return tx(132,42,'Input · 6 × 6')+grid(r.x,6,18,73,38,k=>Math.floor(k/6)>=row&&Math.floor(k/6)<row+3&&k%6>=col&&k%6<col+3)+tx(365,42,'Filter '+(j+1))+grid(w.slice(j*10,j*10+9),3,294,118,48)+tx(365,287,'Bias '+fmt(w[j*10+9]),16,grey)+tx(613,42,'ReLU · 4 × 4')+grid(a.maps[j],4,509,85,52,k=>k===t)+tx(265,192,'×',26)+tx(471,192,'→',26)+tx(380,337,`Patch ${t+1} of 16    ·    Response ${fmt(a.maps[j][t])}    ·    Pooled mean ${fmt(a.features[j])}`,19,teal)
+ }
+ if(i===1){
+ const b=a.states[t],g=b.gates;
+ let out=tx(380,29,'Time step '+(t+1)+'    ·    Input '+fmt(r.x[t])+'    ·    Unit '+(j+1));
+ ['Forget','Input','Candidate','Output'].forEach((l,n)=>{
+ const val=g[[1,0,2,3][n]*h+j],x=22+n*183;
+ out+=rect(x,55,167,105,bg,10)+tx(x+84,83,l,17,grey)+tx(x+84,115,fmt(val),23,ink)+rect(x+15,133,137,9,'#d2e1df',4)+rect(x+15,133,137*Math.abs(val),9,val<0?coral:teal,4)
+ });
+ out+=tx(380,200,`Memory = ${fmt(g[h+j])} × ${fmt(b.prev[j])} + ${fmt(g[j])} × ${fmt(g[2*h+j])} = ${fmt(b.cell[j])}`,19,teal)+tx(380,234,`Hidden output = ${fmt(g[3*h+j])} × tanh(memory) = ${fmt(b.features[j])}`,17);
+ return out+a.states.map((b,k)=>rect(31+k*88,264,82,66,k===t?teal:bg,8)+tx(72+k*88,287,'t'+(k+1),15,k===t?'white':grey)+tx(72+k*88,315,fmt(b.cell[j]),18,k===t?'white':ink)).join('')
+ }
+ let out=tx(173,34,cnn?'Image · 6 × 6':'Signal · 8 steps');
+ if(cnn)out+=grid(r.x,6,44,54,43);
+ else out+=line(20,179,328,179,grey)+r.x.map((v,k)=>rect(23+39*k,Math.min(179,179-v*105),27,Math.abs(v)*105,v<0?coral:teal,4)+tx(36+39*k,307,k+1,15,grey)).join('');
+ out+=tx(172,345,'True class · '+labels[r.y],18,teal);
+ if(i===0){
+ out+=tx(548,63,'Balanced sample',21)+tx(548,113,'80 training examples',18)+rect(381,133,334,22,blue,5)+tx(548,207,'20 validation examples',18)+rect(381,227,83.5,22,teal,5)+tx(548,307,'50% of each class in both sets',16,grey)
+ }else{
+ out+=tx(542,65,'Predicted probabilities',20);
+ labels.forEach((l,k)=>{let p=k?a.p:1-a.p;out+=tx(374,115+k*80,l,18,ink,600,'start')+tx(713,115+k*80,pct(p),18,ink,650,'end')+rect(374,129+k*80,339,18,bg,8)+rect(374,129+k*80,339*p,18,k?teal:blue,8)});
+ out+=tx(545,291,labels[+(a.p>=.5)]+' · '+((a.p>=.5)===!!r.y?'Correct':'Incorrect'),21,(a.p>=.5)===!!r.y?teal:coral)
+ }
+ return out
+ }
+ function view(i){
+ tab=i;
+ const r=rows[79+cfg.sample],a=pass(r),b=history[epoch];
+ let panel='<div class="nopts">'+['cnn','lstm'].map(k=>`<button data-studio="${k}" aria-pressed="${k===kind}">${k.toUpperCase()}</button>`).join('')+'</div>';
+ let sample=wRange('sample','Validation example',cfg.sample,1,20);
+ const limit=cnn?16:8;
+ if(i===0)panel+=wxText(cnn?'Identify the stripe direction despite pixel noise. Each pixel ranges from 0 to 1.':'Remember the sign of the first input after seven distracting values. Only the last hidden state reaches the classifier.')+sample+wRange('noise','Noise (%)',cfg.noise,0,100,5)+wxGuide('Changing noise resets training. The same 80 training and 20 validation cases are used at each noise level.');
+ if(i===1)panel+=wxText(cnn?'Shared 3 × 3 filters → ReLU → global average → sigmoid. The orange outline follows one patch.':'Each unit combines new evidence and stored memory. The lower row tracks the cell state over time.')+wChoice('width',cnn?'Filters · resets training':'Units · resets training',[[2,'2'],[4,'4'],[8,'8']],h)+wRange('unit',cnn?'Inspect filter':'Inspect unit',cfg.unit,1,h)+wRange('frame',cnn?'Patch':'Time step',cfg.frame,1,limit)+wxGuide(w.length+' trainable parameters. '+(cnn?'Each filter uses nine weights and a bias. The output adds one weight per filter and a bias.':'Each gate sees the input and all prior hidden outputs.'));
+ if(i===2)panel+=wxText('Adam updates all weights once per epoch using 80 training examples. The dashed curve measures loss on 20 unseen examples.')+wChoice('lr','Learning rate',[[.005,'0.005'],[.02,'0.02'],[.05,'0.05'],[.1,'0.1']],cfg.lr)+wxGuide('Lower binary cross-entropy means better probability estimates. Watch for rising validation loss as training loss falls.');
+ if(i===3)panel+=wxText('The second class is predicted at a probability of 50% or higher. Inspect examples without changing the weights.')+sample+wxGuide(epoch?'Compare a confident prediction with one close to 50%.':'These weights are untrained. Open Training to fit the model.');
+ if(i===4)panel+=wxText('Download the current weights and data. Put both files in one folder and run the script with NumPy and PyTorch installed. It checks validation accuracy and can continue training.')+'<div class="pythonbtn">'+wb('csv','Dataset CSV')+wb('py','Python file','',true)+'</div>';
+ let run=i===2?(epoch===100?wb('restart','Reset weights'):wb('play',icon('play')+'Train','',true,'id="wxplay"')+wb('one','1 epoch')+wb('ten','+10 epochs'))+wb('tab','Predictions',3):i===1?wb('play',icon('play')+'Play','',true,'id="wxplay"')+wb('one','Step')+wb('tab','Training',2):i===0?wb('tab','Inspect architecture',1,true):i===3?wb('tab','Training',2)+wb('tab','Python',4):'';
+ return {heading:[cnn?'Stripe detection':'Sequence memory',cnn?'Inside a convolution':'Inside an LSTM cell','Train the '+name,'Check a prediction','Export to PyTorch'][i],title:['Validation sample '+cfg.sample,cnn?'Filter response':'Memory and gates','Binary cross-entropy','Validation sample '+cfg.sample,'Python · PyTorch'][i],panel,run,fig:i===4?'':diagram(i,r,a),metrics:[['Train loss',b.train.toFixed(3)],['Validation loss',b.val.toFixed(3)],['Correct',b.correct+' / 20'],['Accuracy',pct(b.correct/20)]],epoch:'Epoch '+epoch+' / 100',code:i===4?files().py:''}
+ }
+ function step(){
+ if(tab===1){const limit=cnn?16:8;cfg.frame=cfg.frame>=limit?1:cfg.frame+1;return cfg.frame<limit}
+ train();return epoch<100
+ }
+ function handle(act,value,key){
+ if(act==='change'){cfg[key]=+value;if(key==='width'||key==='noise'){cfg.unit=cfg.frame=1;init()}}
+ if(act==='one')step();
+ if(act==='ten')for(let i=0;i<10;i++)train();
+ if(act==='restart')init()
+ }
+
+ function files(){
+ let csv=[['split','target',...arr(rows[0].x.length,j=>'x'+j)],...rows.map((r,i)=>[i<80?'train':'validation',r.y,...r.x])].map(row=>row.join(",")).join("\n");
+ let py=`# ML Studio · ${name} at epoch ${epoch}
+import numpy as np
+import torch
+from torch import nn
+
+# The first 80 rows are for training. Keep the last 20 for validation.
+data = np.loadtxt('${kind}.csv', delimiter=',', skiprows=1,
+                  usecols=range(1, ${rows[0].x.length+2}))
+x = torch.tensor(data[:, 1:], dtype=torch.float64).reshape(${cnn?'-1, 1, 6, 6':'-1, 8, 1'})
+y = torch.tensor(data[:, 0], dtype=torch.float64)
+width = ${h}
+
+# Rebuild the feature extractor and the binary classification head.
+features = ${cnn?'nn.Conv2d(1, width, kernel_size=3)':'nn.LSTM(1, width, batch_first=True)'}.double()
+head = nn.Linear(width, 1).double()
+
+# Restore the weights from the browser in their original order.
+weights = torch.tensor([
+${arr(Math.ceil(w.length/4),i=>'    '+w.slice(i*4,i*4+4).join(', ')+',').join('\n')}
+], dtype=torch.float64)
+with torch.no_grad():
+${cnn?`    filters = weights[:${offset}].reshape(width, 10)
+    features.weight.copy_(filters[:, :9].reshape(width, 1, 3, 3))
+    features.bias.copy_(filters[:, 9])`:`    # Each gate has an input weight, recurrent weights and one bias.
+    gates = weights[:${offset}].reshape(4 * width, width + 2)
+    features.weight_ih_l0.copy_(gates[:, :1])
+    features.weight_hh_l0.copy_(gates[:, 1:-1])
+    features.bias_ih_l0.copy_(gates[:, -1])
+    features.bias_hh_l0.zero_()
+    features.bias_hh_l0.requires_grad_(False)`}
+    head.weight.copy_(weights[${offset}:-1].reshape(1, width))
+    head.bias.copy_(weights[-1:])
+
+def logits(batch):
+${cnn?`    # Average the positive responses in each feature map.
+    summary = features(batch).relu().mean(dim=(2, 3))`:`    # Use the last hidden state after all eight time steps.
+    sequence, _ = features(batch)
+    summary = sequence[:, -1, :]`}
+    return head(summary).squeeze(1)
+
+# Optional further training with a fresh Adam optimizer.
+extra_epochs = 0
+optimizer = torch.optim.Adam(list(features.parameters()) + list(head.parameters()), lr=${cfg.lr})
+for epoch in range(extra_epochs):
+    optimizer.zero_grad()
+    loss = nn.functional.binary_cross_entropy_with_logits(logits(x[:80]), y[:80])
+    loss.backward()
+    optimizer.step()
+
+# Compare with the ${history[epoch].correct} correct predictions in the exported session.
+with torch.no_grad():
+    probabilities = logits(x[80:]).sigmoid()
+    correct = ((probabilities >= 0.5) == y[80:]).sum().item()
+    print("Validation accuracy", correct / 20)
+`;
+ return {py,csv,pyName:kind+'.py',csvName:kind+'.csv'}
+ }
+ return {tabs,view,files,handle,reset,step,delay:650}
+}
 function makeWorkshop(key){
+ if(key==='cnn'||key==='lstm')return deepStudio(key);
  if(coreKeys.includes(key))return coreStudio(key);
  if(key==='prep'||key==='scale')return prepareStudio(key);
  if(key==='project'||key==='iris')return projectStudio(key);
@@ -3427,6 +3654,10 @@ function paintGuide(){
   read=e.id===37?'Use the errors among the ten true versicolor flowers. Each missed versicolor here is counted as a prediction of virginica.':lessonNotes[i][1];
   work=miniLesson(i,v,r);
   interpret=tab===2?'A holds your saved reference. B follows the current controls. Change one setting so you can attribute the difference to that setting.':e.id===37?'Observe how extra misses lower versicolor recall and also reduce virginica precision. The total number of test flowers stays at 30.':lessonNotes[i][2];
+  }else if(key==='cnn'||key==='lstm'){
+ read=key==='cnn'?'A shared filter scans each patch. Positive responses contribute to its average.':'The forget gate retains memory and the input gate controls how much new information enters.';
+ work=stats.join(' · ');
+ interpret=key==='cnn'?'Train for 30 epochs. Compare the same filter on a vertical and a horizontal stripe.':'Inspect the first and last steps of one unit. Does the final prediction preserve the first sign?';
  }else if(key==='trials'||key==='study'){
   read=(key==='trials'?'Keep all settings except one fixed across the two runs. ':'Identify which quantity the question is asking for. ')+({Clustering:'Check the distances to the centers and whether clusters remain distinct.',Complexity:'Compare validation error as model flexibility increases.',Classifiers:'Separate false alarms from missed cases before comparing scores.',Networks:'Follow the inputs through the layers, then compare the training and validation behavior.',Data:'Ask which information is available at prediction time.',Regression:'Write the prediction, subtract the observation and apply the specified loss.',Classification:'Use the true class for recall and the predicted class for precision.'}[title]||'');
   work=key==='trials'?'Record a baseline score. Subtract it from the score after your change. Check whether a larger or smaller value means improvement.':'For example, if 8 of 10 real positives are detected in 12 alerts, recall is 8 ÷ 10 = 80% and precision is 8 ÷ 12 ≈ 67%.';
@@ -9151,7 +9382,8 @@ function paintIntro6(n){
 <div class="flex"><button class="link answer6">Reveal answer ${icon('down')}</button><button class="terms" data-go="terms">Glossary</button></div><p class="answerText6" hidden>${X.options[X.answer]} · ${X.feedback}</p></div></div>
 <section id="dl85" class="panel28 part6panel"><div class="labhead"><h2>${X.panel}</h2><div class="flex"><button class="lablink run6"></button>${icButton('reset','reset','Restart the animation (R)')+icButton('focus','full','Enlarge visual (Z)')}</div></div>
 <div id="viz6"><svg viewBox="0 0 760 392" role="img" aria-label="${X.panel}. The remarks beside the animation describe each step."><g transform="scale(1.1176)"></g></svg></div>
-<div class="time6"><i></i></div>${n===2?'<div class="pick26"><button data-scale6="log">Log scale</button><button data-scale6="lin">Linear scale</button><span class="scaleNote6" aria-live="polite"></span></div>':''}<button id="reset26" hidden></button><p class="labnote26">${X.note}</p></section>`;
+<div class="time6"><i></i></div>${n===2?'<div class="pick26"><button data-scale6="log">Log scale</button><button data-scale6="lin">Linear scale</button><span class="scaleNote6" aria-live="polite"></span></div>':''}<button id="reset26" hidden></button><p class="labnote26">${X.note}</p>${n===3||n>=6?'<div class="flex"><button class="primary" data-deep-lab="cnn">Open CNN Studio ↗</button>'+(n===3?'<button class="terms" data-deep-lab="lstm">Open LSTM Studio ↗</button>':'')+'</div>':''}</section>`;
+ page.querySelectorAll('[data-deep-lab]').forEach(b=>b.onclick=()=>{returnLesson=part6Index;network.launch(b.dataset.deepLab)});
  const root=$$('#viz6'),g=root.querySelector('g'),make=scenes6(g)[n-1],run=$$('.run6'),bar=$$('.time6 i');
  let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,k=0,t=0,prev=0,raf,update,scale='log',held=false;
  const paint=()=>{update(t,scale);bar.style.transform='scaleX('+Math.min(1,t/X.stages[k][1])+')'};

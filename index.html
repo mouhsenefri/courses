@@ -2970,7 +2970,7 @@ function tinyArt(k){
 let browserTab=0;
 function studioLibrary(q){
  const nav='<div class="libnav">'+['Studios','Guided exercises · '+allLabs.length,'Practice & review'].map((a,i)=>'<button data-wx="library" data-value="'+i+'" aria-pressed="'+(browserTab===i)+'">'+a+'</button>').join('')+'</div>';
- let entries=Object.entries(catalog).filter(([id,[a,b]])=>q?(a+' '+b+' '+id).toLowerCase().includes(q):!browserTab?!['study','trials'].includes(id):browserTab===2&&['study','trials'].includes(id));
+ let entries=Object.entries(catalog).filter(([id])=>id!=='keras').filter(([id,[a,b]])=>q?(a+' '+b+' '+id).toLowerCase().includes(q):!browserTab?!['study','trials'].includes(id):browserTab===2&&['study','trials'].includes(id));
  let cards=entries.map(([k,[a,b]])=>'<button data-studio="'+k+'">'+tinyArt(k)+'<span><strong>'+a+'</strong><small>'+b+'</small></span>'+icon('right')+'</button>');
  let previous=-1;
  let guided=(!q&&browserTab!==1)?'':allLabs.map(p=>{let a=p.activity;if(q&&!(a.title+' '+a.lab+' '+chapters[p.ch]).toLowerCase().includes(q))return '';let head=previous!==p.ch?'<h3>'+topicLabel26(p.ch)+' / '+chapters[p.ch]+'</h3>':'';previous=p.ch;return head+'<button data-lab="'+p.index+'"><span class="idx">'+pad(p.no)+'</span><span>'+a.title+'<small>'+a.lab+'</small></span>'+icon('right')+'</button>'}).join('');

@@ -4781,7 +4781,7 @@ document.addEventListener('dl85open',()=>{if(H.open)closeHub()});
 function vRoadmap(){
  let st=stageOf(H.stage),i=STAGES.indexOf(st),g=goalsOf(st.id),b=HS.best[st.id];
  let first=st.slides[0][0];
- let flow='<button class="out" data-dl="resume">Part 6 · Neural networks and deep learning →</button><div class="flowline">'+STAGES.map((s,k)=>'<span class="'+(k===i?'on':'')+'">'+pad(k+1)+' '+esc(s.short)+'</span>'+(k<STAGES.length-1?'›':'')).join('')+'</div>';
+ let flow='<button class="out" data-dl="resume">Part 6 · From biological neurons to neural networks →</button><div class="flowline">'+STAGES.map((s,k)=>'<span class="'+(k===i?'on':'')+'">'+pad(k+1)+' '+esc(s.short)+'</span>'+(k<STAGES.length-1?'›':'')).join('')+'</div>';
  let plan=[
   ['Warm-up question','5 min','Ask the class before showing any lesson. Collect two or three answers.',''],
   ['Course lessons '+slideRanges(st),Math.round(st.minutes*.3)+' min','Explore each example and explain what changes in the visual.','<div class="links">'+st.slides.map(([a,b])=>'<button class="out" data-h="slide" data-v="'+a+'">'+icon('book')+'Open lesson '+a+'</button>').join('')+'</div>'],
@@ -8684,7 +8684,7 @@ const css=document.createElement('style');css.textContent=`
 #dl85 svg{width:100%;height:auto;display:block;margin-bottom:12px;border-radius:12px}
 #dl85 small{font:bold 13px system-ui;color:#00766b}#dl85 button:disabled{opacity:.5;cursor:default}
 @media(max-width:700px){#dl85{width:100vw;height:100dvh;border-radius:0}#dl85 .cols85{grid-template-columns:1fr;gap:14px}#dl85 .top85,#dl85 .nav85,#dl85 .body85{padding:12px;gap:6px}#dl85 .top85 strong{width:100%;font-size:14px}#dl85 button{font-size:14px;padding:9px}#dl85 .nav85 small{font-size:12px}.more85{display:grid;grid-template-columns:1fr 1fr}.more85 button{font-size:14px}}
-#dl85 .cols85>div{min-width:0}#dl85 #explain26{padding:16px;background:#e7f3f0;border-radius:16px;margin:14px 0}#dl85 #explain26>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:7px;margin:10px 0}#dl85 #explain26 button{padding:10px 5px;display:grid;gap:7px;text-align:center;font-size:12px}#dl85 #explain26 strong{font-size:15px}#dl85 #explain26 button[aria-pressed=true]{background:#07695f;color:white;border-color:#07695f}#dl85 #explain26 output{display:block;line-height:1.5;font-size:15px;min-height:76px;color:#173b40}#dl85 #explain26 output b{display:block;margin-bottom:4px}#dl85 .pick26{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}#dl85 .pick26 button{font-size:13px;padding:7px 10px;min-height:36px}#dl85 .read26{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;background:#e7f5f2;border-radius:10px;padding:10px;margin:6px 0;font-variant-numeric:tabular-nums}#dl85 .read26 strong{font-size:15px}#dl85 #viz26 svg{margin-top:10px}#dl85 .labnote26{font-size:14px;color:#36555b}#dl85 summary{font-weight:bold;color:#006c62;cursor:pointer}#dl85 pre{overflow:auto;background:#112e38;color:#ecfffc;padding:14px;border-radius:12px;font:14px/1.55 monospace}#dl85 .lab85{margin-top:6px}#dl85 #prev85{max-width:48%}#dl85 .nav85{flex-wrap:nowrap}#dl85 .top85 select{max-width:100%;text-overflow:ellipsis}#dl85 #cfg26{max-width:100%}.nbar .backAnn26{color:white!important;background:#00756a!important;padding:7px 10px;border-radius:9px;font:600 14px system-ui;cursor:pointer}@media(max-width:850px){#dl85 .cols85{grid-template-columns:1fr}#dl85 .top85 strong{width:100%}#dl85 .nav85{gap:4px;padding:8px}#dl85 #prev85{font-size:12px}}`;document.head.append(css);
+#dl85 .cols85>div{min-width:0}#dl85 #explain26{padding:16px;background:#e7f3f0;border-radius:16px;margin:14px 0}#dl85 #explain26>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:7px;margin:10px 0}#dl85 #explain26 button{padding:10px 5px;display:grid;gap:7px;text-align:center;font-size:12px}#dl85 #explain26 strong{font-size:15px}#dl85 #explain26 button[aria-pressed=true]{background:#07695f;color:white;border-color:#07695f}#dl85 #explain26 output{display:block;line-height:1.5;font-size:15px;min-height:76px;color:#173b40}#dl85 #explain26 output b{display:block;margin-bottom:4px}#dl85 .pick26{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}#dl85 .pick26 button{font-size:13px;padding:7px 10px;min-height:36px}#dl85 .read26{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;background:#e7f5f2;border-radius:10px;padding:10px;margin:6px 0;font-variant-numeric:tabular-nums}#dl85 .read26 strong{font-size:15px}#dl85 #viz26 svg{margin-top:10px}#dl85 .labnote26{font-size:14px;color:#36555b}#dl85 summary{font-weight:bold;color:#006c62;cursor:pointer}#dl85 pre{overflow:auto;background:#112e38;color:#ecfffc;padding:14px;border-radius:12px;font:14px/1.55 monospace}#dl85 .lab85{margin-top:6px}#dl85 #prev85{max-width:48%}#dl85 .nav85{flex-wrap:nowrap}#dl85 .top85 select{max-width:100%;text-overflow:ellipsis}#dl85 #cfg26{max-width:100%}.nbar .backAnn26{color:white!important;background:#00756a!important;padding:7px 10px;border-radius:9px;font:600 14px system-ui;cursor:pointer}@media(max-width:850px){#dl85 .cols85{grid-template-columns:1fr}#dl85 .top85 strong{width:100%}#dl85 .nav85{gap:4px;padding:8px}#dl85 #prev85{font-size:12px}}#bioLab{margin-bottom:28px;border-bottom:1px solid #cddfdb;padding-bottom:24px}#bioLab .bioHeading,#bioLab .bioSteps{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}#bioLab h2{margin:5px 0 14px}#bioLab .bioGrid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(310px,1fr);gap:20px;align-items:center}#bioLab .bioSteps{margin:9px 0 14px;display:grid;grid-template-columns:1fr 1fr}#bioLab .bioSteps button{font-size:14px;padding:6px}#bioLab .bioSteps button[aria-pressed=true],#bioLab .runBio{background:#006f63;color:white;border-color:#006f63}#bioLab .bioCopy h3{font:700 20px/1.2 system-ui;margin:0}#bioLab .bioCopy strong{display:block;background:#dcefeb;padding:10px;border-radius:9px;color:#005f55}#bioLab .bioCopy{min-height:211px}#bioLab .bioNote{color:#47616a;font-size:13px;margin:8px 0}#bioLab svg{margin:0}#bioLab svg text{font-family:system-ui}@media(max-width:920px){#bioLab .bioGrid{grid-template-columns:1fr;gap:12px}#bioLab .bioCopy{min-height:0}#bioLab .runBio{margin-bottom:10px}#bioLab .bioHeading h2{font-size:23px}}`;document.head.append(css);
 let i=0,done={},back='',last=1;
 try{let d=JSON.parse(profile26.store.getItem('dl85'))||{};done=d.done||{};last=d.last||1}catch{}
 function progress85(){let n=Object.keys(done).length;let m=document.getElementById('dlMeter');if(m)m.style.width=n*10+'%';return n}
@@ -8750,7 +8750,7 @@ const notes=['Train a small network on XOR and inspect its decision boundary.','
 let choices=i===5?['relu','tanh','sigmoid']:i===7?['SGD','Momentum','RMSprop']:[];
 let $=q=>dialog.querySelector(q);
 dialog.innerHTML=`<div class="top85"><strong>Part 6 · Deep learning</strong><select aria-label="Deep learning lesson">${lessons.map(([t],j)=>`<option value="${j+1}" ${i===j?'selected':''}>${done[j]?'✓ ':''}${j+1} · ${t}</option>`).join('')}</select><button id="exit85">← Course</button></div>
-<div class="body85" tabindex="-1"><div class="cols85"><div><small>LESSON ${i+1} OF 10</small><h2>${title}</h2><p>${intro}</p>
+<div class="body85" tabindex="-1">${i===0?'<section id="bioLab"></section>':''}<div class="cols85"><div><small>LESSON ${i+1} OF 10</small><h2>${title}</h2><p>${intro}</p>
 ${resume?`<button id="continuePart6">Resume lesson ${resume} →</button>`:''}
 <section id="explain26"></section>
 <p>${why}</p>${i===6?'<details><summary>View MNIST code · Python</summary><pre id="mnist26"></pre><button id="download26">Download Python</button></details>':''}</div>
@@ -8760,6 +8760,59 @@ ${resume?`<button id="continuePart6">Resume lesson ${resume} →</button>`:''}
 <p class="labnote26">${notes}</p>${choices.length?`<select id="cfg26" aria-label="Lab setting">${choices.map(t=>`<option>${t}</option>`).join('')}</select> `:''}<button class="lab85">Open ${[2,3,4].includes(i)?'forward pass':i===6?'Keras':'neural network'} lab ↗</button></div>
 <div class="box85 test85"><small>CHECK YOUR UNDERSTANDING</small><p>${q}</p>${options.map((o,j)=>`<button data-opt="${j}">${o}</button>`).join('')}<div role="status"></div></div></div></div></div>
 <div class="nav85"><button id="prev85">${i?'← Back':'← Compare ML, DL & LLMs'}</button><small id="score85">${progress85()}/10 solved</small><button class="next85">${i===9?'Finish ✓':'Next →'}</button></div>`;
+function biology(){
+const root=dialog.querySelector('#bioLab');
+if(!root)return;
+const branches=['M48 42 Q91 48 108 73 T170 96 Q198 97 236 128','M29 134 Q65 119 101 136 T170 133 Q203 126 236 128','M49 222 Q92 209 108 190 Q122 174 165 175 T236 128'];
+let paths='',twigs='',seed=43;
+const rand=()=>((seed=seed*16807%2147483647)/2147483647);
+function twig(x,y,t,len,w,n){
+const xx=x+len*Math.cos(t),yy=y+len*Math.sin(t);
+twigs+=`<path d="M${x} ${y} Q${(x+xx)/2+rand()*9-4} ${(y+yy)/2+rand()*10-5} ${xx} ${yy}" stroke-width="${w}"/>`;
+if(n>0){twig(xx,yy,t+.17+rand()*.5,len*.68,w*.68,n-1);twig(xx,yy,t-.22-rand()*.5,len*.72,w*.7,n-1)}
+}
+for(const p of [[110,75,3.1],[153,94,4],[102,136,2.66],[168,132,3.9],[112,186,3.2],[166,175,2.1],[211,104,4.6],[220,155,1.8]])twig(...p,33,4,3);
+const ax='M245 128 C296 128 304 109 362 121 S463 147 524 131 S610 117 659 126',ends=['M659 126 C702 119 685 54 758 52','M659 126 C704 129 723 115 769 128','M659 126 C707 130 690 197 755 205'];
+const inputs=['M80 305 L242 359','M80 359 H242','M80 413 L242 359'];
+const label=(x,y,t,c='#d4eceb',z=17)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${z}" text-anchor="middle" font-weight="600">${t}</text>`;
+const node=(x,y,r,t)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#143f49" stroke="#6bdac6" stroke-width="2"/>${label(x,y+6,t,'white',19)}`;
+const route=(d,k)=>`<path class="nerveTrack" d="${d}" fill="none" stroke="none" data-segment="${k}"/>`;
+root.innerHTML=`<div class="bioHeading"><div><small>PART 6 · BIOLOGICAL INSPIRATION</small><h2>From a neuron to a network</h2></div><button class="runBio"></button></div>
+<div class="bioGrid"><div><svg viewBox="0 0 840 462" role="img" aria-label="A branching biological neuron above a perceptron. Follow the moving signals from left to right.">
+<defs><radialGradient id="cytoplasm"><stop stop-color="#bbffed"/><stop offset=".68" stop-color="#47c8b3"/><stop offset="1" stop-color="#18797c"/></radialGradient><linearGradient id="sheath" x2="0" y2="1"><stop stop-color="#48658d"/><stop offset=".35" stop-color="#c7d9ff"/><stop offset=".7" stop-color="#809ed5"/><stop offset="1" stop-color="#435d87"/></linearGradient><radialGradient id="spark"><stop stop-color="#fff"/><stop offset=".26" stop-color="#ffcd68"/><stop offset="1" stop-color="#ffac42" stop-opacity="0"/></radialGradient></defs>
+<rect width="840" height="462" fill="#0b2633"/><rect y="255" width="840" height="207" fill="#103442"/>
+<g stroke="#68d4bd" stroke-linecap="round" fill="none">${twigs}${branches.map(d=>`<path d="${d}" stroke-width="7"/>`).join('')}<path d="${ax}" stroke-width="10"/>${ends.map(d=>`<path d="${d}" stroke-width="5"/>`).join('')}<path d="M698 79q24 -14 53 3 M695 155q22 17 58 4 M716 124q19 -28 42 -25" stroke-width="3"/></g>
+<path d="M169 96 Q210 109 212 80 Q224 106 251 96 Q276 98 283 115 L324 117 Q276 132 265 153 Q251 170 224 157 L215 184 Q214 148 165 175 Q207 151 202 137 L157 132 Q216 123 169 96" fill="url(#cytoplasm)" stroke="#6cdac4" stroke-width="2"/>
+<circle cx="239" cy="128" r="19" fill="#17495d" stroke="#b7fff2" stroke-width="3"/><circle cx="244" cy="123" r="7" fill="#82aee7"/>
+${[[352,120,9],[426,135,8],[500,136,-9],[574,123,-6],[635,123,6]].map(([x,y,r],j)=>`<rect x="${x-(j===4?20:31)}" y="${y-14}" width="${j===4?40:62}" height="28" rx="13" fill="url(#sheath)" transform="rotate(${r} ${x} ${y})"/>`).join('')}
+${[[758,52],[751,82],[758,99],[769,128],[753,159],[755,205]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6" fill="#ffb87b"/>`).join('')}
+<path d="M792 37 Q811 74 800 108 T798 217" stroke="#70d2c1" stroke-width="12" fill="none" stroke-linecap="round"/>
+${label(90,24,'Dendrites')}${label(260,57,'Cell body')}${label(467,74,'Axon')}${label(483,192,'Myelin','#afcaff')}${label(736,25,'Terminals')}${label(306,208,'Trigger zone','#ffca87')}
+<path d="M258 66 L249 92 M305 188 L293 132 M470 82 L459 127 M490 174 L498 153" fill="none" stroke="#90aeb7" stroke-dasharray="4 4"/>
+${label(450,238,'BIOLOGICAL NEURON','#79dcc7',15)}
+<g stroke="#75bdae" stroke-width="2" fill="none">${inputs.map(d=>`<path d="${d}"/>`).join('')}<path d="M242 359 H759"/></g>
+${[305,359,413].map((y,k)=>node(66,y,21,'x'+['₁','₂','₃'][k])+label(139,y+(k===0?0:k===1?-10:9),'w'+['₁','₂','₃'][k],'#ffca87')).join('')}
+${node(242,359,33,'Σ')}${label(242,305,'+ bias')}${label(242,422,'Weighted sum')}
+<rect x="376" y="318" width="137" height="82" rx="18" fill="#1e4854" stroke="#a8bff2" stroke-width="2"/><path d="M399 379 H443 V339 H491" stroke="#afcaff" stroke-width="4" fill="none"/>${label(444,428,'Threshold')}${label(335,345,'z')}${node(659,359,28,'ŷ')}${label(659,414,'Output')}
+${[306,359,412].map(y=>`<path d="M688 359 L772 ${y}" stroke="#6ec5b8" fill="none" stroke-width="2"/><circle cx="772" cy="${y}" r="12" stroke="#8be6d3" fill="#1b5260"/>`).join('')}
+${label(450,281,'ARTIFICIAL NEURON','#79dcc7',15)}
+${branches.map(d=>route(d,0)).join('')}${inputs.map(d=>route(d,0)).join('')}${route('M236 128 L295 121',1)}${route('M242 359 H376',1)}${route('M295 121 Q328 114 362 121 C420 133 463 147 524 131 S610 117 659 126',2)}${route('M376 359 H659',2)}${ends.map(d=>route(d,3)).join('')}${[306,359,412].map(y=>route('M659 359 L772 '+y,3)).join('')}
+</svg></div><div class="bioText"><small>FOLLOW THE SIGNAL</small><div class="bioSteps"></div><div class="bioCopy"></div><p class="bioNote">A simplified analogy. A biological neuron changes over time and sends spikes. A perceptron computes a number from its inputs.</p></div></div>`;
+const stages=[['Receive','Dendrites → inputs','Synapses on dendrites receive signals from other cells. In a model, each input carries a value. Its weight determines how strongly it contributes.','x₁w₁, x₂w₂, x₃w₃'],['Combine','Cell body → weighted sum','Excitatory and inhibitory signals interact across the dendrites and cell body. An artificial neuron adds signed contributions and a bias.','z = Σ wᵢxᵢ + b'],['Fire','Trigger zone → activation','If the membrane potential reaches threshold near the start of the axon, a spike travels along it. A perceptron uses a threshold to produce 0 or 1.','ŷ = 1 if z ≥ 0, otherwise 0'],['Connect','Axon terminals → next layer','A spike arriving at a terminal can trigger neurotransmitter release across a synapse. In a network, one output becomes an input to several units, each with its own weight.','One output → many connections']];
+const list=root.querySelector('.bioSteps'),copy=root.querySelector('.bioCopy'),run=root.querySelector('.runBio');
+list.innerHTML=stages.map(([name],k)=>`<button>${k+1} · ${name}</button>`).join('');
+const tracks=Array.from(root.querySelectorAll('.nerveTrack'),p=>{let c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',18);c.setAttribute('fill','url(#spark)');p.parentNode.append(c);return [p,c,p.getTotalLength(),+p.dataset.segment]});
+let elapsed=0,previous=0,current=-1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf;
+function paint(){
+let k=Math.floor(elapsed/4600)%4,t=(elapsed%4600)/4600;
+if(current!==k){current=k;list.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));let [,title,desc,eq]=stages[k];copy.innerHTML=`<h3>${title}</h3><p>${desc}</p><strong>${eq}</strong>`}
+for(let [p,c,len,j] of tracks){c.style.display=j===k?'':'none';if(j===k){let pt=p.getPointAtLength(len*(t*2%1));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)}}
+}
+function tick(now){if(!root.isConnected||!dialog.open||!playing)return;if(previous)elapsed+=Math.min(now-previous,100);previous=now;paint();raf=requestAnimationFrame(tick)}
+function sync(){cancelAnimationFrame(raf);previous=0;run.textContent=playing?'Ⅱ Pause':'▶ Play';paint();if(playing)raf=requestAnimationFrame(tick)}
+list.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{elapsed=(j+.32)*4600;playing=false;sync()});run.onclick=()=>{playing=!playing;sync()};sync()
+}
+if(i===0)biology();
 function explain26(){
 const x=value,fmt=n=>String(+n.toFixed(5)),w=[[.1,.1],[.5,.8],[2,3]][x]||[.5,.8],z=2*w[0]+3*w[1]+1,p=1/(1+Math.exp(-z)),r=Math.abs(x),s=1/(1+Math.exp(-x));
 let rows=[

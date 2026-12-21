@@ -8661,13 +8661,13 @@ const lessons=[
 const dialog=document.createElement('dialog');dialog.id='dl85';dialog.setAttribute('aria-label','Part 6 · Deep learning');document.body.append(dialog);
 const css=document.createElement('style');css.textContent=`
 .more85{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.45rem}.more85 button,.to85{color:#006f65;background:#e3f3ee;padding:.65em 1em;border-radius:10px;font-weight:650;white-space:normal}
-#dl85{box-sizing:border-box;width:min(960px,96vw);height:min(760px,95dvh);max-width:100vw;max-height:100dvh;padding:0;margin:auto;border:0;border-radius:22px;background:#f7faf9;color:#122e36;font:16px/1.5 system-ui,sans-serif;overflow:hidden}
+#dl85{box-sizing:border-box;width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;padding:0;margin:auto;border:0;border-radius:0;background:#f7faf9;color:#122e36;font:16px/1.5 system-ui,sans-serif;overflow:hidden}
 #dl85::backdrop{background:#071e29be}#dl85[open]{display:flex;flex-direction:column}
 #dl85 *{box-sizing:border-box}#dl85 button,#dl85 select{font:600 15px/1.3 system-ui;color:#10594f;background:white;border:1px solid #c6dcd7;padding:10px 13px;border-radius:10px;height:auto;min-height:42px;white-space:normal;cursor:pointer;max-width:100%}
 #dl85 button:focus-visible,#dl85 select:focus-visible{outline:3px solid #f5a465}
 #dl85 .top85,#dl85 .nav85{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:14px 22px;background:white;flex-wrap:wrap}
 #dl85 .top85{background:#102f39;color:white}#dl85 select{min-width:0;flex:1}
-#dl85 .body85{overflow:auto;padding:22px;flex:1;min-height:0}
+#dl85 .body85{overflow:auto;padding:clamp(18px,3vw,42px);flex:1;min-height:0;width:min(100%,1280px);margin:auto}#dl85 #continuePart6{margin:0 0 15px;color:#006c62}
 #dl85 .cols85{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 #dl85 h2{font:bold clamp(24px,3vw,36px)/1.13 system-ui;letter-spacing:-.04em;margin:5px 0 14px}
 #dl85 p{margin:10px 0 16px}#dl85 .box85{border-radius:16px;padding:17px;background:white;border:1px solid #d8e6e2;min-width:0}
@@ -8698,16 +8698,17 @@ function graph(x){
 function leave(){dialog.close();history.replaceState(null,'',back||'#course')}
 function before86(){
  if(!dialog.open){deckClose();back=location.hash.startsWith('#deep-learning')?'#course':location.hash;dialog.showModal()}
- history.replaceState(null,'','#deep-learning');
- dialog.innerHTML='<div class="top85"><strong>Part 6 · Before neural networks</strong><button id="exit85">Close ×</button></div><div class="body85" tabindex="-1">'+compare86()+'</div><div class="nav85"><button id="begin86" class="next85">Start neural networks →</button>'+(last>1?'<button id="resume86">Resume lesson '+last+' →</button>':'')+'</div>';
+ history.replaceState(null,'','#deep-learning-compare');
+ dialog.innerHTML='<div class="top85"><strong>Part 6 · Before neural networks</strong><button id="exit85">← Course</button></div><div class="body85" tabindex="-1">'+compare86()+'</div><div class="nav85"><button id="begin86" class="next85">Start neural networks →</button>'+(last>1?'<button id="resume86">Resume lesson '+last+' →</button>':'')+'</div>';
  dialog.querySelector('#exit85').onclick=leave;dialog.querySelector('#begin86').onclick=()=>show(1);let resume=dialog.querySelector('#resume86');if(resume)resume.onclick=()=>show(last);dialog.querySelector('.body85').focus({preventScroll:true});
 }
 function show(n){
  i=Math.max(0,Math.min(9,(Number(n)||1)-1));let [title,body,eq,unit,min,max,value,step,result,q,options,answer,why,lab]=lessons[i];
  if(!dialog.open){deckClose();back=location.hash.startsWith('#deep-learning')?'#course':location.hash;dialog.showModal()}
- history.replaceState(null,'','#deep-learning-'+(i+1));save();
- dialog.innerHTML='<div class="top85"><strong>Part 6 · Deep learning</strong><select aria-label="Deep learning lesson">'+lessons.map(([t],j)=>'<option value="'+(j+1)+'" '+(i===j?'selected':'')+'>'+(done[j]?'✓ ':'')+(j+1)+' · '+t+'</option>').join('')+'</select><button id="exit85">Close ×</button></div><div class="body85" tabindex="-1"><div class="cols85"><div><small>LESSON '+(i+1)+' OF 10</small><h2>'+title+'</h2><p>'+body+'</p><p class="eq85">'+eq+'</p><button class="lab85">Open '+catalog[lab][0]+' ↗</button></div><div class="box85"><div id="graph85"></div><label>'+unit+' · <b id="val85"></b><input type="range" min="'+min+'" max="'+max+'" value="'+value+'" step="'+step+'"></label><div id="result85" aria-live="polite"></div></div></div><div class="box85 test85"><small>CHECK YOUR UNDERSTANDING</small><p>'+q+'</p>'+options.map((o,j)=>'<button data-opt="'+j+'">'+o+'</button>').join('')+'<div role="status"></div></div></div><div class="nav85"><button id="prev85">'+(i?'← Back':'← Compare')+'</button><small id="score85">'+progress85()+'/10 solved</small><button class="next85">'+(i===9?'Finish ✓':'Next →')+'</button></div>';
+ history.replaceState(null,'','#deep-learning-'+(i+1));const resumeAt=i===0&&last>1&&last<=10?last:0;if(!resumeAt)save();
+ dialog.innerHTML='<div class="top85"><strong>Part 6 · Deep learning</strong><select aria-label="Deep learning lesson">'+lessons.map(([t],j)=>'<option value="'+(j+1)+'" '+(i===j?'selected':'')+'>'+(done[j]?'✓ ':'')+(j+1)+' · '+t+'</option>').join('')+'</select><button id="exit85">← Course</button></div><div class="body85" tabindex="-1"><div class="cols85"><div>'+(resumeAt?'<button id="continuePart6">Resume lesson '+resumeAt+' →</button><br>':'')+'<small>LESSON '+(i+1)+' OF 10</small><h2>'+title+'</h2><p>'+body+'</p><p class="eq85">'+eq+'</p><button class="lab85">Open '+catalog[lab][0]+' ↗</button></div><div class="box85"><div id="graph85"></div><label>'+unit+' · <b id="val85"></b><input type="range" min="'+min+'" max="'+max+'" value="'+value+'" step="'+step+'"></label><div id="result85" aria-live="polite"></div></div></div><div class="box85 test85"><small>CHECK YOUR UNDERSTANDING</small><p>'+q+'</p>'+options.map((o,j)=>'<button data-opt="'+j+'">'+o+'</button>').join('')+'<div role="status"></div></div></div><div class="nav85"><button id="prev85">'+(i?'← Back':'← Compare ML, DL & LLMs')+'</button><small id="score85">'+progress85()+'/10 solved</small><button class="next85">'+(i===9?'Finish ✓':'Next →')+'</button></div>';
  let $=q=>dialog.querySelector(q),slider=$('input');
+ if($('#continuePart6'))$('#continuePart6').onclick=()=>show(resumeAt);
  slider.oninput=()=>{let v=+slider.value;$('#val85').textContent=v;$('#result85').textContent=result(v);$('#graph85').innerHTML=graph(v)};slider.oninput();
  $('select').onchange=e=>show(e.target.value);$('#exit85').onclick=leave;$('#prev85').onclick=()=>i?show(i):before86();$('.next85').onclick=()=>i===9?(leave(),selectSlide(0)):show(i+2);
  $('.lab85').onclick=()=>{leave();network.launch(lab);let btn=document.createElement('button');btn.textContent='← Part 6 · Lesson '+(i+1);btn.className='to85';btn.dataset.dl=i+1;let host=page.querySelector('h2,h1');if(host)host.after(btn)};
@@ -8715,8 +8716,8 @@ function show(n){
  $('.body85').focus({preventScroll:true})
 }
 dialog.oncancel=e=>{e.preventDefault();leave()};
-document.addEventListener('click',e=>{let b=e.target.closest('[data-dl]');if(b){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#engRoom[open]')?.close();document.dispatchEvent(new Event('dl85open'));if(b.dataset.dl==='resume')before86();else show(b.dataset.dl)}},true);
-function route(h){let m=h.match(/^#deep-learning(?:-([1-9]|10))?$/);if(m&&!m[1])before86();else if(m)show(m[1]);else if(dialog.open)dialog.close()}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-dl]');if(b){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#engRoom[open]')?.close();document.dispatchEvent(new Event('dl85open'));show(b.dataset.dl==='resume'?1:b.dataset.dl)}},true);
+function route(h){let m=h.match(/^#deep-learning(?:-([1-9]|10))?$/);if(m)show(m[1]||1);else if(h==='#deep-learning-compare')before86();else if(dialog.open)dialog.close()}
 window.addEventListener('hashchange',e=>route(new URL(e.newURL).hash));
 let initial=window.__hubHash||location.hash;if(initial.startsWith('#deep-learning'))setTimeout(()=>route(initial),0);
 new MutationObserver(progress85).observe(page,{childList:true});progress85();

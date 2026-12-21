@@ -2979,9 +2979,10 @@ let browserTab=0;
 function studioLibrary(q){
  const nav='<div class="libnav">'+['Studios','Guided exercises · '+allLabs.length,'Practice & review'].map((a,i)=>'<button data-wx="library" data-value="'+i+'" aria-pressed="'+(browserTab===i)+'">'+a+'</button>').join('')+'</div>';
  let entries=Object.entries(catalog).filter(([id])=>id!=='keras').filter(([id,[a,b]])=>q?(a+' '+b+' '+id).toLowerCase().includes(q):!browserTab?!['study','trials'].includes(id):browserTab===2&&['study','trials'].includes(id));
- let cards=entries.map(([k,[a,b]])=>'<button data-studio="'+k+'">'+tinyArt(k)+'<span><strong>'+a+'</strong><small>'+b+'</small></span>'+icon('right')+'</button>');
+ const groups=[['Part 1 · Introduction to AI','bandit'],['Part 2 · Data preparation','prep','scale'],['Part 3 · ML fundamentals','kmeans'],['Part 4 · Linear regression','linear','multiple','poly','optim'],['Part 5 · Classification','logistic','svm','iris'],['Part 6 · Deep learning','forward','ann'],['Practice & review','project','study','trials']];
+ let cards=groups.flatMap(([name,...ids])=>{const items=ids.map(id=>entries.find(([k])=>k===id)).filter(Boolean);return items.length?['<h3 style="grid-column:1/-1;margin:12px 0 0">'+name+'</h3>',...items.map(([k,[a,b]])=>'<button data-studio="'+k+'">'+tinyArt(k)+'<span><strong>'+a+'</strong><small>'+b+'</small></span>'+icon('right')+'</button>')]:[]});
  let previous=-1;
- let guided=(!q&&browserTab!==1)?'':allLabs.map(p=>{let a=p.activity;if(q&&!(a.title+' '+a.lab+' '+chapters[p.ch]).toLowerCase().includes(q))return '';let head=previous!==p.ch?'<h3>'+topicLabel26(p.ch)+' / '+chapters[p.ch]+'</h3>':'';previous=p.ch;return head+'<button data-lab="'+p.index+'"><span class="idx">'+pad(p.no)+'</span><span>'+a.title+'<small>'+a.lab+'</small></span>'+icon('right')+'</button>'}).join('');
+ let guided=(!q&&browserTab!==1)?'':allLabs.map(p=>{let a=p.activity;if(q&&!(a.title+' '+a.lab+' '+chapters[p.ch]).toLowerCase().includes(q))return '';let group=p.no>=116?'Review':p.no>=108?'Exercises':p.no===107?'Part 6 · Deep learning':topicLabel26(p.ch)+' / '+chapters[p.ch];let head=previous!==group?'<h3>'+group+'</h3>':'';previous=group;return head+'<button data-lab="'+p.index+'"><span class="idx">'+pad(no6(p.no))+'</span><span>'+a.title+'<small>'+a.lab+'</small></span>'+icon('right')+'</button>'}).join('');
  return nav+(cards.length?'<div class="libcards">'+cards.join('')+'</div>':'')+guided+(!guided&&!cards.length?'<p>No matching labs. Try another topic.</p>':'')
 }
 const wb=(action,title,value='',primary=false,attrs='')=>'<button data-wx="'+action+'" data-value="'+value+'" class="'+(primary?'primary':'')+'" '+attrs+'>'+title+'</button>';
@@ -5030,7 +5031,7 @@ window.addEventListener('hashchange',()=>{let m=location.hash.match(/^#path(?:-(
 let VIDS={};try{VIDS=JSON.parse(document.getElementById('hubVideos').textContent)}catch{}
 const vcache={};
 function vurl(id){return VIDS[id]||''}
-Object.assign(H,{anim:ANIMS[0].id,pp:true,rate:1,sc:{},scShow:false,cr:null,crQ:{},lg:{b0:-3,b1:1.5}});
+Object.assign(H,{anim:ANIMS[0].id,pp:true,rate:0.5,sc:{},scShow:false,cr:null,crQ:{},lg:{b0:-3,b1:1.5}});
 TABS.splice(1,0,['anim','3D animations']);
 TABS.splice(TABS.findIndex(t=>t[0]==='recap'),0,['code','Code corner'],['sources','Data & sources']);
 const fmtT=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
@@ -5040,7 +5041,7 @@ function vAnim(){
  let a=ANIMS.find(x=>x.id===H.anim)||ANIMS[0],st=stageOf(a.stage),src=vurl(a.id);
  let list='<div class="dtools">'+ANIMS.map(x=>'<button data-h="anim" data-v="'+x.id+'" aria-pressed="'+(x.id===a.id)+'"><span class="muted small">'+esc(stageOf(x.stage).short)+'</span><br>'+esc(x.title)+'</button>').join('')+'</div>';
  let caps='<ol class="caps" id="hubCaps">'+a.notice.map(([t,txt],k)=>'<li data-t="'+t+'"><span class="tc">'+fmtT(t)+'</span>'+esc(txt)+'</li>').join('')+'</ol>';
- let player=src?'<div class="vwrap"><video id="hubVid" src="'+src+'"'+(VIDS[a.id+'_poster']?' poster="'+VIDS[a.id+'_poster']+'"':'')+' muted playsinline preload="auto" loop></video><div class="stopbox" id="hubStop" hidden><div class="tag" style="color:#a66100">Pause and predict</div><p id="hubStopQ"></p><div class="why" id="hubStopA" hidden></div><div class="row"><button class="out" data-h="astopA">Show the answer</button><button class="primary" data-h="acont">Continue'+icon('play')+'</button></div></div></div>'
+ let player=src?'<div class="vwrap"><video id="hubVid" src="'+src+'"'+(VIDS[a.id+'_poster']?' poster="'+VIDS[a.id+'_poster']+'"':'')+' muted playsinline preload="auto"></video><div class="stopbox" id="hubStop" hidden><div class="tag" style="color:#a66100">Pause and predict</div><p id="hubStopQ"></p><div class="why" id="hubStopA" hidden></div><div class="row"><button class="out" data-h="astopA">Show the answer</button><button class="primary" data-h="acont">Continue'+icon('play')+'</button></div></div></div>'
   :'<div class="card warm"><p>This animation is not included in this file.</p></div>';
  let ctl='<div class="row vctl"><button class="primary" data-h="aplay" id="hubPlay">'+icon('play')+'Play</button><button class="out" data-h="arestart">'+icon('reset')+'Restart</button><button class="out" data-h="aslow" aria-pressed="'+(H.rate<1)+'" id="hubSlow">Slow motion</button><label class="small pp"><input type="checkbox" data-pp'+(H.pp?' checked':'')+'> Pause and predict</label></div>';
  return '<div class="grid2">'+list+'<div class="stack"><div class="card"><div class="between"><div><div class="tag">'+esc(st.title)+' · rendered in Blender</div><h2 style="margin-top:.3rem">'+esc(a.title)+'</h2></div><div class="row">'+(a.slide?slideBtn(a.slide):'')+(a.page?'<button class="go" data-h="lpage" data-v="'+a.page+'">'+icon('book')+'Open its lesson page</button>':'')+(a.lab&&catalog[a.lab]?'<button class="go" data-h="studio" data-v="'+a.lab+'">'+icon('flask')+'Try it in the lab</button>':'')+'</div></div></div>'+
@@ -5181,8 +5182,8 @@ function animSpec(){
 function panelHTML(sp){
  let fs='<button data-l3="fs" title="Full screen">'+icon('full')+'Full screen</button>';
  if(sp.kind==='vid'){let a=sp.a,p=posterOf(a.id);
-  return '<div class="l3view"><div class="l3frame"><video class="l3vid" src="'+vurl(a.id)+'"'+(p?' poster="'+p+'"':'')+' muted loop playsinline preload="auto"'+(calm()?'':' autoplay')+'></video><div class="l3cap"></div><div class="l3prog"><i></i></div></div>'+
-   '<div class="l3bar"><button data-l3="pp" title="Pause">'+icon('pause')+'</button><button data-l3="slow" aria-pressed="false">Slow motion</button><button data-l3="q" aria-pressed="false">Predict</button>'+fs+'<button class="next" data-l3="lab">Next: explore it'+icon('right')+'</button></div>'+
+  return '<div class="l3view"><div class="l3frame"><video class="l3vid" src="'+vurl(a.id)+'"'+(p?' poster="'+p+'"':'')+' muted playsinline preload="auto"'+(calm()?'':' autoplay')+'></video><div class="l3cap"></div><div class="l3prog"><i></i></div></div>'+
+   '<div class="l3bar"><button data-l3="pp" title="Pause">'+icon('pause')+'</button><button data-l3="slow" aria-pressed="true">Slow motion</button><button data-l3="q" aria-pressed="false">Predict</button>'+fs+'<button class="next" data-l3="lab">Next: explore it'+icon('right')+'</button></div>'+
    '<div class="l3q" hidden><b>Predict:</b> '+esc(a.predict)+' <button data-l3="ans">Show the answer</button><div class="l3a" hidden>'+esc(a.answer)+'</div></div></div>'}
  return '<div class="l3view"><div class="l3frame mla"></div><div class="l3bar">'+fs+'<span class="muted small">Use the player’s own buttons to move between scenes or turn on narration.</span><button class="next" data-l3="lab">Next: explore it'+icon('right')+'</button></div></div>'
 }
@@ -5194,7 +5195,7 @@ function attachAnim(){
  lab.querySelectorAll(':scope > *').forEach(el=>{el.dataset.l3h=el.hidden?'1':'';el.hidden=true});
  lab.insertAdjacentHTML('afterbegin','<div class="l3tabs" role="tablist" aria-label="Learning steps"><button data-l3="anim" aria-pressed="true"><b>1</b>Watch<small>'+(sp.kind==='vid'?'3D animation':'animated lesson')+'</small></button><span class="sep">›</span><button data-l3="lab" aria-pressed="false"><b>2</b>Explore<small>interactive lab</small></button><span class="sep">›</span><button data-l3="check" aria-pressed="false"><b>3</b>Check<small>the question</small></button><span class="l3title">'+esc(sp.title)+'</span></div>'+panelHTML(sp));
  if(sp.kind==='vid'){
-  let a=sp.a,v=lab.querySelector('.l3vid'),cap=lab.querySelector('.l3cap'),bar=lab.querySelector('.l3prog i'),last=-2;
+  let a=sp.a,v=lab.querySelector('.l3vid'),cap=lab.querySelector('.l3cap'),bar=lab.querySelector('.l3prog i'),last=-2;v.defaultPlaybackRate=v.playbackRate=0.5;
   v.addEventListener('error',()=>{if(!v.dataset.fb&&VIDS[a.id]){v.dataset.fb=1;v.src=VIDS[a.id]+'?retry=1';if(!calm())tryPlay(v)}});
   v.addEventListener('timeupdate',()=>{let k=capsOf(a,v.currentTime);if(k!==last){last=k;cap.textContent=k>=0?a.notice[k][1]:'';cap.classList.toggle('on',k>=0)}if(v.duration)bar.style.width=(100*v.currentTime/v.duration).toFixed(1)+'%'});
   v.addEventListener('play',l3sync);v.addEventListener('pause',l3sync);
@@ -5248,8 +5249,8 @@ let WATCH={key:'',node:null};
 function watchNode(it){
  let n=document.createElement('div');n.className='wPlayer';
  if(it.kind==='vid'){let a=it.a,p=posterOf(a.id);
-  n.innerHTML='<div class="wFrame"><video src="'+vurl(a.id)+'"'+(p?' poster="'+p+'"':'')+' muted loop playsinline controls preload="auto"'+(calm()?'':' autoplay')+'></video><div class="wCap"></div></div>';
-  let v=n.querySelector('video'),cap=n.querySelector('.wCap'),last=-2;
+  n.innerHTML='<div class="wFrame"><video src="'+vurl(a.id)+'"'+(p?' poster="'+p+'"':'')+' muted playsinline controls preload="auto"'+(calm()?'':' autoplay')+'></video><div class="wCap"></div></div>';
+  let v=n.querySelector('video'),cap=n.querySelector('.wCap'),last=-2;v.defaultPlaybackRate=v.playbackRate=0.5;
   v.addEventListener('error',()=>{if(!v.dataset.fb&&VIDS[a.id]){v.dataset.fb=1;v.src=VIDS[a.id]+'?retry=1';if(!calm())tryPlay(v)}});
   v.addEventListener('timeupdate',()=>{let k=capsOf(a,v.currentTime);if(k!==last){last=k;cap.textContent=k>=0?a.notice[k][1]:'';cap.classList.toggle('on',k>=0)}});
   v.addEventListener('pause',()=>{if(n.isConnected&&!v.ended&&!n.dataset.sys)n.dataset.user='1'});v.addEventListener('play',()=>{delete n.dataset.user});
@@ -8568,11 +8569,11 @@ function animate(){
  let prev=performance.now(),painted=false;
  function tick(now){
  if(!el('film84')||!room.open)return;
- if((paused&&painted)||now-prev<32){if(paused)prev=now;frame=requestAnimationFrame(tick);return}painted=true; if(!paused)phase=(phase+Math.min(now-prev,120))%12000;prev=now;
+ if((paused&&painted)||now-prev<32){if(paused)prev=now;frame=requestAnimationFrame(tick);return}painted=true; if(!paused)phase=Math.min(11999.99,phase+Math.min(now-prev,120)/2);prev=now;
  let i=Math.floor(phase/4000),t=phase/4000-i;
  let lines=clips[clip][4].split('|');
 
- draw87(el('film84'),lines,i,t);
+ draw87(el('film84'),lines,i,t);if(phase>=11999.99){paused=true;const b=room.querySelector('#clip84 + button');if(b)b.textContent='Replay';return}
  frame=requestAnimationFrame(tick)
  }frame=requestAnimationFrame(tick)
 }
@@ -8650,7 +8651,7 @@ room.onclick=e=>{
  if(k==='lab'||k==='iris'||k==='industrial'){room.close();network.launch(k==='lab'?units[ch][4]:k==='iris'?'iris':'project');return}
  if(k==='daily'){room.close();location.hash='path-review';return}
  if(k==='fr'){D.fr=!D.fr;saveD();show();return}
- if(k==='motion'){paused=!paused;b.textContent=paused?'Resume':'Pause';return}
+ if(k==='motion'){if(phase>=11999.99){phase=0;animate()}paused=!paused;b.textContent=paused?'Resume':'Pause';return}
  if(k==='mute'){window.speechSynthesis?.cancel();return}
  if(k==='voice'){if(!window.speechSynthesis){el('engMsg').textContent='Speech unavailable. Read the transcript below.';return}speechSynthesis.cancel();let v=new SpeechSynthesisUtterance(clips[clip][3]);v.lang='en-US';v.rate=.9;v.voice=speechSynthesis.getVoices().find(x=>/^en/.test(x.lang)&&/David|Daniel|George|Mark|Guy/.test(x.name))||null;speaking=true;speechSynthesis.speak(v);return}
  if(k==='step'||k==='reset'){let t=el('steps84');t.value=k==='reset'?0:Math.min(5,+t.value+1);calc();return}
@@ -8671,7 +8672,7 @@ room.addEventListener('keydown',e=>e.stopPropagation());
 })();
 
 (()=>{
-const lessons=[["Biological inspiration",1,2,"A neuron receives signals, combines them and produces a response. A perceptron uses a weighted sum and a threshold. Can one straight line separate the orange XOR points from the green ones?","XOR outputs 1 when exactly one input is 1. Move the threshold. Two opposite corners belong to each class, so a single line cannot separate them. A hidden layer can combine several boundaries.","Which input pair gives XOR = 1?",["(0, 0)","(1, 0)","(1, 1)"],1,"Only one input is active."],["How a multilayer perceptron works",3,6,"Trace the signal from two inputs through a hidden layer to one output. A dense layer connects every input to every unit in the next layer. Each unit also has a bias.","Switch to the deeper example. Hidden layers transform the previous representation. Nonlinear activations let a network learn more than a single affine map. Depth counts layers. Width counts units in a layer.","How many parameters connect 2 inputs to 3 dense units?",["6","9","12"],1,"There are 6 weights and 3 biases."],["Weighted sum and bias",7,7,"Multiply corresponding inputs and weights before adding the bias. The third input is negative. Watch its contribution pull the sum below zero.","The three products are 0.09, 0.07 and −0.25. Their sum is −0.09. Adding 0.01 gives z = −0.08. Change the bias and watch the score shift.","What bias makes the original score zero?",["−0.09","0.01","0.09"],2,"The bias must cancel the sum of −0.09."],["Forward pass, step by step",8,9,"The inputs are 2 and 3, the weights are 0.5 and 0.8, and the bias is 1. Select each stage to see how the prediction is built.","Each arrow carries a product. Adding 1.0 and 2.4 gives 3.4. The bias raises the score to 4.4. Sigmoid converts this score into a value between 0 and 1.","What is the score before sigmoid?",["3.4","4.4","0.988"],1,"The bias adds 1 to 3.4. The value 0.988 comes after activation."],["Three sets of weights",10,10,"Keep x = [2, 3] and b = 1. Compare the three weight pairs. The curve flattens as the score grows.","The large weights produce z = 14. The sigmoid is almost 1. Its derivative σ(z)(1 − σ(z)) is tiny, so further increases barely change the output. A high score alone does not prove accuracy.","Which scenario has the smallest sigmoid derivative?",["Small","Medium","Large"],2,"At 14 the curve is nearly flat."],["ReLU, tanh and sigmoid",11,14,"Move the same score through all three functions. Compare the sign, range and local slope. ReLU clips negative values, tanh is centered on zero and sigmoid maps scores into (0, 1).","An optimizer uses the loss gradient to update each weight. A small activation derivative can weaken the gradient. ReLU has zero slope for negative inputs. Its derivative at zero is undefined.","At z = 0, which function gives 0.5?",["ReLU","tanh","Sigmoid"],2,"Sigmoid gives 1/(1 + 1). The other two output zero."],["Build the MNIST network in Keras",15,16,"Flatten a 28 × 28 digit into 784 inputs and divide pixel values by 255. Two ReLU layers with 128 and 64 units feed a 10-class softmax.","A Dense layer can include its activation or be followed by a separate Activation layer. With integer digit labels, use sparse categorical cross-entropy. Fit for 10 epochs with batches of 32 and reserve 10% for validation. Evaluate on the untouched test set.","Why are there ten output units?",["Ten epochs","Ten digit classes","Ten pixels"],1,"The possible digit labels run from 0 to 9."],["SGD, momentum and RMSprop",17,18,"Compare ordinary SGD, momentum with Nesterov acceleration and RMSprop on the same illustrative loss L(w) = w²/2.","SGD takes a step against the gradient. Momentum carries information from earlier steps. RMSprop divides by a running scale of recent gradients. Each curve uses its own learning rate, so this is not a ranking of optimizers.","What does 0.9 represent in the momentum example?",["Learning rate","Momentum coefficient","Batch size"],1,"The learning rate is 0.01. The velocity retains 90% of its previous value."],["Regression losses",19,19,"Let the error be prediction minus target. Compare squared, absolute and Huber loss on one observation. Huber uses δ = 1 here.","Across a batch, average the individual losses. MSE penalizes large errors quadratically. MAE grows linearly. Huber is quadratic near zero and linear beyond the threshold.","At error 3, what is Huber loss with δ = 1?",["9","3","2.5"],2,"For |e| > 1 the loss equals |e| − 0.5."],["Adam, AdamW and Nadam",20,20,"Adam tracks the mean and the uncentered second moment of gradients. AdamW adds decoupled weight decay. Nadam uses Nesterov momentum in an adaptive update.","Follow the first Adam step on a single weight. Bias correction divides the initial moments by 1 − β₁ and 1 − β₂. The illustration uses β₁ = 0.9, β₂ = 0.999 and ε = 10⁻⁷.","Which variant decouples weight decay?",["Adam","AdamW","Nadam"],1,"AdamW applies a separate shrinkage term to the weights."]];
+const lessons=[["Biological inspiration",1,2,"A neuron receives signals, combines them and produces a response. A perceptron uses a weighted sum and a threshold. Can one straight line separate the orange XOR points from the green ones?","XOR outputs 1 when exactly one input is 1. Move the threshold. Two opposite corners belong to each class, so a single line cannot separate them. A hidden layer can combine several boundaries.","Which input pair gives XOR = 1?",["(0, 0)","(1, 0)","(1, 1)"],1,"Only one input is active."],["How a multilayer perceptron works",3,6,"Trace the signal from two inputs through a hidden layer to one output. A dense layer connects every input to every unit in the next layer. Each unit also has a bias.","Switch to the deeper example. Hidden layers transform the previous representation. Nonlinear activations let a network learn more than a single affine map. Depth counts layers. Width counts units in a layer.","How many parameters connect 2 inputs to 3 dense units?",["6","9","12"],1,"There are 6 weights and 3 biases."],["Weighted sum and bias",7,7,"Multiply corresponding inputs and weights before adding the bias. The third input is negative. Watch its contribution pull the sum below zero.","The three products are 0.09, 0.07 and −0.25. Their sum is −0.09. Adding 0.01 gives z = −0.08. Change the bias and watch the score shift.","What bias makes the original score zero?",["−0.09","0.01","0.09"],2,"The bias must cancel the sum of −0.09."],["Forward pass, step by step",8,9,"The inputs are 2 and 3, the weights are 0.5 and 0.8, and the bias is 1. Select each stage to see how the prediction is built.","Each arrow carries a product. Adding 1.0 and 2.4 gives 3.4. The bias raises the score to 4.4. Sigmoid converts this score into a value between 0 and 1.","What is the score before sigmoid?",["3.4","4.4","0.988"],1,"The bias adds 1 to 3.4. The value 0.988 comes after activation."],["Three sets of weights",10,10,"Keep x = [2, 3] and b = 1. Compare the three weight pairs. The curve flattens as the score grows.","The large weights produce z = 14. The sigmoid is almost 1. Its derivative σ(z)(1 − σ(z)) is tiny, so further increases barely change the output. A high score alone does not prove accuracy.","Which scenario has the smallest sigmoid derivative?",["Small","Medium","Large"],2,"At 14 the curve is nearly flat."]];
 const mnist26="from tensorflow.keras import layers, models\nfrom tensorflow.keras.datasets import mnist\n\n(x_train, y_train), (x_test, y_test) = mnist.load_data()\nx_train = x_train.reshape(-1, 784).astype(\"float32\") / 255.0\nx_test = x_test.reshape(-1, 784).astype(\"float32\") / 255.0\n\nmodel = models.Sequential([\n    layers.Input(shape=(784,)),\n    layers.Dense(128, activation=\"relu\"),\n    layers.Dense(64, activation=\"relu\"),\n    layers.Dense(10, activation=\"softmax\")\n])\nmodel.compile(optimizer=\"adam\",\n              loss=\"sparse_categorical_crossentropy\",\n              metrics=[\"accuracy\"])\nhistory = model.fit(x_train, y_train, epochs=10,\n                    batch_size=32, validation_split=0.1)\ntest_loss, test_acc = model.evaluate(x_test, y_test)\nprint(f\"Test accuracy: {test_acc:.4f}\")\npredictions = model.predict(x_test[:5])\nprint(predictions.argmax(axis=1))\n";let value=0,returnLesson=0;const settings26={};
 const dialog=document.createElement('dialog');dialog.id='compareDL85';dialog.setAttribute('aria-label','Part 6 · Deep learning');document.body.append(dialog);
 const css=document.createElement('style');css.textContent=`
@@ -8744,7 +8745,7 @@ const css=document.createElement('style');css.textContent=`
 let i=0,done={},back='',last=1;
 try{let d=JSON.parse(profile26.store.getItem('dl85'))||{};done=d.done||{};last=d.last||1}catch{}
 const slot6=l=>l>1&&l<6?5:l;
-function progress85(){let n=Object.keys(done).filter(k=>+k>4&&+k<13&&done[k]).length;let m=document.getElementById('dlMeter');if(m)m.style.width=n*100/8+'%';return n}
+function progress85(){let n=Object.keys(done).filter(k=>+k>=10&&+k<=17&&done[k]).length;let m=document.getElementById('dlMeter');if(m)m.style.width=n*100/8+'%';return n}
 function save(at=i+1){try{profile26.store.setItem('dl85',JSON.stringify({last:at,done}))}catch{}last=at;progress85()}
 function draw(){
 const out=page.querySelector('#viz26'),sig=x=>1/(1+Math.exp(-x)),fmt=(x,d=3)=>Number(x.toFixed(d)),card=(a,b)=>`<div class="read26"><small>${a}</small><strong>${b}</strong></div>`,svg=x=>`<svg viewBox="0 0 500 245" style="background:#fff" role="img" aria-label="${lessons[i][0]}">${x}</svg>`,line=(x,y,a,b,c='#8fa9a5')=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="1.6"/>`,label=(x,y,t,c='#132f38',f=16)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${f}">${t}</text>`,dot=(x,y,r,c='#00796f')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,colors=['#00796f','#c9522f','#5a67b8'],curve=(fn,c,min,max,low,high)=>{
@@ -8829,7 +8830,25 @@ const INTRO6=[
  q:'You have photos of metal parts and want to find cracks. Which network do you try first?',options:['MLP','CNN','LSTM'],answer:1,feedback:'A CNN looks for the same local pattern everywhere in the image.',
  note:'The CNN scene computes a real 3 × 3 convolution. The other values are illustrative. Transformers are also used for images and time series.'}
 ];
-const titles6=[lessons[0][0],INTRO6[0].title,INTRO6[1].title,title42(107),INTRO6[2].title,...lessons.slice(5).map(x=>x[0])];
+const newUnits6=[
+['Activation functions and ReLU','How a neuron gates a signal','A neuron computes z = wx + b. Without a nonlinear step, stacking affine layers still gives one affine map. Follow the same score through two rules.',
+[['Linear',5,'Pass the score through','With the identity function, a score of −2 stays negative. Two straight-line transformations still give a straight line.','f(z) = z'],['ReLU',5,'Keep positive evidence','ReLU returns zero for negative scores and keeps positive scores unchanged. The bend at zero lets a network build more complex boundaries.','ReLU(z) = max(0, z)']],
+'What does ReLU return for z = −2?',['−2','0','2'],1,'The negative part of the curve lies on the horizontal axis.'],
+['Sigmoid and tanh','Two ways to bound a score','Compare the same input on two smooth curves. A sigmoid can express a binary class probability. Tanh can also represent negative signals.',
+[['Sigmoid',6,'A binary output','At zero the two classes are equally likely under this model. A score of 2 gives about 0.88 for the positive class.','σ(z) = 1 / (1 + exp(−z))'],['Tanh',6,'A centred activation','At zero the output is zero. Near either end of the curve, a large change in score produces only a small change in output.','tanh(z) = 2σ(2z) − 1']],
+'Which function returns 0.5 at zero?',['Tanh','Sigmoid','ReLU'],1,'The sigmoid crosses the vertical axis at 0.5.'],
+['CNNs and convolution','A filter scans an image','A convolutional neural network (CNN) looks for local patterns. Each row of this image changes from dark pixels (0) to bright pixels (1).',
+[['Filter',4,'Read one patch','Multiply each pixel by the matching filter weight and add the nine products. On a uniform patch the left and right columns cancel.','Response = right sum − left sum'],['Scan',7,'Reuse the weights','Slide one pixel at a time without padding. A positive response marks a rise in brightness from left to right.','5 × 5 input → 3 × 3 feature map']],
+'How many weights does this single-channel filter reuse?',['3','9','25'],1,'The same nine weights are used at all nine locations.'],
+['ReLU and max pooling','From responses to a pooled feature','Reverse the contrast on one side of a bright stripe. The filter now produces both positive and negative responses. Follow the strongest positive edge.',
+[['ReLU',5,'Select one edge direction','ReLU keeps positive responses. A second filter with reversed signs could detect the opposite edge.','max(0, −3) = 0'],['Pool',5,'Keep the strongest signal','Take the maximum in each 2 × 2 window. A stride of one gives four overlapping windows on this small map.','3 × 3 → 2 × 2']],
+'What survives pooling over [3, 0, 3, 0]?',['1.5','3','6'],1,'Max pooling keeps the largest value in each window.'],
+['From pixels to a prediction','A small CNN classifier','Follow one image through a small CNN. The example uses a fixed filter and illustrative classifier weights. Training would normally learn both.',
+[['Features',5,'Collect evidence','The filter detects a rising edge. ReLU and pooling preserve the strong responses. Average the four pooled values to obtain one feature.','m = (3 + 3 + 3 + 3) / 4 = 3'],['Prediction',5,'Turn evidence into a score','The classifier weights the feature and adds a bias. The sigmoid converts the resulting score into the model’s estimated probability of an edge.','z = 2m − 4 = 2    ·    σ(2) ≈ 0.881']],
+'What would m = 2 give with the same classifier?',['0','0.5','1'],1,'The score becomes zero, so the sigmoid returns 0.5.']
+].map(([title,panel,lead,stages,q,options,answer,feedback],j)=>({title,panel,lead,stages,q,options,answer,feedback,note:j<2?'Follow the dot from left to right. The dashed guides connect each input to its output.':'Illustrative pixel values. Select a step to inspect it or replay the sequence.'}));
+INTRO6.push(...newUnits6);
+const titles6=[lessons[0][0],INTRO6[0].title,INTRO6[1].title,title42(107),INTRO6[2].title,...newUnits6.map(x=>x.title)];
 function scenes6(g){
  const NS='http://www.w3.org/2000/svg',ink='#132f38',mute='#49626b',P={gray:['#e9efed','#9fb6b2'],teal:['#cfeae3','#00796f'],purple:['#dfe2f6','#5a67b8'],coral:['#fbdccf','#df603e'],amber:['#fdebc8','#c98512']};
  const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=cl(v);return v*v*(3-2*v)},set=(e,k,v)=>e.setAttribute(k,v);
@@ -9002,12 +9021,47 @@ function scenes6(g){
   const R=T.map(([a,b,c,p],k)=>{const y=62+k*49;return [[shape('rect','gray',{x:15,y:y-19,width:210,height:38,rx:7,'stroke-width':1.2}),text(120,y,a)],[...arrow(230,262,y),shape('rect',p,{x:268,y:y-19,width:134,height:38,rx:7,'stroke-width':1.8}),text(335,y,b,1)],[...arrow(407,439,y),text(555,y,c)]]});
   return t=>R.forEach((r,k)=>r.forEach((g,j)=>g.forEach(e=>set(e,'opacity',ease((t-.2-k*.95-j*.3)/.35)))))
  };
- return [[big,ml,dl,llm],[0,1,2,3].map(cost),[mlp,cnn,lstm,transformer,auto,gnn,choose]]
+ function lessonScene(id,j){
+ return ()=>{
+ const dur=newUnits6[id].stages[j][1],green=P.teal[1],orange=P.coral[1];
+ const line=(x1,y1,x2,y2,stroke=mute)=>el('line',{x1,y1,x2,y2,stroke,'stroke-width':1.5});
+ if(id<2){
+ const f=[x=>x,x=>Math.max(0,x),x=>1/(1+Math.exp(-x)),Math.tanh][2*id+j],X=x=>330+x*67,Y=y=>165-y*(id?108:27);
+ for(let x=-4;x<=4;x++){line(X(x),45,X(x),280,'#e2edeb');text(X(x),296,x)}
+ for(let y of id?[-1,-.5,0,.5,1]:[-4,-2,0,2,4]){line(62,Y(y),598,Y(y),'#d8e5e3');text(35,Y(y),y)}
+ line(62,165,612,165);line(330,40,330,280);text(631,165,'z',1);text(330,20,'f(z)',1);
+ const d=Array.from({length:201},(_,a)=>{let x=a/25-4;return (a?'L':'M')+X(x)+' '+Y(f(x))}).join(' ');
+ el('path',{d,fill:'none',stroke:'#cde3de','stroke-width':4});
+ const path=el('path',{d,fill:'none',stroke:green,'stroke-width':4,pathLength:1,'stroke-dasharray':'1 1'});
+ const guide=el('path',{stroke:orange,'stroke-dasharray':'5 4',fill:'none','stroke-width':2}),dot=el('circle',{r:8,fill:orange,stroke:'white','stroke-width':2}),out=text(330,330,'',1);
+ return t=>{let p=cl(t/dur),x=8*p-4,y=f(x);set(path,'d',d.split(' L').slice(0,1+Math.floor(p*200)).join(' L')+' L'+X(x)+' '+Y(y));set(path,'stroke-dashoffset',0);set(guide,'d',`M330 ${Y(y)} H${X(x)} V165`);set(dot,'cx',X(x));set(dot,'cy',Y(y));out.textContent=`z = ${x.toFixed(2)}     →     f(z) = ${y.toFixed(3)}`}
+ }
+ const grid=(x,y,size,a,label)=>{
+ const w=Math.sqrt(a.length);text(x+w*size/2,y-26,label,1);
+ return a.map((v,i)=>{let u=x+i%w*size,b=y+Math.floor(i/w)*size;
+ let r=shape('rect',v>0?'teal':v<0?'coral':'gray',{x:u,y:b,width:size-3,height:size-3,rx:5}),l=text(u+size/2-1,b+size/2-1,v,1);return o=>{set(r,'opacity',o);set(l,'opacity',o)}})};
+ const rows=(a,n)=>Array(n).fill(a).flat(),raw=rows([3,3,-3],3),positive=raw.map(x=>Math.max(0,x)),pool=[3,3,3,3],msg=text(340,309,'',1);
+ if(id===4){
+ grid(30,105,42,positive,'ReLU');grid(227,125,42,pool,'Max pool');
+ const labels=['Average','Score','Probability'],vals=['3','2','88.1%'];
+ const nodes=labels.map((l,i)=>{let y=69+i*80;return [shape('rect',i===2?'purple':'teal',{x:400,y,width:250,height:55,rx:12}),text(470,y+27,l,1),text(587,y+27,vals[i],1)]});
+ text(191,167,'→',1);text(355,167,'→',1);
+ return t=>{let p=cl(t/dur);nodes.forEach((a,i)=>a.forEach(e=>set(e,'opacity',.08+.92*ease(j?(i===0?1:p*2-i+1):i===0?p:0))));msg.textContent=j?'2 × 3 − 4 = 2     →     1 / (1 + exp(−2)) ≈ 0.881':'(3 + 3 + 3 + 3) / 4 = 3'}
+ }
+ const scan=id===2,pooling=!scan&&j,side=scan?5:3,size=scan?40:52,y=165-side*size/2;
+ grid(38,y,size,scan?rows([0,0,1,1,1],5):pooling?positive:raw,scan?'Input image':pooling?'After ReLU':'Filter responses');
+ if(scan)grid(284,105,40,rows([-1,0,1],3),'Filter');else text(321,165,pooling?'Max →':'ReLU →',1);
+ const values=scan?rows([0,3,3],3):pooling?pool:positive,w=Math.sqrt(values.length),cells=grid(476,165-w*25,50,values,scan?'Feature map':pooling?'Pooled map':'After ReLU');
+ const span=(side-w+1)*size,box=el('rect',{width:span,height:span,stroke:orange,'stroke-width':4,fill:'none',rx:6});
+ return t=>{let a=scan&&!j?0:Math.min(values.length-1,Math.floor(t/dur*values.length));set(box,'x',36+a%w*size);set(box,'y',y-2+Math.floor(a/w)*size);cells.forEach((c,i)=>c(i<=a?1:0));msg.textContent=scan?`Patch ${a+1}    ·    ${a%3?3:0} − 0 = ${values[a]}`:pooling?`Window ${a+1}    ·    max(${a%2?'3, 0, 3, 0':'3, 3, 3, 3'}) = 3`:`max(0, ${raw[a]}) = ${values[a]}`}
+ }
+}
+ return [[big,ml,dl,llm],[0,1,2,3].map(cost),[mlp,cnn,lstm,transformer,auto,gnn,choose],...newUnits6.map((u,id)=>u.stages.map((_,j)=>lessonScene(id,j)))]
 }
 function paintIntro6(n){
  const X=INTRO6[n-1],$$=q=>page.querySelector(q);
  page.className='lesson guidedCourse newCourse integrated6 intro6'+(focus?' focus':'');
- page.innerHTML=`<div class="copy"><div class="over">Part 6 · Deep learning <em>/</em> ${n===3?111:107+n}</div><h1>${X.title}</h1><p class="lead">${X.lead}</p>
+ page.innerHTML=`<div class="copy"><div class="over">Part 6 · Deep learning <em>/</em> ${n>=3?108+n:107+n}</div><h1>${X.title}</h1><p class="lead">${X.lead}</p>
 <div class="bioSteps" role="group" aria-label="Animation steps">${X.stages.map((s,k)=>`<button data-stage6="${k}">${k+1} · ${s[0]}</button>`).join('')}</div>
 <div class="remarks6">${X.stages.map(s=>`<div class="example27"><b>${s[2]}</b>${s[3]}<strong>${s[4]}</strong></div>`).join('')}</div>
 <div class="check"><div class="key">${icon('ask')} Question</div><p>${X.q}</p><div class="test85">${X.options.map((o,j)=>`<button data-opt="${j}">${o}</button>`).join('')}<div role="status"></div></div>
@@ -9019,17 +9073,17 @@ function paintIntro6(n){
  let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,k=0,t=0,prev=0,raf,update,scale='log',held=false;
  const paint=()=>{update(t,scale);bar.style.transform='scaleX('+Math.min(1,t/X.stages[k][1])+')'};
  const stage=(j,at=0)=>{k=j;t=at;g.replaceChildren();update=make[j]();page.querySelectorAll('[data-stage6]').forEach((b,a)=>b.setAttribute('aria-pressed',String(a===j)));page.querySelectorAll('.remarks6>div').forEach((b,a)=>b.classList.toggle('on',a===j));paint()};
- const tick=now=>{if(!root.isConnected||!playing)return;if(prev)t+=Math.min(now-prev,100)/1000;prev=now;if(t>=X.stages[k][1])stage(held?k:(k+1)%X.stages.length);else paint();raf=requestAnimationFrame(tick)};
- const sync=()=>{cancelAnimationFrame(raf);prev=0;run.innerHTML=playing?'Ⅱ Pause':icon('play')+'Play';if(playing)raf=requestAnimationFrame(tick)};
- const end=j=>X.stages[j][1]-.05;
+ const tick=now=>{if(!root.isConnected||!playing)return;if(prev)t+=Math.min(now-prev,100)/2000;prev=now;if(t>=X.stages[k][1]){if(held||k===X.stages.length-1){t=X.stages[k][1];playing=false;paint();sync();return}stage(k+1)}else paint();raf=requestAnimationFrame(tick)};
+ const sync=()=>{cancelAnimationFrame(raf);prev=0;run.innerHTML=playing?'Ⅱ Pause':icon('play')+(t>=X.stages[k][1]?'Replay':'Play');if(playing)raf=requestAnimationFrame(tick)};
+ const end=j=>X.stages[j][1];
  page.querySelectorAll('[data-stage6]').forEach(b=>b.onclick=()=>{held=true;const j=+b.dataset.stage6;stage(j,playing?0:end(j));sync()});
- run.onclick=()=>{playing=!playing;if(playing&&t>=end(k))t=0;sync()};
+ run.onclick=()=>{playing=!playing;if(playing&&t>=end(k))stage(held?k:0);sync()};
  $$('#reset26').onclick=()=>{held=false;playing=true;stage(0);sync()};
  const setScale=s=>{scale=s;page.querySelectorAll('[data-scale6]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scale6===s)));$$('.scaleNote6').textContent=s==='log'?'Equal lengths mean equal multiplications.':'ML and deep learning are there, but too small to see.';paint()};
  stage(0,playing?0:end(0));if(n===2){setScale('log');page.querySelectorAll('[data-scale6]').forEach(b=>b.onclick=()=>setScale(b.dataset.scale6))}
  sync();
  $$('.answer6').onclick=()=>{const a=$$('.answerText6');a.hidden=!a.hidden;$$('.answer6').textContent=a.hidden?'Reveal answer':'Hide answer'};
- page.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.opt===X.answer;page.querySelectorAll('[data-opt]').forEach(o=>{o.setAttribute('aria-pressed',String(o===b));o.classList.remove('good85')});b.classList.toggle('good85',ok);$$('[role=status]').textContent=ok?'Correct. '+X.feedback:'Try again.';if(ok){done[9+n]=true;save(last)}});
+ page.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.opt===X.answer;page.querySelectorAll('[data-opt]').forEach(o=>{o.setAttribute('aria-pressed',String(o===b));o.classList.remove('good85')});b.classList.toggle('good85',ok);$$('[role=status]').textContent=ok?'Correct. '+X.feedback:'Try again.';if(ok){done[9+n]=true;save(n>=3?n+2:last)}});
  page.scrollTop=0
 }
 let part6Index=0;
@@ -9083,7 +9137,7 @@ window.part6Footer=function(){
 };
 window.openSix=show;
 function paint6(n){
-if(n===2||n===3||n===5)return paintIntro6(n===5?3:n-1);
+if(n>=2)return paintIntro6(n>=5?n-2:n-1);
 const dialog=page;
 i=Math.max(0,Math.min(9,n-1));
 let [title,a,b,intro,why,q,options,answer,feedback]=lessons[i];
@@ -9159,13 +9213,13 @@ list.innerHTML=stages.map(([name],k)=>`<button>${k+1} · ${name}</button>`).join
 const tracks=Array.from(root.querySelectorAll('.nerveTrack'),p=>{let c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',18);c.setAttribute('fill','url(#spark)');p.parentNode.append(c);return [p,c,p.getTotalLength(),+p.dataset.segment]});
 let elapsed=0,previous=0,current=-1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf;
 function paint(){
-let k=Math.floor(elapsed/4600)%4,t=(elapsed%4600)/4600;
+let k=Math.min(3,Math.floor(elapsed/4600)),t=elapsed/4600-k;
 if(current!==k){current=k;list.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));let [,title,desc,eq]=stages[k];copy.innerHTML=`<h3>${title}</h3><p>${desc}</p><strong>${eq}</strong>`}
-for(let [p,c,len,j] of tracks){c.style.display=j===k?'':'none';if(j===k){let pt=p.getPointAtLength(len*(t*2%1));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)}}
+for(let [p,c,len,j] of tracks){c.style.display=j===k?'':'none';if(j===k){let pt=p.getPointAtLength(len*(t===1?1:t*2%1));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)}}
 }
-function tick(now){if(!root.isConnected||!playing)return;if(previous)elapsed+=Math.min(now-previous,100);previous=now;paint();raf=requestAnimationFrame(tick)}
-function sync(){cancelAnimationFrame(raf);previous=0;run.textContent=playing?'Ⅱ Pause':'▶ Play';paint();if(playing)raf=requestAnimationFrame(tick)}
-list.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{elapsed=(j+.32)*4600;playing=false;sync()});run.onclick=()=>{playing=!playing;sync()};sync()
+function tick(now){if(!root.isConnected||!playing)return;if(previous)elapsed+=Math.min(now-previous,100)/2;previous=now;if(elapsed>=18400){elapsed=18400;playing=false;sync();return}paint();raf=requestAnimationFrame(tick)}
+function sync(){cancelAnimationFrame(raf);previous=0;run.textContent=playing?'Ⅱ Pause':elapsed>=18400?'▶ Replay':'▶ Play';paint();if(playing)raf=requestAnimationFrame(tick)}
+list.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{elapsed=(j+.32)*4600;playing=false;sync()});run.onclick=()=>{if(elapsed>=18400)elapsed=0;playing=!playing;sync()};sync()
 }
 if(i===0){biology();$('#bioText6').append($('.bioText'))}
 function explain26(){

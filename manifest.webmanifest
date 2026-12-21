@@ -1,9 +1,9 @@
 {
-  "name": "Foundations of AI, Machine Learning & Deep Learning · ML Studio",
-  "short_name": "ML Studio",
+  "name": "AI26 Part 1 · V1.0 · Foundations of AI, Machine Learning & Deep Learning",
+  "short_name": "AI26 Part 1",
   "description": "Interactive AI, machine learning and deep learning lessons, experiments and practice for desktop and mobile.",
   "id": "./",
-  "start_url": "./?edition=fri-mouhsene",
+  "start_url": "./#course",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
@@ -33,8 +33,8 @@
   ],
   "shortcuts": [
     {
-      "name": "Continue learning",
-      "url": "./?edition=fri-mouhsene#continue",
+      "name": "Course home",
+      "url": "./#course",
       "icons": [
         {
           "src": "icons/icon-192.png",

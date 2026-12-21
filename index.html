@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ML Studio · Foundations of AI, Machine Learning &amp; Deep Learning</title>
+<title>AI26 Part 1 · V1.0 · ML Studio · Foundations of AI, Machine Learning &amp; Deep Learning</title>
 <meta name="description" content="Explore 132 lessons in AI, machine learning and deep learning, interactive labs and exercises at Euromed Polytechnic School.">
 <meta name="theme-color" content="#f8f9f6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="ML Studio">
+<meta name="apple-mobile-web-app-title" content="AI26 Part 1">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="Foundations of AI, Machine Learning &amp; Deep Learning · ML Studio">
 <meta property="og:description" content="Explore six parts, from AI fundamentals to deep learning, with interactive labs and quizzes.">
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest?v=1.0">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
@@ -1442,8 +1442,72 @@ dialog#modal.terms:hover{text-decoration:none;color:var(--ink)}
 .reel81 .motion87{position:absolute;bottom:.8rem;left:44%;border:1px solid #ffffff60;background:#0b2a36;color:white;z-index:3;width:34px;height:34px;justify-content:center;border-radius:50%;padding:0;font-size:14px}
 @media(max-width:650px){.reel81 .motion87{left:47%;width:29px;height:29px;bottom:10px}.reel81 .reelCaption81{font-size:13px;padding-inline:9px}}
 #engRoom #film84 svg{display:block;width:100%;max-height:42vh}
+</style><style>
+#page .access26,#page .access26>div,.ed26,#entry26 .top26{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#page .access26{width:100%;justify-content:space-between;margin:12px 0 0;gap:7px}
+#page .access26>div{gap:5px}
+#page .ed26,#entry26 .top26{color:#006e65;font:bold 14px/1.3 system-ui;letter-spacing:.035em}
+#page .ed26 span{background:#d7eee9;padding:4px 7px;border-radius:6px;font-size:12px}
+#page .access26 button,#entry26 button{display:inline-flex;align-items:center;justify-content:center;background:white;border:1px solid #b8d1cd;border-radius:10px;padding:8px 11px;gap:5px;min-height:40px;font:600 14px/1.25 system-ui;color:#104640;cursor:pointer}
+#page .access26 button:hover,#entry26 button:hover{background:#e3f5ef}
+#page .access26 button span{max-width:105px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#page .access26 svg{width:17px;height:17px}
+#entry26{width:min(430px,94vw);max-height:90dvh;overflow:auto;background:white;border-radius:20px;border:1px solid #cbdfdb;padding:clamp(16px,4vw,28px);color:#122e36;margin:auto;font:16px/1.45 system-ui;box-shadow:0 22px 66px #122e3638}
+#entry26:not([open]){display:none}
+#entry26::backdrop{background:#102b34a8;backdrop-filter:blur(5px)}
+#entry26 .top26{justify-content:space-between}#entry26 #x26{font-size:23px;width:40px}
+#entry26 h2{font:bold 25px/1.2 system-ui;margin:14px 0 18px;letter-spacing:-.03em}
+#entry26 label{display:block;font-size:14px;font-weight:600;margin:12px 0}
+#entry26 input{display:block;width:100%;padding:11px;border:1px solid #aac5c1;border-radius:9px;font:16px system-ui;margin-top:5px;background:white;color:#122e36}
+#entry26 .action26{width:100%;background:#00786e;color:white;min-height:44px}
+#entry26 #switch26{width:100%;border:none;margin-top:6px;color:#006e65}
+#entry26 p{font-size:14px;color:#435d62;margin:6px 0 10px}
+#entry26 section{margin-top:14px;border-top:1px solid #dce9e6;padding-top:12px}
+#entry26 #err26{color:#a03212}#entry26 #err26:empty{display:none}
+@container (max-width:390px){#page .access26 button{padding:7px;font-size:13px}#page .access26 button svg{display:none}#page .ed26{font-size:13px}}
 </style></head>
-<body><script>window.__hubHash=location.hash;addEventListener('keydown',function(e){if(window.__v42key)window.__v42key(e)},true)</script>
+<body><script>const profile26=(()=>{
+const root='mlstudio:ai26:',slot=root+'session',enc=new TextEncoder(),dec=new TextDecoder();
+const random=n=>crypto.getRandomValues(new Uint8Array(n)),b64=x=>{let s='',u=new Uint8Array(x);for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)},un=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
+let state=null,chain=Promise.resolve(),key,failed=false,closing=false;
+try{state=JSON.parse(sessionStorage.getItem(slot))}catch{}
+const importKey=raw=>crypto.subtle.importKey('raw',un(raw),'AES-GCM',false,['encrypt','decrypt']);
+if(state)key=importKey(state.raw);
+async function seal(k,obj,id){let iv=random(12);return [b64(iv),b64(await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:enc.encode(id)},k,enc.encode(JSON.stringify(obj))))]}
+async function open(k,p,id){return JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:un(p[0]),additionalData:enc.encode(id)},k,un(p[1]))))}
+async function login(name,pass,create){
+ name=name.trim().normalize('NFC');if(!/^[\p{L}\p{N}_. -]{2,32}$/u.test(name)||pass.length<10)throw Error('Use a name of 2–32 letters, numbers, spaces, dots, dashes or underscores and at least 10 password characters.');
+ let id=root+'user:'+name.toLowerCase(),rec=JSON.parse(localStorage.getItem(id));
+ if(create&&rec)throw Error('That profile already exists here. Log in instead.');
+ let salt=rec?un(rec.salt):random(16),base=await crypto.subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveBits']);
+ let raw=b64(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,256)),k=await importKey(raw);
+ if(create){
+ rec={name,salt:b64(salt),box:await seal(k,{},id)};
+ if(localStorage.getItem(id))throw Error('Name already taken.');
+ localStorage.setItem(id,JSON.stringify(rec))
+ }
+ let data;
+ try{data=await open(k,rec.box,id)}catch{throw Error('Check your profile name and password on this device.')}
+ sessionStorage.setItem(slot,JSON.stringify({name:rec.name,id,raw,data}));location.reload()
+}
+const store={
+ getItem(n){return state?state.data[n]??null:localStorage.getItem(n)},
+ setItem(n,v){
+ if(!state)return localStorage.setItem(n,v);
+ if(closing)return;
+ state.data[n]=String(v);
+ sessionStorage.setItem(slot,JSON.stringify(state));chain=chain.then(async()=>{
+ const id=state.id,box=await seal(await key,state.data,id);
+ let rec=JSON.parse(localStorage.getItem(id));rec.box=box;
+ localStorage.setItem(id,JSON.stringify(rec));sessionStorage.setItem(slot,JSON.stringify(state));failed=false
+ }).catch(()=>{if(!failed)alert('Profile changes could not be saved. Check free storage and export your progress.');failed=true})
+ }};
+async function logout(){closing=true;await chain;if(failed){closing=false;throw Error('Export your progress before closing this tab.')}sessionStorage.removeItem(slot);location.reload()}
+return {store,login,logout,user:state?.name}
+})();
+window.addEventListener('keydown',e=>{if(e.target.closest?.('#entry26'))e.stopImmediatePropagation()},true);
+
+window.__hubHash=location.hash;addEventListener('keydown',function(e){if(window.__v42key)window.__v42key(e)},true)</script>
 <header>
 <button class="brand" data-go="home" title="Course home" aria-label="ML Studio · course home"><svg viewBox="0 0 40 40" fill="none" aria-hidden="true"><path d="M6 29 18 10 34 17 21 31 6 29ZM6 29l28-12M18 10l3 21" stroke="#00796f" stroke-width="2.3"/><g stroke="var(--paper)" stroke-width="1.8"><circle cx="6" cy="29" r="5.7" fill="#00796f"/><circle cx="18" cy="10" r="6" fill="#00796f"/><circle cx="33.5" cy="17" r="5.7" fill="#ed7850"/><circle cx="21" cy="31" r="5.7" fill="#132f38"/></g></svg><b>ML Studio</b></button>
 <nav class="modes" aria-label="Course views"><button id="chapters" data-go="home">Chapters</button><button id="originals" data-go="originals">Course</button><button id="lecture" data-go="activities">Interactive</button><button id="workshops" data-go="workshops">Labs</button><button id="pathBtn" title="Learning path (J)" aria-current="false">Path</button></nav>
@@ -2000,7 +2064,7 @@ function render(){
  $('ref').innerHTML=icon(isLecture()?'book':focus?'shrink':'full')+'<span>'+(isLecture()?(returnFrom?'Back to lesson '+returnFrom:'Course '+s.ref):walk27?'Back to chart':focus?'Show lesson':'Enlarge')+'</span>';$('ref').title=isLecture()?'Show course lesson '+(returnFrom||s.ref):'Toggle visual size (Z)';
  $('outline').innerHTML=icon('book')+'<span>Outline</span>';$('number').parentElement.hidden=false;
  setPace();page.classList.add('in');if(document.activeElement!==document.body)document.activeElement.blur();
- page.setAttribute('aria-label',isLecture()?s.title:pack.labels[orig]);document.title=(isLecture()?s.title:pack.labels[orig])+' · ML Studio';
+ page.setAttribute('aria-label',isLecture()?s.title:pack.labels[orig]);document.title=(isLecture()?s.title:pack.labels[orig])+' · AI26 Part 1 · V1.0 · ML Studio';
  try{history.replaceState(null,'',!isLecture()?'#course-'+orig:home?'#course':'#'+(inLab?'lab':'chapter')+'-'+(s.ch+1)+'-'+s.no)}catch{}
 }
 function parameters(s,v){
@@ -2900,8 +2964,8 @@ function wRange(key,label,value,lo,hi,step=1){return '<label class="nfield"><b>'
 const wxText=(a)=>'<p>'+a+'</p>',wxPair=(a,b)=>'<div class="twocol">'+a+b+'</div>',wxGuide=(a)=>'<div class="wguide">'+a+'</div>';
 const wxCode=(label='Python file')=>wxText('Keep both files in the same folder. Run the script there to reproduce this experiment.')+'<div class="pythonbtn">'+wb('csv','Dataset CSV')+wb('py',label,'',true)+'</div>';
 let trialCache={},answers26={},notes26={};
-try{let data=JSON.parse(localStorage.getItem('studio26-progress'));if(data){answers26=data.answers||{};notes26=data.notes||{}}}catch{}
-function persist26(){try{localStorage.setItem('studio26-progress',JSON.stringify({answers:answers26,notes:notes26}))}catch{}}
+try{let data=JSON.parse(profile26.store.getItem('studio26-progress'));if(data){answers26=data.answers||{};notes26=data.notes||{}}}catch{}
+function persist26(){try{profile26.store.setItem('studio26-progress',JSON.stringify({answers:answers26,notes:notes26}))}catch{}}
 function injectTrial(id){
  const node=page.querySelector('.nrun');if(node&&!node.querySelector('[data-wx="trial"]'))node.insertAdjacentHTML('beforeend',wb('trial','A / B',id,false,'title="Compare two trained models"'))
 }
@@ -4201,7 +4265,7 @@ function paperChart(s,v,id){
 function printFront(title,subtitle,which){
  let m=pages[0],r=m.render(m.initial);
  let links=units.map((u,k)=>'<a href="#chapter'+k+'"><b>'+pad(k+1)+'</b>'+u.title+'</a>').join('');
- return '<div class="pCover"><div>'+logos()+'<h1>Foundations of AI,<br> Machine Learning<br> <i>&amp; Deep Learning</i></h1><h2>Prof. FRI Mouhsene</h2><p>Euromed Polytechnic School</p><small class="credit81">AI26 Part 1 · Foundations of AI, Machine Learning &amp; Deep Learning</small></div><div class="pArt">'+svg(r.picture.replaceAll(/(id=\"|url\(#)(paper|fog|edge|mint|orange)/g,'$1print_$2'),m.lab,800,518)+'</div></div><div class="pContents"><div>'+title+'</div>'+(which==='all'||which==='labs'?'<nav>'+links+'</nav>':'<p>'+subtitle+'</p>')+'</div>'
+ return '<div class="pCover"><div>'+logos()+'<h1>Foundations of AI,<br> Machine Learning<br> <i>&amp; Deep Learning</i></h1><h2>Prof. FRI Mouhsene</h2><p>Euromed Polytechnic School</p><small class="credit81">AI26 Part 1 · V1.0 · Foundations of AI, Machine Learning &amp; Deep Learning</small></div><div class="pArt">'+svg(r.picture.replaceAll(/(id=\"|url\(#)(paper|fog|edge|mint|orange)/g,'$1print_$2'),m.lab,800,518)+'</div></div><div class="pContents"><div>'+title+'</div>'+(which==='all'||which==='labs'?'<nav>'+links+'</nav>':'<p>'+subtitle+'</p>')+'</div>'
 }
 function paperLesson(s,j,live=false){
  let lab=s.kind==='lab',v=live?s.values:lab?s.solution:s.initial;
@@ -4638,9 +4702,9 @@ const QI={};STAGES.forEach(st=>(BANK[st.id]||[]).forEach(q=>QI[q[0]]={q,stage:st
 const ALLQ=Object.keys(QI);
 const stageOf=id=>STAGES.find(s=>s.id===id)||STAGES[0];
 const shuffled=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-function hload(){try{return JSON.parse(localStorage.getItem(HKEY))||{}}catch{return {}}}
+function hload(){try{return JSON.parse(profile26.store.getItem(HKEY))||{}}catch{return {}}}
 let HS=Object.assign({goals:{},best:{},runs:{},leit:{},calib:{},cases:{},warm:{},name:'',stage:'s1',pipe:0,detect:0},hload());
-function hsave(){try{localStorage.setItem(HKEY,JSON.stringify(HS))}catch{}}
+function hsave(){try{profile26.store.setItem(HKEY,JSON.stringify(HS))}catch{}}
 const H={prevHash:'',open:false,tab:'roadmap',stage:HS.stage||'s1',run:null,tool:'eqml',path:[],scen:null,flipped:new Set(),teams:null,nTeams:4,det:new Set(),miss:new Set(),hint:false,pool:null,line:[],reset:false,revealWarm:false};
 const VX={};
 const DAY=864e5,BOXDAYS=[0,1,3,7];
@@ -5208,8 +5272,8 @@ function routeOf(sid){
  return R
 }
 const RKEY='mlstudio-route-v40';
-let RT=(()=>{try{return JSON.parse(localStorage.getItem(RKEY))||{}}catch{return {}}})();RT.seen=RT.seen||{};
-const rsave=()=>{try{localStorage.setItem(RKEY,JSON.stringify(RT))}catch{}};
+let RT=(()=>{try{return JSON.parse(profile26.store.getItem(RKEY))||{}}catch{return {}}})();RT.seen=RT.seen||{};
+const rsave=()=>{try{profile26.store.setItem(RKEY,JSON.stringify(RT))}catch{}};
 let routeBusy=false;
 function routeGo(i){
  let R=routeOf(RT.stage);if(!R.length)return;i=Math.max(0,Math.min(R.length-1,i));RT.i=i;RT.seen[RT.stage]=Math.max(RT.seen[RT.stage]||0,i+1);rsave();
@@ -5293,7 +5357,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 // ML Studio · Learning resources and course controls
 (function(){
 "use strict";
-const VERSION='V87', TOTAL=122;
+const VERSION='AI26 Part 1 · V1.0', TOTAL=122;
 
 
 
@@ -5343,10 +5407,10 @@ groups.splice(0,groups.length,...SEG.map(x=>x.slice()));
 
 // ---- learner state (this browser only)
 const KEY='mlstudio-v42';
-const S=(()=>{try{return JSON.parse(localStorage.getItem(KEY))||{}}catch{return {}}})();
+const S=(()=>{try{return JSON.parse(profile26.store.getItem(KEY))||{}}catch{return {}}})();
 S.seen=S.seen||{};S.mark=S.mark||{};S.try=S.try||{};delete S.view;delete S.hs;delete S.pj;
 
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const save=()=>{try{profile26.store.setItem(KEY,JSON.stringify(S))}catch{}};
 const seenCount=(a=1,b=TOTAL)=>{let c=0;for(let i=a;i<=b;i++)if(S.seen[i])c++;return c};
 const statusOf=n=>S.mark[n]==='ok'?'ok':S.mark[n]==='rev'?'rev':S.seen[n]?'seen':'new';
 const STATUS={ok:'Got it',rev:'Review',seen:'Seen',new:''};
@@ -6493,9 +6557,9 @@ renderHome=function(){
  let last=S.last&&S.last>1?clampN(S.last):0;
  let go=last?'Continue · '+pad(last):'Start · Video tour';
  let reviews=Object.values(S.mark).filter(t=>t==='rev').length;
- page.innerHTML='<div class="home81"><div class="hero81"><div class="intro81">'+logos()+'<h1>Foundations of AI,<br> Machine Learning<br> <i>&amp; Deep Learning</i></h1><div class="names81"><strong>Prof. FRI Mouhsene</strong><small>Euromed Polytechnic School</small></div><div class="heroBtns81"><button class="primary" data-src="'+(last||1)+'" title="'+esc42(title42(last||1))+'">'+icon('play')+go+'</button>'+(last?'<button class="outline81" data-src="1">Video tour</button>':'')+'<button class="outline81" data-v42="deck">'+icon('deck')+'Core library · 122</button></div></div><section class="feature81" aria-label="Featured experiments"><div class="reel81"></div><div class="boundary81" hidden><div class="viz" id="viz"></div><div class="introctl">'+controlsHTML(pages[0])+'<div id="status"></div>'+icButton('reset','reset','Reset boundary')+'</div></div><div class="mediaTabs81">'+[['nn','Network'],['kmeans','Clusters'],['linreg','Line fit'],['boundary','Boundary']].map(([k,l])=>'<button data-movie81="'+k+'">'+l+'</button>').join('')+'</div></section></div>'+
+ page.innerHTML='<div class="home81"><div class="hero81"><div class="intro81">'+logos()+access26()+'<h1>Foundations of AI,<br> Machine Learning<br> <i>&amp; Deep Learning</i></h1><div class="names81"><strong>Prof. FRI Mouhsene</strong><small>Euromed Polytechnic School</small></div><div class="heroBtns81"><button class="primary" data-src="'+(last||1)+'" title="'+esc42(title42(last||1))+'">'+icon('play')+go+'</button>'+(last?'<button class="outline81" data-src="1">Video tour</button>':'')+'<button class="outline81" data-v42="deck">'+icon('deck')+'Core library · 122</button></div></div><section class="feature81" aria-label="Featured experiments"><div class="reel81"></div><div class="boundary81" hidden><div class="viz" id="viz"></div><div class="introctl">'+controlsHTML(pages[0])+'<div id="status"></div>'+icButton('reset','reset','Reset boundary')+'</div></div><div class="mediaTabs81">'+[['nn','Network'],['kmeans','Clusters'],['linreg','Line fit'],['boundary','Boundary']].map(([k,l])=>'<button data-movie81="'+k+'">'+l+'</button>').join('')+'</div></section></div>'+
  '<section class="topics81"><div class="bar81"><h2>Course map</h2><div><button data-go="workshops">'+icon('flask')+'Labs</button><button data-v42="practice">'+icon('pencil')+'Practice</button><button data-v42="progress">'+icon('ok')+seenCount()+' / 122</button></div></div><div id="tiles">'+chapterCards81()+'</div></section>'+
- '<div class="homeFoot81"><div><button data-hpath="roadmap">'+icon('book')+'Learning path</button><button data-v42="gloss">'+icon('gloss')+'Glossary</button><button data-go="activities">'+icon('grid')+'Interactive lessons</button>'+(q82count()?'<button data-v42="qrev">'+icon('reset')+'Review questions'+(q82due().length?' · '+q82due().length+' due':'')+'</button>':'')+'<button id="install81" data-v42="install" hidden>Install app</button></div><small>AI26 Part 1 · Foundations of AI, Machine Learning &amp; Deep Learning</small></div></div>';
+ '<div class="homeFoot81"><div><button data-hpath="roadmap">'+icon('book')+'Learning path</button><button data-v42="gloss">'+icon('gloss')+'Glossary</button><button data-go="activities">'+icon('grid')+'Interactive lessons</button>'+(q82count()?'<button data-v42="qrev">'+icon('reset')+'Review questions'+(q82due().length?' · '+q82due().length+' due':'')+'</button>':'')+'</div><small>AI26 Part 1 · V1.0 · Foundations of AI, Machine Learning &amp; Deep Learning</small></div></div>';
  page.querySelectorAll('[data-movie81]').forEach(b=>b.onclick=()=>feature81(b.dataset.movie81));
  feature81(homeMedia81);update();paintInstall()
 };
@@ -7222,11 +7286,39 @@ addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;
 addEventListener('appinstalled',()=>{deferredInstall=null;paintInstall();try{toast('ML Studio is installed')}catch{}});
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function access26(){
+return '<div class="access26"><div class="ed26">AI26 Part 1 <span>V1.0</span></div><div><button data-account26><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a8 6 0 0 1 16 0v2"/></svg><span>'+esc42(profile26.user||'Log in')+'</span></button><button data-install26>'+icon('phone')+(standalone()?'App info':'Install app')+'</button></div></div>'
+}
+function entry26(mode){
+let d=document.getElementById('entry26');if(!d){d=document.createElement('dialog');d.id='entry26';d.setAttribute('aria-labelledby','title26');document.body.append(d)}
+const app=mode==='app',reg=mode==='new',user=profile26.user;
+d.innerHTML='<div class="top26"><b>AI26 Part 1 · V1.0</b><button type="button" aria-label="Close" id="x26">×</button></div><h2 id="title26">'+(app?'Install ML Studio':user?'Your local profile':reg?'Create a profile':'Log in on this device')+'</h2><div id="panel26"></div><p role="alert" id="err26"></p>';
+let panel=d.querySelector('#panel26'),err=d.querySelector('#err26');
+d.querySelector('#x26').onclick=()=>d.close();
+if(app){
+panel.innerHTML=(standalone()?'<p>ML Studio is running as an installed app.</p>':(deferredInstall?'<button class="action26" id="prompt26">Install on this device</button>':'')+
+'<section><strong>PC · Chrome or Edge</strong><p>Choose the install icon in the address bar. In Chrome, you can also use ⋮ → Cast, save, and share → Install page as app.</p></section><section><strong>Android · Chrome</strong><p>Tap ⋮ → Add to Home screen → Install.</p></section><section><strong>iPhone or iPad · Safari</strong><p>Tap Share → Add to Home Screen. Enable Open as Web App if shown, then tap Add.</p></section>')+
+'<section><strong id="off26">Checking offline access…</strong><p>Install first, then create your profile in the app. Browser and app storage may be separate. Videos and external references need internet access.</p></section>';
+const p=d.querySelector('#prompt26');if(p)p.onclick=async()=>{let ev=deferredInstall;if(!ev)return;p.disabled=true;try{await ev.prompt();let r=await ev.userChoice;deferredInstall=null;if(r.outcome==='accepted')d.close();else p.hidden=true}catch{p.hidden=true}};
+let off=d.querySelector('#off26');off.textContent='Offline lessons are not ready. Open online in a supported browser.';
+if('serviceWorker' in navigator&&'caches' in window)navigator.serviceWorker.ready.then(async reg=>{if(reg.active&&(await caches.has('mlstudio-ai26-v1.0-1'))&&(await (await caches.open('mlstudio-ai26-v1.0-1')).match('./index.html')))off.textContent='Core lessons available offline'}).catch(()=>{});
+}else if(user){
+panel.innerHTML='<p>Signed in as <strong>'+esc42(user)+'</strong>. Your notes and progress stay in this browser. Log out before sharing this device.</p><button class="action26">Log out</button>';
+panel.querySelector('button').onclick=()=>profile26.logout().catch(e=>err.textContent=e.message)
+}else{
+panel.innerHTML='<form><label>Profile name<input name="student" autocomplete="username" required minlength="2" maxlength="32" autocapitalize="none"></label><label>Password<input name="secret" type="password" required minlength="10" autocomplete="'+(reg?'new-password':'current-password')+'" placeholder="At least 10 characters"></label>'+(reg?'<label>Confirm password<input type="password" name="check" autocomplete="new-password" required></label>':'')+'<button class="action26">'+(reg?'Create local profile':'Log in')+'</button></form><button id="switch26">'+(reg?'Already registered? Log in':'Create a local profile')+'</button><p>Profiles work only in this browser or installed app. Guest progress stays separate. Clearing site data removes local profiles. There is no password recovery.</p>';
+panel.querySelector('#switch26').onclick=()=>entry26(reg?'login':'new');
+panel.querySelector('form').onsubmit=async e=>{e.preventDefault();let f=e.target.elements,b=e.target.querySelector('button');if(reg&&f.secret.value!==f.check.value){err.textContent='Passwords must match.';return}b.disabled=true;err.textContent='';try{await profile26.login(f.student.value,f.secret.value,reg)}catch(ex){err.textContent=ex.name==='Error'?ex.message:'Unable to open the profile. Check browser storage and try again.';b.disabled=false}}
+}
+if(!d.open)d.showModal();d.scrollTop=0;d.querySelector('input')?.focus();d.onclose=()=>d.replaceChildren()
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-account26]'))entry26('login');else if(e.target.closest('[data-install26]'))entry26('app')});
+
 function appBlock(){
  let inst=standalone()?'<p>Running as an installed app.</p>':deferredInstall?'<div class="v42row"><button data-v42="install">'+icon('phone')+'Install ML Studio as an app</button></div>':isIOS()?'<p>On iPhone or iPad: tap <b>Share</b>, then <b>Add to Home Screen</b>.</p>':'<p>In Chrome or Edge, use <b>Install app</b> in the address bar or browser menu. On Android: menu ⋮ → <b>Add to Home screen</b>.</p>';
  return '<div class="v42app"><h3>ML Studio · '+VERSION+'</h3><div class="v42row"><button data-v42="kbshow">Keyboard shortcuts</button><button data-v42="deck">Lesson library</button><button data-v42="progress">My progress</button><button data-v42="gloss">Glossary</button></div>'+inst+'<p>Lessons and figures are cached on supported devices. Videos and reference PDFs need a connection on the hosted site.</p><button data-v42="resetprog">Reset course progress</button></div>'
 }
-function paintInstall(){let b=$('install81');if(b)b.hidden=!(deferredInstall||(isIOS()&&!standalone()))}
+function paintInstall(){}
 
 
 
@@ -7769,7 +7861,7 @@ async function mvEncode(){
  let fc={};Object.entries(S.fc||{}).forEach(([k,v])=>{if(v&&v.b)fc[k]=v.b});
  let note={};noteSlides().forEach(n=>note[n]=S.note[n]);
  let d={s:{seen:Object.keys(S.seen).map(Number).filter(n=>n>=1&&n<=TOTAL),mark:S.mark,try:S.try,pr:S.pr||null,last:S.last||0,name:S.name||'',fc,note,goal:S.goal,q:S.q}};
- for(let k of MVK){try{let v=localStorage.getItem(k);if(v)d[k]=JSON.parse(v)}catch{}}
+ for(let k of MVK){try{let v=profile26.store.getItem(k);if(v)d[k]=JSON.parse(v)}catch{}}
  let bytes=new TextEncoder().encode(JSON.stringify({v:1,d})),z='j';
  if(typeof CompressionStream==='function'){try{bytes=new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer());z='z'}catch{}}
  return z+b64u(bytes)
@@ -7829,7 +7921,7 @@ function mvMerge(d){
  Object.entries(s.goal||{}).forEach(([k,a])=>{let cur=S.goal[k]||(S.goal[k]=[]);a.forEach((v,j)=>{if(v!=null&&(cur[j]==null||v>cur[j]))cur[j]=v})});
  Object.entries(s.q||{}).forEach(([n,v])=>{if(!S.q[n]&&S.mark[n]!=='ok')S.q[n]=v});
  save();
- for(let k of MVK){if(!d[k])continue;let cur=null;try{cur=JSON.parse(localStorage.getItem(k))}catch{}try{localStorage.setItem(k,JSON.stringify(fillGaps(cur,d[k],2,'')))}catch{}}
+ for(let k of MVK){if(!d[k])continue;let cur=null;try{cur=JSON.parse(profile26.store.getItem(k))}catch{}try{profile26.store.setItem(k,JSON.stringify(fillGaps(cur,d[k],2,'')))}catch{}}
 }
 async function mvOpenNow(){
  mvBuild();if(modal.open)modal.close();deckClose();shClose();
@@ -8146,7 +8238,7 @@ document.addEventListener('click',e=>{
   case 'hint':{let t=TRY[+card.dataset.n];card.querySelector('.v42fb').innerHTML='<b>Hint.</b> '+esc42(t.h);break}
   case 'solve':solveTry(card);break;
   case 'mark':{let v=b.dataset.v,n=+b.dataset.n||orig;S.mark[n]=S.mark[n]===v?undefined:v;if(!S.mark[n])delete S.mark[n];save();q82mark(n);paintMarks();try{toast(S.mark[n]==='ok'?'Marked as understood':S.mark[n]==='rev'?'Added to your review list · back tomorrow':'Mark removed')}catch{}break}
-  case 'install':if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.finally(()=>{deferredInstall=null;paintInstall()})}else try{toast(isIOS()?'Tap Share, then Add to Home Screen':'Use Install app in the browser menu')}catch{}break;
+  case 'install':entry26('app');break;
 
   case 'resetprog':if(confirm('Reset the lessons you have seen, your marks, your answers, your goal ratings and your exercise answers in this browser?')){S.seen={};S.mark={};S.try={};S.q={};S.ans={};S.goal={};S.rub={};S.gs={};delete S.last;save();modal.close();render()}break;
  }
@@ -8308,8 +8400,8 @@ const prompts=[
 ['A classifier works on two categories but fails on the third. What should accompany accuracy?','Per-class recall and a confusion matrix','Only the training set size','Overall accuracy can conceal systematic errors in one class.']
 ];
 
-const key='ml-engineering-1',D=(()=>{try{return JSON.parse(localStorage.getItem(key))||{}}catch{return {}}})();D.answers??={};D.work??={};D.conf??={};D.tests??={};
-const saveD=()=>{try{localStorage.setItem(key,JSON.stringify(D))}catch{el('engMsg').textContent='Storage unavailable. Export your work before closing.'}};
+const key='ml-engineering-1',D=(()=>{try{return JSON.parse(profile26.store.getItem(key))||{}}catch{return {}}})();D.answers??={};D.work??={};D.conf??={};D.tests??={};
+const saveD=()=>{try{profile26.store.setItem(key,JSON.stringify(D))}catch{el('engMsg').textContent='Storage unavailable. Export your work before closing.'}};
 const css=document.createElement('style');css.textContent=`
 #engRoom{width:min(1120px,96vw);max-width:96vw;height:min(90dvh,870px);max-height:96dvh;font:16px/1.5 system-ui;color:#14343b;background:#f6f9f7;padding:0;border:0;border-radius:18px}
 #engRoom::backdrop{background:#071e28aa}
@@ -8586,9 +8678,9 @@ const css=document.createElement('style');css.textContent=`
 @media(max-width:700px){#dl85{width:100vw;height:100dvh;border-radius:0}#dl85 .cols85{grid-template-columns:1fr;gap:14px}#dl85 .top85,#dl85 .nav85,#dl85 .body85{padding:12px;gap:6px}#dl85 .top85 strong{width:100%;font-size:14px}#dl85 button{font-size:14px;padding:9px}#dl85 .nav85 small{font-size:12px}.more85{display:grid;grid-template-columns:1fr 1fr}.more85 button{font-size:14px}}
 `;document.head.append(css);
 let i=0,done={},back='',last=1;
-try{let d=JSON.parse(localStorage.getItem('dl85'))||{};done=d.done||{};last=d.last||1}catch{}
+try{let d=JSON.parse(profile26.store.getItem('dl85'))||{};done=d.done||{};last=d.last||1}catch{}
 function progress85(){let n=Object.keys(done).length;let m=document.getElementById('dlMeter');if(m)m.style.width=n*10+'%';return n}
-function save(){try{localStorage.setItem('dl85',JSON.stringify({last:i+1,done}))}catch{}last=i+1;progress85()}
+function save(){try{profile26.store.setItem('dl85',JSON.stringify({last:i+1,done}))}catch{}last=i+1;progress85()}
 function graph(x){
  let s='<svg viewBox="0 0 360 154" aria-hidden="true"><rect width="360" height="154" fill="#102e38"/>',line=(x,y,u,v,c='#75979e')=>'<path stroke="'+c+'" stroke-width="2" d="M'+x+' '+y+'L'+u+' '+v+'"/>',dot=(x,y,r=5,c='#65e1c3')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',label=(x,y,t,c='white')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="13" fill="'+c+'">'+t+'</text>';
  if([0,1,2,5,7].includes(i)){

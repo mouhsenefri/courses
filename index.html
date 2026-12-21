@@ -2320,12 +2320,28 @@ function createNetwork(printOnly=false){
  if(d.nrange)c[d.nrange]=+e.target.value;
  else if(d.layer!==undefined)c.H[+d.layer]=clamp(Math.round(+e.target.value)||1,1,32);
  else return;reset()});
-  const snapshot=()=>{let h=hist.at(-1);return {kind:'ann',trained:epoch>0,cfg:JSON.parse(JSON.stringify(c)),epoch,metrics:reg()?{trainMSE:h.tm,validationMSE:h.vm}:{trainAccuracy:h.tm,validationAccuracy:h.vm}}};return {snapshot,click,render,stop,open,close,reset,move,print:report}
+  const snapshot=()=>{let h=hist.at(-1);return {kind:'ann',trained:epoch>0,cfg:JSON.parse(JSON.stringify(c)),epoch,metrics:reg()?{trainMSE:h.tm,validationMSE:h.vm}:{trainAccuracy:h.tm,validationAccuracy:h.vm}}};return {lessonPreset(cfg){stop();Object.assign(c,cfg);prepared=false},snapshot,click,render,stop,open,close,reset,move,print:report}
 }
 const neural=createNetwork();
 
-function forwardStudio(){
- const initial={x:2,y:3,w:.5,v:.8,b:1,t:.5},tabs=['Inputs','Weights','Bias','Activation','Python'];
+function triple26(bias){
+let b=bias;const tabs=['Products','Sum','Bias','Python'],round=x=>Number(x.toFixed(4));
+function files(){return {py:`x = [0.3, 0.7, -0.5]
+w = [0.3, 0.1, 0.5]
+b = ${b}
+products = [a * c for a, c in zip(x, w)]
+print(products, sum(products), sum(products) + b)`,pyName:'weighted_sum.py',csv:'x,w\n0.3,0.3\n0.7,0.1\n-0.5,0.5',csvName:'weighted_sum.csv'}}
+function view(j){
+let z=round(b-.09),fig='';
+['0.3 × 0.3','0.7 × 0.1','−0.5 × 0.5'].forEach((t,k)=>{let y=76+k*104;fig+=tx(100,y+6,t,21,ink,650)+arrow(170,y,201,y,teal)+pill(270,y,['0.09','0.07','−0.25'][k],ink,k===2?peach:pale,110);if(j)fig+=arrow(330,y,400,160+k*20,teal)});
+if(j)fig+=dot(462,180,55,ink)+tx(462,187,'−0.09',22,'white',650);
+if(j>=2)fig+=arrow(520,180,588,180,teal)+tx(552,137,'+ ('+b+')',17,ink)+dot(650,180,56,teal)+tx(650,187,String(z),22,'white',650);
+return {title:'Three inputs · weighted sum',heading:tabs[j],fig,panel:wxText('Multiply each input by its weight. Sum the three contributions, then add the bias once.')+(j===3?wxCode():wRange('b','Bias',b,-.1,.2,.01)+wxGuide('0.09 + 0.07 − 0.25 = −0.09')),code:j===3?files().py:'',metrics:[['Sum','−0.09'],['Score',String(z)]],run:j===3?'':wb('advance',tabs[j+1],j+1,true)+wb('restart','Restart'),summary:'Three weighted inputs and bias '+b+'.',question:'Which bias makes the output zero?',answer:'A bias of 0.09 cancels the weighted sum.'}}
+function reset(){b=bias}
+return {tabs,reset,view,files,handle(a,v,k){if(a==='change')b=+v;if(a==='advance')return +v;if(a==='restart'){reset();return 0}},live(k,v){b=+v;return true}}
+}
+function forwardStudio(preset){if(preset?.third)return triple26(preset.bias);
+ const initial={x:2,y:3,w:preset?.w??.5,v:preset?.v??.8,b:1,t:.5},tabs=['Inputs','Weights','Bias','Activation','Python'];
  let state={...initial};
  const reset=()=>state={...initial};
  function files(){let py='import numpy as np\n'+Object.entries(state).map(([k,v])=>k+' = '+v).join('\n')+'\nz = x*w + y*v + b\np = 1/(1 + np.exp(-z))\nprint("Contributions", x*w, y*v)\nprint("Score",z,"Probability",p,"Class",int(p>=t))\n';
@@ -3001,12 +3017,12 @@ const network=(()=>{
  const isAnn=()=>key==='ann',title=()=>catalog[key]?.[0]||lab?.name||'Lab',chapter=()=>catalog[key]?.[2]??lab?.ch??7;
  function stop(){clearTimeout(clock);active=false;neural.stop();if($('wxplay'))$('wxplay').innerHTML=icon('play')+'Play'}
  function open(){launch('ann')}
- function launch(k){
+ function launch(k,preset){
   if(!catalog[k]&&!(/^p\d+$/.test(k)&&pages[+k.slice(1)]?.activity))return;
   stop();if(modal.open)modal.close();focus=false;networkOpen=true;
   key=k;tab=0;
-  if(isAnn()){lab=null;neural.open(0);return}
-  if(!cache.has(k))cache.set(k,makeWorkshop(k));lab=cache.get(k);
+  if(isAnn()){lab=null;if(preset)neural.lessonPreset(preset);neural.open(0);return}
+  if(k==='forward'&&preset){lab=forwardStudio(preset);tab=preset.stage}else{if(!cache.has(k))cache.set(k,makeWorkshop(k));lab=cache.get(k)}
   window.render();try{history.replaceState(null,'',/^p\d+$/.test(k)?'#lab-'+(pages[+k.slice(1)].ch+1)+'-'+pages[+k.slice(1)].no:'#studio-'+k)}catch{}
  }
  function close(){stop();networkOpen=false;window.render()}
@@ -7303,7 +7319,7 @@ panel.innerHTML=(standalone()?'<p>ML Studio is running as an installed app.</p>'
 '<section><strong id="off26">Checking offline access…</strong><p>Install first, then create your profile in the app. Browser and app storage may be separate. Videos and external references need internet access.</p></section>';
 const p=d.querySelector('#prompt26');if(p)p.onclick=async()=>{let ev=deferredInstall;if(!ev)return;p.disabled=true;try{await ev.prompt();let r=await ev.userChoice;deferredInstall=null;if(r.outcome==='accepted')d.close();else p.hidden=true}catch{p.hidden=true}};
 let off=d.querySelector('#off26');off.textContent='Offline lessons are not ready. Open online in a supported browser.';
-if('serviceWorker' in navigator&&'caches' in window)navigator.serviceWorker.ready.then(async reg=>{if(reg.active&&(await caches.has('mlstudio-core-v1.0-3'))&&(await (await caches.open('mlstudio-core-v1.0-3')).match('./index.html')))off.textContent='Core lessons available offline'}).catch(()=>{});
+if('serviceWorker' in navigator&&'caches' in window)navigator.serviceWorker.ready.then(async reg=>{if(reg.active&&(await caches.has('mlstudio-core-v1.0-ann4'))&&(await (await caches.open('mlstudio-core-v1.0-ann4')).match('./index.html')))off.textContent='Core lessons available offline'}).catch(()=>{});
 }else if(user){
 panel.innerHTML='<p>Signed in as <strong>'+esc42(user)+'</strong>. Your notes and progress stay in this browser. Log out before sharing this device.</p><button class="action26">Log out</button>';
 panel.querySelector('button').onclick=()=>profile26.logout().catch(e=>err.textContent=e.message)
@@ -8646,18 +8662,8 @@ room.addEventListener('keydown',e=>e.stopPropagation());
 })();
 
 (()=>{
-const lessons=[
-['From a line to a neuron','Start with the house prices in lesson 87. Let x be floor area in square metres. A neuron multiplies the input by a weight and adds a bias. Its activation then determines how to use this score.','z = wx + b = 3x + 1','Area (m²)',60,100,80,1,x=>'Predicted price = '+(3*x+1)+' units. With an identity activation, the output equals the score. A single linear neuron implements simple linear regression.','At 80 m² the observed price is 235. What is the residual ŷ − y?',['−6','6','241'],1,'The prediction is 241. Subtracting 235 gives 6.','linear'],
-['From scores to decisions','Change the target to a binary label. A vibration sensor supplies a standardized reading x. A sigmoid maps the score to a probability estimate. The decision threshold is a separate choice.','z = 2x − 1     •     p = 1 / (1 + e⁻ᶻ)','Sensor reading',-2,3,1,.1,x=>'Score '+(2*x-1).toFixed(2)+' gives p = '+(1/(1+Math.exp(1-2*x))).toFixed(3)+'. At a threshold of 0.5, '+(x>=.5?'raise an alert.':'keep monitoring.'),'If p = 0.73 and the threshold rises from 0.5 to 0.8, what changes?',['The alert turns off','The probability rises','The weights change'],0,'The threshold acts on a fixed prediction. It does not retrain the model.','logistic'],
-['Why use hidden layers?','A motor can fail at unusually low or high temperature. One straight line cannot assign high risk at both extremes and low risk in the middle. Two hidden units can detect the two extremes separately.','ReLU(z) = max(0, z)','Temperature deviation',-4,4,2,.25,x=>'Cold unit = '+Math.max(0,-x-1)+' · Hot unit = '+Math.max(0,x-1)+'. Their sum is '+Math.max(0,Math.abs(x)-1)+'. This is a risk score in arbitrary units.','What happens if every activation in a stack of dense layers is the identity?',['It learns any curve','It always predicts zero','It reduces to one affine map'],2,'Composing linear transformations with biases still gives a linear transformation plus a bias.','forward'],
-['Build a dense network','Use vibration and temperature to predict a fault. Each unit in a dense layer receives every output of the preceding layer. Width counts units in a layer. Depth counts successive transformations.','2 inputs → h units → 3 units → 1 output','First hidden layer width',1,8,4,1,h=>'First layer 3 × '+h+' = '+3*h+' parameters. Second layer 3 × '+(h+1)+' = '+3*(h+1)+'. Output layer 3 + 1 = 4. Total = '+(6*h+7)+' trainable parameters, including biases.','How many trainable parameters does the 2 → 4 → 3 → 1 network have?',['23','31','35'],1,'Count weights and one bias per receiving unit. The three layers contribute 12, 15 and 4.','ann'],
-['Trace a forward pass','Follow a smaller network by hand. The input is a normalized vibration measurement. The first layer extracts two features. The output layer combines both before applying the sigmoid.','a = ReLU(2x − 1)    •    b = ReLU(1 − x)','Vibration',0,2,1,.1,x=>{let a=Math.max(0,2*x-1),b=Math.max(0,1-x),z=a-b-.5;return 'a = '+a.toFixed(2)+' and b = '+b.toFixed(2)+'. The output score a − b − 0.5 = '+z.toFixed(2)+'. Fault probability ≈ '+(1/(1+Math.exp(-z))).toFixed(3)+'.'},'At x = 1, what score reaches the sigmoid?',['0.5','1.5','0'],0,'The hidden activations are 1 and 0, so the score is 1 − 0 − 0.5.','forward'],
-['Measure the loss','A confirmed fault has label y = 1. Binary cross-entropy penalizes confident mistakes heavily. For a negative example, replace p with 1 − p in the expression below.','For y = 1, L = −ln(p)','Predicted probability',.01,.99,.8,.01,p=>'Loss = '+(-Math.log(p)).toFixed(3)+'. Compare p = 0.1 and p = 0.9. Both the class and the confidence affect the penalty.','Which output and loss fit a continuous house price with squared-error evaluation?',['Sigmoid and binary cross-entropy','Softmax and class accuracy','Linear output and MSE'],2,'A linear output supports unrestricted numerical predictions. MSE scores their squared errors.','ann'],
-['Backpropagation by hand','Backpropagation uses the chain rule to assign the loss gradient to each weight. Take x = 2, hidden activation a = ReLU(wx), output ŷ = 3a and target y = 4. Start with w = 1 and keep the output weight fixed.','L = ½(ŷ − 4)²     •     ∂L/∂w = 2 × 3 × 1 × 2 = 12','Learning rate',0,.2,.02,.005,r=>{let w=1-12*r,y=3*Math.max(0,2*w);return 'w becomes '+w.toFixed(3)+'. Prediction = '+y.toFixed(3)+'. Loss moves from 2 to '+(.5*(y-4)**2).toFixed(3)+'. Try 0.10 and inspect the hidden unit.'},'Which step changes the weights?',['Forward pass','Optimizer update','Gradient calculation'],1,'Backpropagation computes gradients. Gradient descent then subtracts the learning rate times the gradient.','optim'],
-['When to stop training','Train on one subset, tune on validation data and reserve a test set for the final evaluation. For repeated measurements, keep readings from a machine together when the goal is to generalize to new machines.','Choose the checkpoint with lowest validation loss','Epoch',1,6,4,1,i=>'Training loss '+[.8,.56,.4,.29,.2,.14][i-1]+' · Validation loss '+[.85,.62,.46,.39,.44,.56][i-1]+'. These are illustrative values. A rising validation curve alongside falling training loss suggests overfitting.','Which checkpoint should you restore for these six epochs?',['Epoch 4','Epoch 6','The best test epoch'],0,'Validation loss reaches 0.39 at epoch 4. Repeatedly choosing on the test set makes the final score optimistic.','ann'],
-['Choose an architecture','Start with the structure of the input. Compare a simple baseline with a network under the same split and metric. Choose using validation performance, inference time and memory.','One inspection task, four ways to represent the input','Input type',1,4,2,1,i=>['Sensor summary table · Try a dense multilayer perceptron (MLP). Compare with logistic regression and a tree model.','Inspection image · A convolutional network (CNN) shares filters across locations to detect patterns such as cracks.','Vibration sequence · A recurrent network such as an LSTM updates a state over time. Compare it with a 1D CNN for local patterns.','Maintenance report · A Transformer uses attention to relate tokens across the report. Compare with a bag-of-words baseline.'][i-1],'What gives a CNN a useful starting assumption for surface defects?',['It needs no labels','It guarantees perfect accuracy','It can reuse a local filter across the image'],2,'A shared filter can recognize a familiar pattern at multiple positions. Validate it on unseen parts.','keras'],
-['Design a fault detector','Build a binary classifier for faults on unseen machines. Use temperature and vibration. Split by machine before fitting the scaler. Train logistic regression and a small dense network on the same training rows.','Validation sample · 20 faults and 80 normal cases','Threshold setting',1,3,2,1,i=>{let tp=[19,17,12][i-1],fp=[22,8,2][i-1];return 'Threshold '+[.3,.5,.8][i-1]+' · TP '+tp+' · FP '+fp+' · FN '+(20-tp)+' · TN '+(80-fp)+'. Recall '+5*tp+'%. Cost at 5 per miss and 1 per false alarm = '+(5*(20-tp)+fp)+'.'},'Which threshold minimizes cost on this validation sample?',['0.3','0.5','0.8'],1,'The costs are 27, 23 and 42. Lock the model and threshold, then report test recall, false alarms, cost and latency. Explain whether the network earns its extra complexity.','ann']
-];
+const lessons=[["From a biological neuron to a perceptron",1,2,"A neuron receives signals, combines them and produces a response. A perceptron uses a weighted sum and a threshold. Can one straight line separate the orange XOR points from the green ones?","XOR outputs 1 when exactly one input is 1. Move the threshold. Two opposite corners belong to each class, so a single line cannot separate them. A hidden layer can combine several boundaries.","Which input pair gives XOR = 1?",["(0, 0)","(1, 0)","(1, 1)"],1,"Only one input is active."],["How a multilayer perceptron works",3,6,"Trace the signal from two inputs through a hidden layer to one output. A dense layer connects every input to every unit in the next layer. Each unit also has a bias.","Switch to the deeper example from slide 5. Hidden layers transform the previous representation. Nonlinear activations let a network learn more than a single affine map. Depth counts layers. Width counts units in a layer.","How many parameters connect 2 inputs to 3 dense units?",["6","9","12"],1,"There are 6 weights and 3 biases."],["Weighted sum and bias",7,7,"Multiply corresponding inputs and weights before adding the bias. The third input is negative. Watch its contribution pull the sum below zero.","The three products are 0.09, 0.07 and −0.25. Their sum is −0.09. Adding 0.01 gives z = −0.08. Change the bias and watch the score shift.","What bias makes the original score zero?",["−0.09","0.01","0.09"],2,"The bias must cancel the sum of −0.09."],["Forward pass, step by step",8,9,"Follow the deck’s running example. The inputs are 2 and 3, the weights are 0.5 and 0.8, and the bias is 1. Select each stage to see how the prediction is built.","Each arrow carries a product. Adding 1.0 and 2.4 gives 3.4. The bias raises the score to 4.4. Sigmoid converts this score into a value between 0 and 1.","What is the score before sigmoid?",["3.4","4.4","0.988"],1,"The bias adds 1 to 3.4. The value 0.988 comes after activation."],["Three sets of weights",10,10,"Keep x = [2, 3] and b = 1. Compare the three weight pairs. The curve flattens as the score grows.","The large weights produce z = 14. The sigmoid is almost 1. Its derivative σ(z)(1 − σ(z)) is tiny, so further increases barely change the output. A high score alone does not prove accuracy.","Which scenario has the smallest sigmoid derivative?",["Small","Medium","Large"],2,"At 14 the curve is nearly flat."],["ReLU, tanh and sigmoid",11,14,"Move the same score through all three functions. Compare the sign, range and local slope. ReLU clips negative values, tanh is centered on zero and sigmoid maps scores into (0, 1).","An optimizer uses the loss gradient to update each weight. A small activation derivative can weaken the gradient. ReLU has zero slope for negative inputs. Its derivative at zero is undefined.","At z = 0, which function gives 0.5?",["ReLU","tanh","Sigmoid"],2,"Sigmoid gives 1/(1 + 1). The other two output zero."],["Build the MNIST network in Keras",15,16,"Flatten a 28 × 28 digit into 784 inputs and divide pixel values by 255. Two ReLU layers with 128 and 64 units feed a 10-class softmax.","A Dense layer can include its activation or be followed by a separate Activation layer. With integer digit labels, use sparse categorical cross-entropy. Fit for 10 epochs with batches of 32 and reserve 10% for validation. Evaluate on the untouched test set.","Why are there ten output units?",["Ten epochs","Ten digit classes","Ten pixels"],1,"The possible digit labels run from 0 to 9."],["SGD, momentum and RMSprop",17,18,"Use the optimizer settings from the slides. Compare ordinary SGD, momentum with Nesterov acceleration and RMSprop on the same illustrative loss L(w) = w²/2.","SGD takes a step against the gradient. Momentum carries information from earlier steps. RMSprop divides by a running scale of recent gradients. Each curve uses its own slide learning rate, so this is not a ranking of optimizers.","What does 0.9 represent in the momentum example?",["Learning rate","Momentum coefficient","Batch size"],1,"The learning rate is 0.01. The velocity retains 90% of its previous value."],["Regression losses",19,19,"Let the error be prediction minus target. Compare squared, absolute and Huber loss on one observation. Huber uses δ = 1 here.","Across a batch, average the individual losses. MSE penalizes large errors quadratically. MAE grows linearly. Huber is quadratic near zero and linear beyond the threshold.","At error 3, what is Huber loss with δ = 1?",["9","3","2.5"],2,"For |e| > 1 the loss equals |e| − 0.5."],["Adam, AdamW and Nadam",20,20,"Adam tracks the mean and the uncentered second moment of gradients. AdamW adds decoupled weight decay. Nadam uses Nesterov momentum in an adaptive update.","Follow the first Adam step on a single weight. Bias correction divides the initial moments by 1 − β₁ and 1 − β₂. The illustration uses β₁ = 0.9, β₂ = 0.999 and ε = 10⁻⁷.","Which variant decouples weight decay?",["Adam","AdamW","Nadam"],1,"AdamW applies a separate shrinkage term to the weights."]];
+const mnist26="from tensorflow.keras import layers, models\nfrom tensorflow.keras.datasets import mnist\n\n(x_train, y_train), (x_test, y_test) = mnist.load_data()\nx_train = x_train.reshape(-1, 784).astype(\"float32\") / 255.0\nx_test = x_test.reshape(-1, 784).astype(\"float32\") / 255.0\n\nmodel = models.Sequential([\n    layers.Input(shape=(784,)),\n    layers.Dense(128, activation=\"relu\"),\n    layers.Dense(64, activation=\"relu\"),\n    layers.Dense(10, activation=\"softmax\")\n])\nmodel.compile(optimizer=\"adam\",\n              loss=\"sparse_categorical_crossentropy\",\n              metrics=[\"accuracy\"])\nhistory = model.fit(x_train, y_train, epochs=10,\n                    batch_size=32, validation_split=0.1)\ntest_loss, test_acc = model.evaluate(x_test, y_test)\nprint(f\"Test accuracy: {test_acc:.4f}\")\npredictions = model.predict(x_test[:5])\nprint(predictions.argmax(axis=1))\n";let value=0,returnLesson=0;
 const dialog=document.createElement('dialog');dialog.id='dl85';dialog.setAttribute('aria-label','Part 6 · Deep learning');document.body.append(dialog);
 const css=document.createElement('style');css.textContent=`
 .more85{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.45rem}.more85 button,.to85{color:#006f65;background:#e3f3ee;padding:.65em 1em;border-radius:10px;font-weight:650;white-space:normal}
@@ -8678,22 +8684,53 @@ const css=document.createElement('style');css.textContent=`
 #dl85 svg{width:100%;height:auto;display:block;margin-bottom:12px;border-radius:12px}
 #dl85 small{font:bold 13px system-ui;color:#00766b}#dl85 button:disabled{opacity:.5;cursor:default}
 @media(max-width:700px){#dl85{width:100vw;height:100dvh;border-radius:0}#dl85 .cols85{grid-template-columns:1fr;gap:14px}#dl85 .top85,#dl85 .nav85,#dl85 .body85{padding:12px;gap:6px}#dl85 .top85 strong{width:100%;font-size:14px}#dl85 button{font-size:14px;padding:9px}#dl85 .nav85 small{font-size:12px}.more85{display:grid;grid-template-columns:1fr 1fr}.more85 button{font-size:14px}}
-`;document.head.append(css);
+#dl85 .cols85>div{min-width:0}#dl85 #zoom26{width:100%;padding:0;display:block;overflow:hidden;cursor:zoom-in}#slide26{display:block;width:100%;height:auto;aspect-ratio:16/9}#dl85 #pages26,#dl85 .pick26{display:flex;gap:6px;flex-wrap:wrap;margin:9px 0}#dl85 #pages26 button,#dl85 .pick26 button{font-size:13px;padding:7px 10px;min-height:36px}#dl85 .read26{display:flex;flex-wrap:wrap;gap:6px;justify-content:space-between;align-items:center;background:#e7f5f2;border-radius:10px;padding:10px;margin:6px 0;font-variant-numeric:tabular-nums}#dl85 .read26 strong{font-size:15px}#dl85 #viz26 svg{margin-top:10px}#dl85 .labnote26{font-size:14px;color:#36555b}#dl85 summary{font-weight:bold;color:#006c62;cursor:pointer}#dl85 pre{overflow:auto;background:#112e38;color:#ecfffc;padding:14px;border-radius:12px;font:14px/1.55 monospace}#dl85 .lab85{margin-top:6px}#slidezoom26{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;margin:0;background:#102e38;padding:0;border:0;border-radius:0;overflow:auto}#slidezoom26 img{width:100%;display:block;min-width:980px}#slidezoom26 button{position:sticky;left:12px;top:6px;color:white;background:#006e65;margin:8px;padding:10px}#dl85 #prev85{max-width:48%}#dl85 .nav85{flex-wrap:nowrap}#dl85 .top85 select{max-width:100%;text-overflow:ellipsis}#dl85 #cfg26{max-width:100%}.nbar .backAnn26{color:white!important;background:#00756a!important;padding:7px 10px;border-radius:9px;font:600 14px system-ui;cursor:pointer}@media(max-width:850px){#dl85 .cols85{grid-template-columns:1fr}#dl85 .top85 strong{width:100%}#dl85 .nav85{gap:4px;padding:8px}#dl85 #prev85{font-size:12px}}`;document.head.append(css);
 let i=0,done={},back='',last=1;
 try{let d=JSON.parse(profile26.store.getItem('dl85'))||{};done=d.done||{};last=d.last||1}catch{}
 function progress85(){let n=Object.keys(done).length;let m=document.getElementById('dlMeter');if(m)m.style.width=n*10+'%';return n}
 function save(){try{profile26.store.setItem('dl85',JSON.stringify({last:i+1,done}))}catch{}last=i+1;progress85()}
-function graph(x){
- let s='<svg viewBox="0 0 360 154" aria-hidden="true"><rect width="360" height="154" fill="#102e38"/>',line=(x,y,u,v,c='#75979e')=>'<path stroke="'+c+'" stroke-width="2" d="M'+x+' '+y+'L'+u+' '+v+'"/>',dot=(x,y,r=5,c='#65e1c3')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>',label=(x,y,t,c='white')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="13" fill="'+c+'">'+t+'</text>';
- if([0,1,2,5,7].includes(i)){
- let fn=[t=>.1+.8*t,t=>1/(1+Math.exp(5-10*t)),t=>Math.max(0,Math.abs(8*t-4)-1)/3,null,null,t=>-Math.log(.01+.98*t)/4.61][i];
- s+=line(25,12,25,120)+line(25,120,335,120);
- if(i===7){[[.8,.56,.4,.29,.2,.14],[.85,.62,.46,.39,.44,.56]].forEach((a,k)=>{let c=k?'#ffac7d':'#65e1c3';a.forEach((v,j)=>{if(j)s+=line(30+60*(j-1),120-115*a[j-1],30+j*60,120-115*v,c);s+=dot(30+60*j,120-115*v,j+1===x?6:3,c)});s+=label(100+k*150,143,k?'Validation':'Training',c)})}
- else{let t=(x-lessons[i][4])/(lessons[i][5]-lessons[i][4]);for(let j=0;j<100;j++)s+=line(25+3.1*j,120-105*fn(j/100),25+3.1*(j+1),120-105*fn((j+1)/100),'#65e1c3');s+=dot(25+310*t,120-105*fn(t),6,'#ffac7d')+label(180,143,['Area → price','Reading → probability','Deviation → risk',0,0,'Probability → loss'][i])}
- }else if(i===9){[27,23,42].forEach((v,j)=>{let c=j+1===x?'#65e1c3':'#96acb4';s+='<rect x="'+(35+j*115)+'" y="'+(120-2*v)+'" width="60" height="'+2*v+'" fill="'+c+'"/>'+label(65+j*115,112-2*v,'Cost '+v)+label(65+j*115,141,[.3,.5,.8][j])})}
- else if(i===8){let a=[['Table','Dense layers','MLP'],['Image','Local filters','CNN'],['Sequence','Memory state','LSTM'],['Tokens','Attention','Transformer']][x-1];a.forEach((v,j)=>{if(j)s+=line(60+(j-1)*120,60,60+j*120,60);s+=dot(60+j*120,60,22,j===1?'#ffac7d':'#65e1c3')+label(60+j*120,117,v)})}
- else{let sizes=i===3?[2,x,3,1]:i===4?[1,2,1]:[1,1,1],layers=sizes.map((n,j)=>Array.from({length:n},(_,k)=>[38+j*284/(sizes.length-1),64+Math.min(36,104/Math.max(n-1,1))*(k-(n-1)/2)]));layers.forEach((a,j)=>a.forEach(p=>{if(j)layers[j-1].forEach(q=>s+=line(...q,...p))}));layers.forEach((a,j)=>{a.forEach(p=>s+=dot(...p,6,j===layers.length-1?'#ffac7d':'#65e1c3'));s+=label(a[0][0],142,j===0?'Input':j===layers.length-1?'Output':'Hidden '+j)})}
- return s+'</svg>'
+function draw(){
+const out=dialog.querySelector('#viz26'),sig=x=>1/(1+Math.exp(-x)),fmt=(x,d=3)=>Number(x.toFixed(d)),card=(a,b)=>`<div class="read26"><small>${a}</small><strong>${b}</strong></div>`,svg=x=>`<svg viewBox="0 0 500 245" style="background:#102e38" role="img" aria-label="${lessons[i][0]}">${x}</svg>`,line=(x,y,a,b,c='#689399')=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="1.6"/>`,label=(x,y,t,c='#fff',f=16)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${f}">${t}</text>`,dot=(x,y,r,c='#68e0c8')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,colors=['#60ebcd','#ffab78','#adbaff'],curve=(fn,c,min,max,low,high)=>{
+let X=x=>38+426*(x-min)/(max-min),Y=y=>206-171*(y-low)/(high-low);
+return `<polyline fill="none" stroke="${c}" stroke-width="3" points="${Array.from({length:161},(_,k)=>{let x=min+(max-min)*k/160;return X(x)+','+Y(fn(x))}).join(' ')}"/>`};
+let h='',x=value;
+if(i===0){
+let g=line(146,186,354,186)+line(146,186,146,42),n=0;
+for(let a of [0,1])for(let b of [0,1]){let u=146+a*208,v=186-b*144,y=a^b,ok=Number(a+b>=x)===y;n+=+ok;g+=dot(u,v,17,colors[y])+label(u,v+6,y,'#102e38')+label(u+(a?56:-56),v+5,`(${a}, ${b})`)}
+let p=Math.max(0,x-1),q=Math.min(1,x);g+=line(146+208*p,186-144*q,146+208*q,186-144*p,'#fff')+label(250,227,'Predict 1 when x₁ + x₂ ≥ '+x);
+h=svg(g)+card('Correct predictions',n+' / 4')
+}else if(i===1||i===6){
+let dims=i===6?[784,128,64,10]:x===1?[2,2,1]:[2,3,2,1],g='',sum=0,prev=[];
+dims.forEach((n,j)=>{let X=54+j*392/(dims.length-1),m=Math.min(6,n),ys=Array.from({length:m},(_,k)=>115+(k-(m-1)/2)*Math.min(52,144/Math.max(m-1,1)));
+if(j)sum+=(dims[j-1]+1)*n;
+for(let y of ys)for(let [a,b] of prev)g+=line(a,b,X,y,j===x||i===1?'#598590':'#30525f');
+prev=ys.map(y=>[X,y]);g+=label(X,24,n)+label(X,225,j===0?'Input':j===dims.length-1?'Output':'Hidden '+j);for(let y of ys)g+=dot(X,y,10,colors[j===0?0:j===dims.length-1?1:2])});
+h=svg(g)+card('Trainable parameters',sum.toLocaleString('en-US'));
+if(i===6)h+=card('Selected dense layer · nodes shown schematically',`(${dims[x-1]} + 1) × ${dims[x]} = ${(dims[x-1]+1)*dims[x]}`)
+}else if(i===2){
+let a=[.09,.07,-.25],g='',v=0;[...a,x].forEach((d,k)=>{let y=38+k*48;g+=label(75,y+5,['0.3 × 0.3','0.7 × 0.1','−0.5 × 0.5','Bias'][k])+line(235+v*390,y,235+(v+d)*390,y,colors[d<0?1:0])+dot(235+(v+d)*390,y,6,colors[d<0?1:0]);v+=d;g+=label(431,y+5,fmt(v))});h=svg(g+label(250,230,'Running total after each addition'))+card('Score','−0.09 + ('+x+') = '+fmt(v))
+}else if(i===3||i===4){
+let [w,v]=i===3?[.5,.8]:[[.1,.1],[.5,.8],[2,3]][x],z=2*w+3*v+1,y=sig(z),step=i===3?x:4;
+let g='';for(let k of [0,1]){let a=70+96*k;g+=dot(44,a,22)+label(44,a+6,k+2,'#122e36',19);
+if(step>=2)g+=line(66,a,151,a)+label(110,a-12,'× '+[w,v][k])+dot(178,a,25,colors[2])+label(178,a+6,fmt((k+2)*[w,v][k]),'#102e38');
+if(step>=3)g+=line(203,a,275,118)}
+if(step>=3)g+=dot(305,118,34,colors[1])+label(305,124,fmt(z),'#102e38',19)+label(305,55,'+ 1 bias');
+if(step===4)g+=line(339,118,396,118)+label(368,104,'σ')+dot(439,118,42)+label(439,124,fmt(y,3),'#102e38',18);
+h=svg(g+label(250,225,['','Inputs','Multiply each input','Add products and bias','Apply sigmoid'][step]))+card('Calculation',step===1?'x = [2, 3]':step===2?'2 × 0.5 = 1  ·  3 × 0.8 = 2.4':`z = ${fmt(2*w)} + ${fmt(3*v)} + 1 = ${fmt(z)}`)+(step===4?card('Sigmoid',`1 / (1 + exp(−${fmt(z)})) = ${y.toFixed(6)}`):'')
+}else if(i===5||i===8){
+let loss=i===8,b=loss?4:6,lo=loss?0:-1.2,hi=loss?16:6,F=loss?[t=>t*t,Math.abs,t=>Math.abs(t)<=1?t*t/2:Math.abs(t)-.5]:[t=>Math.max(0,t),Math.tanh,sig],names=loss?['Squared','Absolute','Huber']:['ReLU','tanh','Sigmoid'],X=250+213*x/b,Y=t=>206-171*(t-lo)/(hi-lo);
+let g=line(38,Y(0),464,Y(0))+line(250,35,250,206)+line(X,35,X,206,'#ddd')+label(38,230,-b)+label(464,230,b)+label(250,230,loss?'Error':'Score z');
+F.forEach((fn,k)=>{g+=curve(t=>Math.min(hi,fn(t)),colors[k],-b,b,lo,hi)+label(84+166*k,21,names[k],colors[k]);if(fn(x)<=hi)g+=dot(X,Y(fn(x)),5,colors[k])});
+h=svg(g)+card(loss?'Loss per observation':'Outputs',F.map((fn,k)=>names[k]+' '+fmt(fn(x))).join(' · '))
+}else if(i===7){
+let g=line(38,206,464,206)+line(38,35,38,206),names=['SGD','Nesterov','RMSprop'],r=[];
+for(let k=0;k<3;k++){let w=1,m=0,pts=[];for(let j=0;j<=x;j++){pts.push((38+426*j/100)+','+(206-171*w*w));if(j===x)break;let d=w;if(!k)w-=.01*d;else if(k===1){m=.9*m-.01*d;w+=.9*m-.01*d}else{m=.9*m+.1*d*d;w-=.001*d/Math.sqrt(m+1e-7)}}
+g+=`<polyline points="${pts.join(' ')}" fill="none" stroke="${colors[k]}" stroke-width="3"/>`+label(85+k*166,21,names[k],colors[k]);r.push(names[k]+' '+fmt(w*w/2,4))}
+h=svg(g+label(250,230,'Updates 0–100 · loss from 0 to 0.5'))+card('Loss after '+x+' updates',r.join(' · '))
+}else{
+let m=.1*x,v=.001*x*x,d=.001*x/(Math.abs(x)+1e-7);h=card('1 · Gradient g',x)+card('2 · First and second moments',`m = ${fmt(m)} · v = ${fmt(v,6)}`)+card('3 · Bias correction',`m̂ = ${x} · v̂ = ${fmt(x*x)}`)+card('4 · Adam, initial weight 1',`1 − (${fmt(d,6)}) = ${fmt(1-d,6)}`)+card('AdamW · decay 0.01',`Subtract another 0.00001 → ${fmt(1-d-.00001,6)}`)
+}
+out.innerHTML=h
 }
 function leave(){dialog.close();history.replaceState(null,'',back||'#course')}
 function before86(){
@@ -8703,24 +8740,56 @@ function before86(){
  dialog.querySelector('#exit85').onclick=leave;dialog.querySelector('#begin86').onclick=()=>show(1);let resume=dialog.querySelector('#resume86');if(resume)resume.onclick=()=>show(last);dialog.querySelector('.body85').focus({preventScroll:true});
 }
 function show(n){
- i=Math.max(0,Math.min(9,(Number(n)||1)-1));let [title,body,eq,unit,min,max,value,step,result,q,options,answer,why,lab]=lessons[i];
- if(!dialog.open){deckClose();back=location.hash.startsWith('#deep-learning')?'#course':location.hash;dialog.showModal()}
- history.replaceState(null,'','#deep-learning-'+(i+1));const resumeAt=i===0&&last>1&&last<=10?last:0;if(!resumeAt)save();
- dialog.innerHTML='<div class="top85"><strong>Part 6 · Deep learning</strong><select aria-label="Deep learning lesson">'+lessons.map(([t],j)=>'<option value="'+(j+1)+'" '+(i===j?'selected':'')+'>'+(done[j]?'✓ ':'')+(j+1)+' · '+t+'</option>').join('')+'</select><button id="exit85">← Course</button></div><div class="body85" tabindex="-1"><div class="cols85"><div>'+(resumeAt?'<button id="continuePart6">Resume lesson '+resumeAt+' →</button><br>':'')+'<small>LESSON '+(i+1)+' OF 10</small><h2>'+title+'</h2><p>'+body+'</p><p class="eq85">'+eq+'</p><button class="lab85">Open '+catalog[lab][0]+' ↗</button></div><div class="box85"><div id="graph85"></div><label>'+unit+' · <b id="val85"></b><input type="range" min="'+min+'" max="'+max+'" value="'+value+'" step="'+step+'"></label><div id="result85" aria-live="polite"></div></div></div><div class="box85 test85"><small>CHECK YOUR UNDERSTANDING</small><p>'+q+'</p>'+options.map((o,j)=>'<button data-opt="'+j+'">'+o+'</button>').join('')+'<div role="status"></div></div></div><div class="nav85"><button id="prev85">'+(i?'← Back':'← Compare ML, DL & LLMs')+'</button><small id="score85">'+progress85()+'/10 solved</small><button class="next85">'+(i===9?'Finish ✓':'Next →')+'</button></div>';
- let $=q=>dialog.querySelector(q),slider=$('input');
- if($('#continuePart6'))$('#continuePart6').onclick=()=>show(resumeAt);
- slider.oninput=()=>{let v=+slider.value;$('#val85').textContent=v;$('#result85').textContent=result(v);$('#graph85').innerHTML=graph(v)};slider.oninput();
- $('select').onchange=e=>show(e.target.value);$('#exit85').onclick=leave;$('#prev85').onclick=()=>i?show(i):before86();$('.next85').onclick=()=>i===9?(leave(),selectSlide(0)):show(i+2);
- $('.lab85').onclick=()=>{leave();network.launch(lab);let btn=document.createElement('button');btn.textContent='← Part 6 · Lesson '+(i+1);btn.className='to85';btn.dataset.dl=i+1;let host=page.querySelector('h2,h1');if(host)host.after(btn)};
- dialog.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{let ok=+b.dataset.opt===answer;dialog.querySelectorAll('[data-opt]').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));b.classList.toggle('good85',ok);$('[role=status]').textContent=ok?'Correct. '+why:'Try again. '+why;if(ok){done[i]=true;save();$('#score85').textContent=progress85()+'/10 solved';$('select').options[i].textContent='✓ '+(i+1)+' · '+title}});
- $('.body85').focus({preventScroll:true})
+i=Math.max(0,Math.min(9,(Number(n)||1)-1));
+let [title,a,b,intro,why,q,options,answer,feedback]=lessons[i],slide=a;
+if(!dialog.open){deckClose();back=location.hash.startsWith('#deep-learning')?'#course':location.hash;dialog.showModal()}
+history.replaceState(null,'','#deep-learning-'+(i+1));const resume=i===0&&last>1&&last<=10?last:0;if(!resume)save();
+const [unit,min,max,initial,step]=[['Threshold',0,2,1,.1],['Hidden layers',1,2,1,1],['Bias',-.1,.2,.01,.01],['Forward pass',1,4,1,1],['Weight pair',0,2,1,1],['Score z',-6,6,0,.1],['Dense layer',1,3,1,1],['Updates',1,100,20,1],['Error',-4,4,3,.1],['Gradient',-3,3,2,.1]][i];
+value=initial;
+const notes=['Train a small network on XOR and inspect its decision boundary.','Train this architecture on XOR. The lab uses two inputs and a sigmoid output.','The lab uses these three products and your bias. Open Python to verify the calculation.','The lab starts at the selected step with the same inputs, weights and bias.','The lab receives the selected weights, inputs and bias.','Choose a hidden activation to try on XOR. The graph compares all three at the same score.','Use the Keras lab to explore a smaller model. Run the MNIST script below in Python with TensorFlow.','Select a method to train on XOR. The lab’s Momentum option uses standard momentum. The chart uses Nesterov.','Train a regression model with MSE. Compare its residuals with the losses above.','Train with Adam at a learning rate of 0.001. The AdamW and Nadam alternatives are discussed here.'][i];
+let choices=i===5?['relu','tanh','sigmoid']:i===7?['SGD','Momentum','RMSprop']:[];
+let $=q=>dialog.querySelector(q);
+dialog.innerHTML=`<div class="top85"><strong>Part 6 · Deep learning</strong><select aria-label="Deep learning lesson">${lessons.map(([t],j)=>`<option value="${j+1}" ${i===j?'selected':''}>${done[j]?'✓ ':''}${j+1} · ${t}</option>`).join('')}</select><button id="exit85">← Course</button></div>
+<div class="body85" tabindex="-1"><div class="cols85"><div><small>LESSON ${i+1} OF 10 · SOURCE ${a===b?'SLIDE '+a:'SLIDES '+a+'–'+b}</small><h2>${title}</h2><p>${intro}</p>
+${resume?`<button id="continuePart6">Resume lesson ${resume} →</button>`:''}
+<div class="source26"><button id="zoom26" aria-label="Enlarge original slide"><img id="slide26"></button><div id="pages26">${Array.from({length:b-a+1},(_,j)=>`<button data-frame="${a+j}">Slide ${a+j}</button>`).join('')}<button id="large26">Enlarge ↗</button></div></div>
+<p>${why}</p>${i===6?'<details><summary>View MNIST code · Python</summary><pre id="mnist26"></pre><button id="download26">Download Python</button></details>':''}</div>
+<div><div class="box85"><small>INTERACTIVE EXAMPLE</small><div id="viz26" aria-live="polite"></div>
+<label>${unit} · <b id="val85"></b><input type="range" min="${min}" max="${max}" value="${initial}" step="${step}"></label>
+<div class="pick26">${i===4?['Small · 0.1 / 0.1','Medium · 0.5 / 0.8','Large · 2 / 3'].map((t,k)=>`<button data-pick="${k}">${t}</button>`).join(''):i===3?'<button id="step26">Next calculation →</button>':''}<button id="reset26">Reset</button></div>
+<p class="labnote26">${notes}</p>${choices.length?`<select id="cfg26" aria-label="Lab setting">${choices.map(t=>`<option>${t}</option>`).join('')}</select> `:''}<button class="lab85">Open ${[2,3,4].includes(i)?'forward pass':i===6?'Keras':'neural network'} lab ↗</button></div>
+<div class="box85 test85"><small>CHECK YOUR UNDERSTANDING</small><p>${q}</p>${options.map((o,j)=>`<button data-opt="${j}">${o}</button>`).join('')}<div role="status"></div></div></div></div></div>
+<div class="nav85"><button id="prev85">${i?'← Back':'← Compare ML, DL & LLMs'}</button><small id="score85">${progress85()}/10 solved</small><button class="next85">${i===9?'Finish ✓':'Next →'}</button></div>`;
+function frame(k){slide=k;$('#slide26').src='assets/ann/slide-'+k+'.webp';$('#slide26').alt='Source slide '+k+' · '+title;dialog.querySelectorAll('[data-frame]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.frame===k))}
+frame(a);dialog.querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>frame(+b.dataset.frame));
+$('#zoom26').onclick=$('#large26').onclick=()=>{let z=document.createElement('dialog');z.id='slidezoom26';z.innerHTML=`<button>Close ×</button><img src="${$('#slide26').src}" alt="Source slide ${slide}">`;document.body.append(z);z.querySelector('button').onclick=()=>z.close();z.onclose=()=>z.remove();z.showModal()};
+let slider=$('input');function refresh(x){value=+x;slider.value=x;$('#val85').textContent=i===4?['Small','Medium','Large'][value]:value;dialog.querySelectorAll('[data-pick]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.pick===value));if(i===3)$('#step26').textContent=value===4?'Restart calculation':'Next calculation →';draw()}
+slider.oninput=()=>refresh(slider.value);$('#reset26').onclick=()=>refresh(initial);dialog.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>refresh(b.dataset.pick));if(i===3)$('#step26').onclick=()=>refresh(value%4+1);refresh(initial);
+if(i===6){$('#mnist26').textContent=mnist26;$('#download26').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([mnist26],{type:'text/plain'}));a.download='mnist_ml_studio.py';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}
+if(resume)$('#continuePart6').onclick=()=>show(resume);
+$('select').onchange=e=>show(e.target.value);$('#exit85').onclick=leave;$('#prev85').onclick=()=>i?show(i):before86();$('.next85').onclick=()=>i===9?(leave(),selectSlide(0)):show(i+2);
+$('.lab85').onclick=()=>{
+let kind=[2,3,4].includes(i)?'forward':i===6?'keras':'ann',cfg={task:'binary',dataset:'xor',features:[0,1],H:i===1&&value===2?[3,2]:[2],act:i===5?$('#cfg26').value:'tanh',opt:i===7?$('#cfg26').value:'Adam',reg:'None',lr:i===9?.001:.03,noise:0,batch:16,epochs:100,seed:42,n:300};
+if(i===7)cfg.lr=cfg.opt==='RMSprop'?.001:.01;
+if(i===8)Object.assign(cfg,{dataset:'linear',task:'reg',H:[8,4]});
+let [w,v]=i===4?[[.1,.1],[.5,.8],[2,3]][value]:[.5,.8];
+if(kind==='ann'&&neural.snapshot().trained&&!confirm('Start a new training run with the lesson settings? This replaces the current training run.'))return;
+leave();returnLesson=i+1;network.launch(kind,kind==='ann'?cfg:kind==='forward'?{w,v,stage:i===3?value-1:i===2?2:3,third:i===2,bias:value}:null)
+};
+dialog.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{let ok=+b.dataset.opt===answer;dialog.querySelectorAll('[data-opt]').forEach(o=>{o.setAttribute('aria-pressed',String(o===b));o.classList.remove('good85')});b.classList.toggle('good85',ok);$('[role=status]').textContent=ok?'Correct. '+feedback:'Try again. '+feedback;if(ok){done[i]=true;save();$('#score85').textContent=progress85()+'/10 solved';$('select').options[i].textContent='✓ '+(i+1)+' · '+title}});
+$('.body85').focus({preventScroll:true})
 }
 dialog.oncancel=e=>{e.preventDefault();leave()};
 document.addEventListener('click',e=>{let b=e.target.closest('[data-dl]');if(b){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#engRoom[open]')?.close();document.dispatchEvent(new Event('dl85open'));show(b.dataset.dl==='resume'?1:b.dataset.dl)}},true);
 function route(h){let m=h.match(/^#deep-learning(?:-([1-9]|10))?$/);if(m)show(m[1]||1);else if(h==='#deep-learning-compare')before86();else if(dialog.open)dialog.close()}
 window.addEventListener('hashchange',e=>route(new URL(e.newURL).hash));
 let initial=window.__hubHash||location.hash;if(initial.startsWith('#deep-learning'))setTimeout(()=>route(initial),0);
-new MutationObserver(progress85).observe(page,{childList:true});progress85();
+new MutationObserver(()=>{progress85();if(!returnLesson)return;
+let bar=page.querySelector('.nbar');if(!bar){returnLesson=0;return}
+if(bar.querySelector('.backAnn26'))return;
+let btn=document.createElement('button');btn.className='backAnn26';btn.textContent='← Part 6 · Lesson '+returnLesson;
+btn.onclick=e=>{e.stopPropagation();let n=returnLesson;returnLesson=0;network.close();show(n)};bar.prepend(btn)
+}).observe(page,{childList:true});progress85();
 })();
 window.__v42={S,TRY,PARTS,openDeck:deckOpenAt,prGen,prOk,PRT,chTargets:k=>CH.items[k].f.map(f=>Math.round(f[1]*10000)/10000)};
 })();

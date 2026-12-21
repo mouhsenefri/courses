@@ -1,15 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI26 Part 1 · V1.0 · ML Studio · Foundations of AI, Machine Learning &amp; Deep Learning</title>
+<title>ML Studio · AI26 Part 1 · V1.0 · Foundations of AI, Machine Learning &amp; Deep Learning</title>
 <meta name="description" content="Explore 132 lessons in AI, machine learning and deep learning, interactive labs and exercises at Euromed Polytechnic School.">
 <meta name="theme-color" content="#f8f9f6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="AI26 Part 1">
+<meta name="apple-mobile-web-app-title" content="ML Studio">
+<meta name="application-name" content="ML Studio">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta property="og:title" content="Foundations of AI, Machine Learning &amp; Deep Learning · ML Studio">
 <meta property="og:description" content="Explore six parts, from AI fundamentals to deep learning, with interactive labs and quizzes.">
-<link rel="manifest" href="manifest.webmanifest?v=1.0">
+<link rel="manifest" href="manifest.webmanifest?v=1.0-mlstudio">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 
@@ -7301,7 +7302,7 @@ panel.innerHTML=(standalone()?'<p>ML Studio is running as an installed app.</p>'
 '<section><strong id="off26">Checking offline access…</strong><p>Install first, then create your profile in the app. Browser and app storage may be separate. Videos and external references need internet access.</p></section>';
 const p=d.querySelector('#prompt26');if(p)p.onclick=async()=>{let ev=deferredInstall;if(!ev)return;p.disabled=true;try{await ev.prompt();let r=await ev.userChoice;deferredInstall=null;if(r.outcome==='accepted')d.close();else p.hidden=true}catch{p.hidden=true}};
 let off=d.querySelector('#off26');off.textContent='Offline lessons are not ready. Open online in a supported browser.';
-if('serviceWorker' in navigator&&'caches' in window)navigator.serviceWorker.ready.then(async reg=>{if(reg.active&&(await caches.has('mlstudio-ai26-v1.0-1'))&&(await (await caches.open('mlstudio-ai26-v1.0-1')).match('./index.html')))off.textContent='Core lessons available offline'}).catch(()=>{});
+if('serviceWorker' in navigator&&'caches' in window)navigator.serviceWorker.ready.then(async reg=>{if(reg.active&&(await caches.has('mlstudio-ai26-v1.0-2'))&&(await (await caches.open('mlstudio-ai26-v1.0-2')).match('./index.html')))off.textContent='Core lessons available offline'}).catch(()=>{});
 }else if(user){
 panel.innerHTML='<p>Signed in as <strong>'+esc42(user)+'</strong>. Your notes and progress stay in this browser. Log out before sharing this device.</p><button class="action26">Log out</button>';
 panel.querySelector('button').onclick=()=>profile26.logout().catch(e=>err.textContent=e.message)

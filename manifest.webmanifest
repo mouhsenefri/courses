@@ -1,6 +1,6 @@
 {
-  "name": "AI26 Part 1 · V1.0 · Foundations of AI, Machine Learning & Deep Learning",
-  "short_name": "AI26 Part 1",
+  "name": "ML Studio",
+  "short_name": "ML Studio",
   "description": "Interactive AI, machine learning and deep learning lessons, experiments and practice for desktop and mobile.",
   "id": "./",
   "start_url": "./#course",

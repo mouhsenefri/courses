@@ -1995,6 +1995,13 @@ function setPace(){document.documentElement.style.setProperty('--fs',zoom);if(ne
 }
 
 let idx=0,mode='lecture',orig=1,playback=null,focus=false,zoom=1,dialogMode='',presenting=false,resume=1,inLab=false,networkOpen=false,activeChapter=0;
+// Displayed lesson numbers. Part 6 takes 107-116, course lesson 107 is its fourth lesson and the exercises start at 117.
+const no6=n=>{n=+n;return n<107?n:n===107?110:n+9};
+const range6=(a,b)=>a<107&&b>=107?a+'–106, '+(b===107?'110':no6(b)):no6(a)+'–'+no6(b);
+function progress6(at){
+ const seg=groups.map(([a,t])=>[no6(a),t,'data-page="'+a+'"']);seg.push([107,'Part 6 · Deep learning','data-dl="1"']);seg.sort((x,y)=>x[0]-y[0]);
+ return seg.map(([a,t,d],i)=>{const count=(seg[i+1]?.[0]||132)-a;return '<button '+d+' title="'+t+'" aria-label="Jump to '+t+'" style="flex:'+count+';--fill:'+clamp((at+1-a)/count*100,0,100)+'%"></button>'}).join('')
+}
 const isLecture=()=>mode==='lecture',baseSlide=()=>pages[idx],current=()=>inLab?baseSlide().activity:baseSlide(),position=()=>isLecture()?current().no||1:orig,total=()=>isLecture()?current().count||1:122;
 const logos=()=>'<div class="marks"><img alt="Euromed University of Fes" src="'+pack.logos[0]+'"><i></i><img alt="Euromed Polytechnic School" src="'+pack.logos[1]+'"></div>';
 const person='Prof. FRI Mouhsene';
@@ -2017,13 +2024,13 @@ function go(n,m=mode){
 }
 function turn(delta){
  if(networkOpen){network.move(delta);return}
- if(!isLecture()){if((orig===107&&delta===1)||(orig===108&&delta===-1))return window.openSix(orig===107?1:10);if(orig===122&&delta>0)selectSlide(0);else go(clamp(orig+delta,1,122));return}
+ if(!isLecture()){if(orig===106&&delta===1)return window.openSix(1);if(orig===107&&abs(delta)===1)return window.openSix(4+delta);if(orig===108&&delta===-1)return window.openSix(10);if(orig===122&&delta>0)selectSlide(0);else go(clamp(orig+delta,1,122));return}
  if(!idx){if(delta>0)go(orig,'originals');return}
  if(inLab){if(delta<0)selectSlide(idx);else selectSlide(idx===pages.length-1?0:idx+1);return}
  selectSlide(idx+delta<pages.length?idx+delta:0)
 }
 function renderHome(){
- page.innerHTML='<div class="opening"><div class="copy">'+logos()+'<h1>Foundations of AI,<br> Machine Learning<br> <i>&amp; Deep Learning</i></h1><div class="by"><strong>'+person+'</strong><span>Euromed Polytechnic School</span></div></div><div class="art"><div class="viz" id="viz"></div><div class="introctl">'+controlsHTML(pages[0])+'<div id="status"></div>'+icButton('reset','reset','Reset boundary')+'</div></div></div><div class="contents"><div class="between"><div class="flex startLabs"><h2>Chapters</h2><button class="link" data-go="workshops">'+icon('flask')+'Open labs</button></div><button class="link" data-go="originals">'+(orig===1?'Start course':'Resume lesson '+pad(orig))+icon('right')+'</button></div><div id="tiles">'+startTiles()+'</div></div>';update()
+ page.innerHTML='<div class="opening"><div class="copy">'+logos()+'<h1>Foundations of AI,<br> Machine Learning<br> <i>&amp; Deep Learning</i></h1><div class="by"><strong>'+person+'</strong><span>Euromed Polytechnic School</span></div></div><div class="art"><div class="viz" id="viz"></div><div class="introctl">'+controlsHTML(pages[0])+'<div id="status"></div>'+icButton('reset','reset','Reset boundary')+'</div></div></div><div class="contents"><div class="between"><div class="flex startLabs"><h2>Chapters</h2><button class="link" data-go="workshops">'+icon('flask')+'Open labs</button></div><button class="link" data-go="originals">'+(orig===1?'Start course':'Resume lesson '+pad(no6(orig)))+icon('right')+'</button></div><div id="tiles">'+startTiles()+'</div></div>';update()
 }
 function labTools(s){
  let n=advancedFor(s);
@@ -2059,12 +2066,12 @@ function render(){
  if(!isLecture())renderCourse28();
  else if(!idx)renderHome();else renderLesson(s);
  if(window.part6Footer?.())return;
- $('number').value=pad(position());$('total').textContent=pad(total());$('prev').disabled=isLecture()?!idx:orig===1;
+ $('number').value=pad(isLecture()?position():no6(orig));$('total').textContent=pad(isLecture()?total():131);$('prev').disabled=isLecture()?!idx:orig===1;
  let end=isLecture()?idx===pages.length-1:orig===122;
  $('next').innerHTML='<span>'+(end?'Chapters':position()===total()&&isLecture()?'Next chapter':'Next')+'</span>'+icon('right');$('next').disabled=false;
  let a=isLecture()?units[activeChapter].items.map(p=>[p.no,p.title]):groups;
- $('progress').innerHTML=a.map(([start,t],i)=>{let count=(a[i+1]?.[0]||total()+1)-start;return '<button data-page="'+start+'" title="'+t+'" aria-label="Jump to '+t+'" style="flex:'+count+';--fill:'+clamp((position()+1-start)/count*100,0,100)+'%"></button>'}).join('');
- $('ref').innerHTML=icon(isLecture()?'book':focus?'shrink':'full')+'<span>'+(isLecture()?(returnFrom?'Back to lesson '+returnFrom:'Course '+s.ref):walk27?'Back to chart':focus?'Show lesson':'Enlarge')+'</span>';$('ref').title=isLecture()?'Show course lesson '+(returnFrom||s.ref):'Toggle visual size (Z)';
+ $('progress').innerHTML=!isLecture()?progress6(no6(orig)):a.map(([start,t],i)=>{let count=(a[i+1]?.[0]||total()+1)-start;return '<button data-page="'+start+'" title="'+t+'" aria-label="Jump to '+t+'" style="flex:'+count+';--fill:'+clamp((position()+1-start)/count*100,0,100)+'%"></button>'}).join('');
+ $('ref').innerHTML=icon(isLecture()?'book':focus?'shrink':'full')+'<span>'+(isLecture()?(returnFrom?'Back to lesson '+no6(returnFrom):'Course '+no6(s.ref)):walk27?'Back to chart':focus?'Show lesson':'Enlarge')+'</span>';$('ref').title=isLecture()?'Show course lesson '+no6(returnFrom||s.ref):'Toggle visual size (Z)';
  $('outline').innerHTML=icon('book')+'<span>Outline</span>';$('number').parentElement.hidden=false;
  setPace();page.classList.add('in');if(document.activeElement!==document.body)document.activeElement.blur();
  page.setAttribute('aria-label',isLecture()?s.title:pack.labels[orig]);document.title=(isLecture()?s.title:pack.labels[orig])+' · V1.0 · ML Studio';
@@ -2091,13 +2098,13 @@ function listMenu(){
  function section(t){if(t!==group){group=t;html+='<h3>'+t+'</h3>'}}
  if(dialogMode==='terms'){html=termList(q)}else if(dialogMode==='settings'){
  html='<div class="settings"><div class="between"><b>Lecture text</b><div class="seg">'+[.92,1,1.14].map((v,i)=>'<button data-zoom="'+v+'" aria-pressed="'+(zoom===v)+'">'+['Compact','Standard','Large'][i]+'</button>').join('')+'</div></div><div class="between"><b>High contrast</b><button data-go="contrast" aria-pressed="'+document.body.classList.contains('contrast')+'">'+(document.body.classList.contains('contrast')?'High':'Standard')+'</button></div>';
- html+=[['Explanation / glossary','E  /  G'],['Previous or next','←  →   /   PgUp  PgDn'],['Chapters / search lessons','H  /  O'],['Full screen / enlarge a chart','F  /  Z'],['Answer / reset experiment','A  /  R'],['Pin settings / compare','K'],['Laser pointer / draw / clear','L  /  D  /  C'],['Blank the screen / export PDF','B  /  P']].map(([a,b])=>'<div class="between"><span>'+a+'</span><kbd>'+b+'</kbd></div>').join('')+'</div><h3>Teaching with ML Studio</h3><p>Course contains 122 illustrated lessons. Change the values below each visual. Calculate opens a numerical walkthrough where available. Interactive offers extra practice. Each chapter has its own lesson numbers. Lab opens the full experiment. Use Exercise for guided practice. Each studio keeps its settings during the session. Pin settings, change a value and click Compare to see both plots.</p><p>Course and instructor · '+person+' · Euromed Polytechnic School. Course sequence and examples are adapted from <i>Foundations of AI, Machine Learning &amp; Deep Learning · ML Studio</i>. Simulated examples illustrate the methods. A dash in a metric denotes an undefined result.</p>'
+ html+=[['Explanation / glossary','E  /  G'],['Previous or next','←  →   /   PgUp  PgDn'],['Chapters / search lessons','H  /  O'],['Full screen / enlarge a chart','F  /  Z'],['Answer / reset experiment','A  /  R'],['Pin settings / compare','K'],['Laser pointer / draw / clear','L  /  D  /  C'],['Blank the screen / export PDF','B  /  P']].map(([a,b])=>'<div class="between"><span>'+a+'</span><kbd>'+b+'</kbd></div>').join('')+'</div><h3>Teaching with ML Studio</h3><p>Course contains 131 illustrated lessons. Change the values below each visual. Calculate opens a numerical walkthrough where available. Interactive offers extra practice. Each chapter has its own lesson numbers. Lab opens the full experiment. Use Exercise for guided practice. Each studio keeps its settings during the session. Pin settings, change a value and click Compare to see both plots.</p><p>Course and instructor · '+person+' · Euromed Polytechnic School. Course sequence and examples are adapted from <i>Foundations of AI, Machine Learning &amp; Deep Learning · ML Studio</i>. Simulated examples illustrate the methods. A dash in a metric denotes an undefined result.</p>'
  }else if(dialogMode==='workshops'){
  html=studioLibrary(q);
  }else if(isLecture()||dialogMode==='activities'){
  for(let p of pages.slice(1)){let t=p.title,h=topicLabel26(p.ch)+' / '+chapters[p.ch];if(q&&!(t+' '+h+' '+p.lab+' '+p.lead+' '+p.no).toLowerCase().includes(q))continue;section(h);html+='<button data-slide="'+p.index+'" class="'+(idx===p.index?'selected':'')+'"><span class="idx">'+pad(p.no)+'</span>'+t+(p.index===idx?icon('ok'):'')+'</button>'}
  }else{
- for(let i=1;i<=122;i++){if(i===108)for(let [n,t,active] of window.part6Outline?.()||[]){if(q&&!('deep learning '+t).toLowerCase().includes(q))continue;section('Part 6 · Deep learning');html+='<button data-dl="'+n+'" class="'+(active?'selected':'')+'"><span class="idx">6.'+pad(n)+'</span>'+clean(t)+'</button>'}let h=groups.filter(([a])=>a<=i).at(-1)[1],t=pack.labels[i];if(q&&!(!isNaN(q)?+q===i:(t+' '+h+' '+coursePath[i].join(' ')+' '+scenes[i].caption).toLowerCase().includes(q)))continue;section(h);html+='<button data-page="'+i+'" class="'+(orig===i?'selected':'')+'"><span class="idx">'+pad(i)+'</span>'+clean(t)+'</button>'}
+ for(let i=1;i<=122;i++){if(i===107)continue;if(i===108)for(let [n,t,active] of window.part6Outline?.()||[]){if(q&&!(106+n+' deep learning '+t).toLowerCase().includes(q))continue;section('Part 6 · Deep learning');html+='<button data-dl="'+n+'" class="'+(active?'selected':'')+'"><span class="idx">'+pad(106+n)+'</span>'+clean(t)+'</button>'}let h=groups.filter(([a])=>a<=i).at(-1)[1],t=pack.labels[i];if(q&&!(!isNaN(q)?+q===no6(i):(t+' '+h+' '+coursePath[i].join(' ')+' '+scenes[i].caption).toLowerCase().includes(q)))continue;section(h);html+='<button data-page="'+i+'" class="'+(orig===i?'selected':'')+'"><span class="idx">'+pad(no6(i))+'</span>'+clean(t)+'</button>'}
  }
  $('list').innerHTML=html||'<p>No matches. Try a shorter search.</p>';$('list').scrollTop=0
 }
@@ -2924,7 +2931,7 @@ function guidedStudio(s){
  ['Neurons, deep learning & practice',[
  ['What does an artificial neuron compute?',['An activation applied to a weighted sum of its inputs plus a bias','The average of its inputs','A random choice among its inputs'],0,'Weights scale the inputs, the bias shifts the sum and the activation shapes the response (lesson 5).'],
  ['For three mutually exclusive classes, choose…',['One linear output','Three softmax outputs','Three independent MSE targets'],1,'Softmax gives probabilities summing to one.'],
- ['What does a deep network add to a conventional pipeline?',['A manual list of features','Several stages of features learned from the training objective','A guarantee of better accuracy'],1,'A deep network learns its own representations, at the cost of more data and computation. Compare both on the same held-out task (lesson 107).'],
+ ['What does a deep network add to a conventional pipeline?',['A manual list of features','Several stages of features learned from the training objective','A guarantee of better accuracy'],1,'A deep network learns its own representations, at the cost of more data and computation. Compare both on the same held-out task (lesson 110).'],
  ['Two runs differ in both the model and the train–test split. What can you conclude from their scores?',['Which model is better','Which split is better','Little: change one thing at a time on the same split'],2,'Comparable runs share the data, the split and the metric, and change only the method under study (lesson 56).'],
  ['Which split is used for model selection?',['Final test','Validation','All rows pooled'],1,'Use validation for selection and reserve the test set for final evaluation.']]]];
  const challenges=[
@@ -3496,7 +3503,7 @@ coursePath.forEach((a,i)=>{if(i)pack.labels[i]=a[0]});
 
 function helpKey(){if(networkOpen||isLecture())explainAction();else{if(walk27){walk27=null}focus=false;expanded28.has(orig)?expanded28.delete(orig):expanded28.add(orig);render()}}
 const segments=[[1,'Introduction'],[17,'Data preprocessing'],[55,'ML fundamentals'],[65,'Linear regression'],[92,'Classification'],[108,'Exercises & solutions'],[116,'Core recap']];
-const tag27=i=>segments.filter(g=>i>=g[0]).at(-1)[1];
+const tag27=i=>i===107?'Part 6 · Deep learning':segments.filter(g=>i>=g[0]).at(-1)[1];
 const links27={3:1,4:1,6:2,7:2,10:2,12:3,13:3,14:4,15:5,16:3,18:6,19:6,20:7,24:10,25:33,31:9,33:10,34:11,35:11,36:12,37:13,38:14,39:14,40:13,41:16,42:15,43:15,44:17,45:19,46:18,47:19,48:17,49:19,50:20,51:20,52:6,53:6,54:8,55:6,57:3,58:3,59:21,60:24,61:4,62:22,63:5,64:23,65:24,66:24,67:24,68:2,69:24,70:24,71:24,72:24,73:24,74:24,75:24,76:2,77:25,78:25,80:27,81:27,82:27,83:28,84:28,85:29,86:29,87:29,88:29,89:29,90:16,91:30,92:31,93:32,94:31,95:31,96:32,97:37,98:32,100:32,101:32,102:32,103:32,104:34,105:35,107:41,108:11,109:12,110:44,111:44,112:45,113:45,114:46,115:46,117:3,118:16,119:22,120:45,121:35,122:53};
 const presets27={43:{x:32},50:{n:1,w:1},53:{tr:60,va:20},73:{b:4,w:.5},74:{b:4.85,w:.491},75:{b:4.85,w:.491},78:{last:75},86:{rate:.002,step:0},87:{rate:.002,step:1},88:{rate:.002,step:1},89:{rate:.002,step:2},95:{fp:180,fn:10},97:{x:0},100:{b:-3,w:1.5,t:.5},101:{b:-5,w:1.5,t:.5},102:{b:-6,w:1.25,t:.5},103:{b:-6,w:1.25,t:.5}};
 let explainedSlide=0,returnFrom=0;
@@ -3512,7 +3519,7 @@ function explore27(){
  selectSlide(n);returnFrom=orig;explainIndex=n;render()
 }
 function startTiles(){
- let t=segments.map(([n,k],j)=>'<button class="tile" data-src="'+n+'"><em>'+pad(n)+'</em><b>'+k+'</b>'+icon('right')+'</button>').join('');
+ let t=segments.map(([n,k],j)=>'<button class="tile" data-src="'+n+'"><em>'+pad(no6(n))+'</em><b>'+k+'</b>'+icon('right')+'</button>').join('');
  return t+'<button class="tile extra27" data-slide="36"><em>'+icon('flask')+'</em><b>Neural networks</b>'+icon('right')+'</button><button class="tile extra27" data-go="activities"><em>'+icon('grid')+'</em><b>Interactive lessons</b>'+icon('right')+'</button>'
 }
 const words27=`Accuracy|Fraction of all predictions that are correct. For example, 810 correct decisions out of 1,000 give 81%.
@@ -3618,7 +3625,7 @@ function openWalk27(reset=false){
 page.addEventListener('input',e=>{let k=e.target.dataset.walk;if(!k||!walk27)return;walk27[k]=+e.target.value;paintWalk27()});
 function paperWalk27(i,j){
  let [title,lead,step,q,a]=originalPath[i],inp=workAt27[i].settings(i).map(([k,name])=>name+' '+fixed27(walk27[k],6)).join(' · ');
- return printUnit(j,tag27(i)+' &nbsp; / &nbsp; Lesson '+pad(i),'<div class="pBody"><div class="pCopy"><div class="pLabel">Live example &nbsp; / &nbsp; '+pad(i)+'</div><h1>'+title+'</h1><p>'+lead+'</p><div class="example27">'+$('reading27').innerHTML+'</div><div class="pQuestion"><b>Current settings</b><p>'+inp+'</p></div></div><div class="pVisual"><h3>'+workAt27[i].title+'</h3><div class="paperCalc">'+$('mathTable').innerHTML+'</div></div></div><div class="pAnswer"><b>Course example</b><span>'+step+'</span></div>')
+ return printUnit(j,tag27(i)+' &nbsp; / &nbsp; Lesson '+pad(no6(i)),'<div class="pBody"><div class="pCopy"><div class="pLabel">Live example &nbsp; / &nbsp; '+pad(no6(i))+'</div><h1>'+title+'</h1><p>'+lead+'</p><div class="example27">'+$('reading27').innerHTML+'</div><div class="pQuestion"><b>Current settings</b><p>'+inp+'</p></div></div><div class="pVisual"><h3>'+workAt27[i].title+'</h3><div class="paperCalc">'+$('mathTable').innerHTML+'</div></div></div><div class="pAnswer"><b>Course example</b><span>'+step+'</span></div>')
 }
 
 
@@ -4197,7 +4204,7 @@ function compare86(){
  ].map(([n,name,task,desc,x,y])=>'<section><small>'+n+' · '+name+'</small><h2>'+task+'</h2><p>'+desc+'</p><b>'+x+' → '+y+'</b></section>').join('')+'</div><details><summary>Is every deep learning model an LLM?</summary><p>No. A network that classifies cracks in images uses deep learning without being a language model. Choose the method that fits your data and the output you need.</p></details></div>'
 }
 function tour87(){
- const topics=[[0,'Explore ML Studio','Home, course map and library'],[45.6,'Work through a lesson','Answers, notes and calculations'],[87,'Meet the neural network','Part 6 and its ten lessons'],[106.5,'Train in the lab','Layers, boundaries and validation'],[170.3,'Practice and review','Challenges, glossary and progress'],[220.6,'Learn on any device','Laptop and phone access']];
+ const topics=[[0,'Explore ML Studio','Home, course map and library'],[45.6,'Work through a lesson','Answers, notes and calculations'],[87,'Meet the neural network','Part 6 · Deep learning'],[106.5,'Train in the lab','Layers, boundaries and validation'],[170.3,'Practice and review','Challenges, glossary and progress'],[220.6,'Learn on any device','Laptop and phone access']];
  const time=n=>Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
  const file='assets/video/ML-Studio-Tour.mp4';
  page.innerHTML='<div class="tour87"><div class="head87"><div><small>ML STUDIO &nbsp; / &nbsp; VIDEO GUIDE</small><h1>How to use ML Studio</h1></div><button class="go87" data-src="2">Continue to the course →</button></div><div class="stage87"><div class="screen87"><video playsinline controls preload="metadata" aria-label="ML Studio tour with English narration and on-screen subtitles" poster="assets/video/tour87.jpg" src="'+file+'"></video><div class="rail87"><i></i></div><div class="meta87"><span id="now87"></span><button id="size87" aria-pressed="false">Theater view</button><a href="'+file+'" target="_blank" rel="noopener">Open MP4 ↗</a></div></div><aside><div class="list87"><b>In this video</b><span>04:20</span></div>'+topics.map(([s,t,d],i)=>'<button data-cue87="'+i+'"><span class="index87">0'+(i+1)+'</span><span><b>'+t+'</b><small>'+d+'</small></span><time>'+time(s)+'</time></button>').join('')+'</aside></div><p class="hint87">Choose a chapter to play from that point. Use the video controls for speed, sound and full screen.</p></div>';
@@ -4230,10 +4237,10 @@ function renderCourse28(){
  let details=expanded28.has(i);
  let extra=walk27?'':'<button class="teach" data-go="explain">'+icon('book')+(details?'Lesson':'Explain')+'</button>';
  let question='<div class="check '+(answered?'sol':'')+'"><div class="key">'+icon(answered?'ok':'ask')+(answered?'Answer':'Question')+'<span id="which28">'+(walk27||changed28(d)?' · Course example':'')+'</span></div><p>'+(answered?a[4]:a[3])+'</p><div class="flex">'+extra+'<button class="link" data-go="answer">'+(answered?'Hide answer':'Reveal answer')+icon(answered?'up':'down')+'</button><button class="terms" data-go="terms">Glossary</button></div></div>';
- let copy='<div class="copy"><div class="over">'+tag27(i)+' <em>/</em> '+pad(i)+'</div><h1>'+a[0]+'</h1><p class="lead">'+a[1]+'</p>'+(i===4?'<figure style="margin:0 0 .8rem"><a href="https://www.computerhistory.org/chess/stl-431e1a07b22e1/" target="_blank" rel="noopener noreferrer" style="display:block;color:#006d64"><img src="https://images.computerhistory.org/chess/kasparov-vs-deep-blue.may-1997.corbis-nf1108205.jpg?w=600" alt="Garry Kasparov playing against IBM’s Deep Blue in May 1997" referrerpolicy="no-referrer" style="display:block;width:100%;height:auto;max-height:clamp(165px,28vh,310px);object-fit:contain;background:#102e38;border-radius:12px"><figcaption style="font-size:max(12px,.78em);line-height:1.4;margin-top:.35rem">Kasparov vs. Deep Blue · May 1997<br>© Najlah Feanny/CORBIS SABA · Computer History Museum ↗</figcaption></a></figure>':'')+'<div class="example27" id="reading27" aria-live="polite"></div>'+question+'</div>';
+ let copy='<div class="copy"><div class="over">'+tag27(i)+' <em>/</em> '+pad(no6(i))+'</div><h1>'+a[0]+'</h1><p class="lead">'+a[1]+'</p>'+(i===4?'<figure style="margin:0 0 .8rem"><a href="https://www.computerhistory.org/chess/stl-431e1a07b22e1/" target="_blank" rel="noopener noreferrer" style="display:block;color:#006d64"><img src="https://images.computerhistory.org/chess/kasparov-vs-deep-blue.may-1997.corbis-nf1108205.jpg?w=600" alt="Garry Kasparov playing against IBM’s Deep Blue in May 1997" referrerpolicy="no-referrer" style="display:block;width:100%;height:auto;max-height:clamp(165px,28vh,310px);object-fit:contain;background:#102e38;border-radius:12px"><figcaption style="font-size:max(12px,.78em);line-height:1.4;margin-top:.35rem">Kasparov vs. Deep Blue · May 1997<br>© Najlah Feanny/CORBIS SABA · Computer History Museum ↗</figcaption></a></figure>':'')+'<div class="example27" id="reading27" aria-live="polite"></div>'+question+'</div>';
  if(details&&!walk27){
   let result=d.render(d.v);
-  copy='<div class="copy studySteps"><div class="over">'+tag27(i)+' <em>/</em> '+pad(i)+'</div><h1>'+a[0]+'</h1>'+stepBox(1,'Main idea',a[1])+stepBox(2,'Reasoning',a[2])+stepBox(3,result.reading?'Read the visual':'Key question','<span id="reading27" aria-live="polite"></span>')+'<div class="coachEnd"><button class="teach" data-go="explain">'+icon('left')+'Lesson</button>'+(more?'<button class="terms" data-go="explore">Related lesson</button>':'')+'<button class="terms" data-go="terms">Glossary</button></div></div>'
+  copy='<div class="copy studySteps"><div class="over">'+tag27(i)+' <em>/</em> '+pad(no6(i))+'</div><h1>'+a[0]+'</h1>'+stepBox(1,'Main idea',a[1])+stepBox(2,'Reasoning',a[2])+stepBox(3,result.reading?'Read the visual':'Key question','<span id="reading27" aria-live="polite"></span>')+'<div class="coachEnd"><button class="teach" data-go="explain">'+icon('left')+'Lesson</button>'+(more?'<button class="terms" data-go="explore">Related lesson</button>':'')+'<button class="terms" data-go="terms">Glossary</button></div></div>'
  }
  let calc=canWalk?'<button class="lablink" data-go="walk" title="Show the calculation">'+icon('code')+'Calculate</button>':'';
  if(!d.lab)d.lab=i<=16?(i===14?'kmeans':i===15?'bandit':'study'):i<=22?'prep':i<=33?'project':i<=54?(i>=41&&i<=43?'scale':'prep'):i<=64?(i>=63?'bandit':'kmeans'):i<=91?(i>=83?'optim':i>=80?'poly':'linear'):i<=107?(i===105?'svm':'logistic'):'study';let lab=d.lab?'<button class="lablink" data-studio="'+d.lab+'" title="Open '+clean(catalog[d.lab]?.[0]||'lab')+'">'+icon('flask')+'Lab</button>':'';
@@ -4248,16 +4255,16 @@ page.addEventListener('click',e=>{let b=e.target.closest('[data-option28]');if(!
 function visualPage28(i,j,live=false){
  let [title,lead,step,q,a]=coursePath[i],d=scenes[i],v=live?d.v:d.initial,r=d.render(v),g=r.picture.replaceAll('bounds','limit28_'+j);
  let params=d.knobs.map(k=>k[1]+' '+value28(k,v[k[0]])).join(' &nbsp; · &nbsp; ');
- let copy='<div class="pCopy"><div class="pLabel">'+tag27(i)+' &nbsp; / &nbsp; '+pad(i)+'</div><h1>'+title+'</h1><p>'+lead+'</p><div class="example27">'+(live?r.reading||step:step)+'</div><div class="pQuestion"><b>Question'+(live&&changed28(d)?' · Course example':'')+'</b><p>'+q+'</p></div></div>';
+ let copy='<div class="pCopy"><div class="pLabel">'+tag27(i)+' &nbsp; / &nbsp; '+pad(no6(i))+'</div><h1>'+title+'</h1><p>'+lead+'</p><div class="example27">'+(live?r.reading||step:step)+'</div><div class="pQuestion"><b>Question'+(live&&changed28(d)?' · Course example':'')+'</b><p>'+q+'</p></div></div>';
  let fig='<div class="pVisual visual28"><h3>'+d.caption+'</h3><div class="pGraph">'+svg(g,d.caption)+'</div><div class="pStats">'+r.metrics.map(metricHTML).join('')+'</div>'+(params?'<div class="pParams">'+params+'</div>':'')+'</div>';
  let originalPhoto=window.lessonPrint81?.(i);
  if(originalPhoto&&(!live||document.querySelector('#page .viewpic81')))fig=originalPhoto;
 
- return printUnit(j,tag27(i)+' &nbsp; / &nbsp; '+pad(i)+' of 122','<div class="pBody">'+copy+fig+'</div><div class="pAnswer"><b>Answer</b><span>'+a+'</span></div>','frame'+i)
+ return printUnit(j,tag27(i)+' &nbsp; / &nbsp; '+pad(no6(i))+' of 131','<div class="pBody">'+copy+fig+'</div><div class="pAnswer"><b>Answer</b><span>'+a+'</span></div>','frame'+i)
 }
 function courseFront(){
  let s=printFront('Course guide','','all');
- return s.replace(/<nav>.*?<\/nav>/,'<nav>'+segments.map(([n,t],i)=>'<a href="#frame'+n+'"><b>'+pad(n)+'</b>'+t+'</a>').join('')+'</nav>').replace('Course guide','Course guide · 122 illustrated lessons')
+ return s.replace(/<nav>.*?<\/nav>/,'<nav>'+segments.map(([n,t],i)=>'<a href="#frame'+n+'"><b>'+pad(no6(n))+'</b>'+t+'</a>').join('')+'</nav>').replace('Course guide','Course guide · 122 illustrated lessons')
 }
 
 
@@ -4517,7 +4524,7 @@ s7:[['s7a','Exercise 1: how many rows remain after cleaning?',['3','4','5'],1,'O
  ['s7d','With h(x) = 5 + 2x, what is the prediction for x = 6?',['17','16','12'],0,'5 + 2 × 6 = 17.',113],
  ['s7e','TP = 85, FP = 15 and FN = 5. What is the F1-score?',['89.5%','91.4%','85.0%'],0,'F1 = 2TP ÷ (2TP + FP + FN) = 170 ÷ 190 ≈ 89.5%. It lies between precision (85%) and recall (94.4%), closer to the lower one.',115],
  ['s7f','Iris pipeline: where do you fit the StandardScaler?',['On X_train, then transform X_train and X_test','On all 150 flowers','On X_test only'],0,'Fitting on the training part only prevents leakage.',121],
- ['s7g','A city wants to group 5,000 customers by usage, with no labels. Which setup and method fit?',['Unsupervised learning, for example K-means','Supervised regression, for example linear regression','Reinforcement learning, for example Q-learning'],0,'Without labels or rewards, group the observations by similarity. Scale the features first (lessons 110 and 111).',111]]
+ ['s7g','A city wants to group 5,000 customers by usage, with no labels. Which setup and method fit?',['Unsupervised learning, for example K-means','Supervised regression, for example linear regression','Reinforcement learning, for example Q-learning'],0,'Without labels or rewards, group the observations by similarity. Scale the features first (lessons 119 and 120).',111]]
 };
 
 // Decision lab: flowcharts built from the course’s decision slides
@@ -4653,7 +4660,7 @@ const KAGGLE=[
 ];
 const MINI=[
  ['Income example','Lessons 40–54','Country, Gender, Age, Favorite color → Income. Used for cleaning, encoding, scaling, correlation and the 7-step pipeline.',40],
- ['Exercise 1 table','Lesson 108','Name, Age, Gender, Country, Salary with five hidden problems (missing values, duplicate, errors).',108],
+ ['Exercise 1 table','Lesson 117','Name, Age, Gender, Country, Salary with five hidden problems (missing values, duplicate, errors).',108],
  ['Fraud example','Lesson 51','990 normal cases and 10 fraud cases: an imbalanced dataset handled with class_weight="balanced".',51],
  ['Life satisfaction vs GDP','Lessons 73–76','GDP per capita → life satisfaction. Model: life_satisfaction = 4.85 + 4.91×10⁻⁵ × GDP.',74],
  ['Disease risk','Lessons 99–102','Age, Smoking status, BMI → disease risk, then a 6-point example stepped through gradient descent.',99],
@@ -4737,8 +4744,8 @@ function stagePct(st){
 }
 function due(){let now=Date.now();return ALLQ.filter(id=>{let l=HS.leit[id];return l&&now-l.seen>=BOXDAYS[l.b]*DAY})}
 const wrongNow=()=>ALLQ.filter(id=>HS.leit[id]&&HS.leit[id].b===0);
-const slideRanges=st=>st.slides.map(([a,b])=>a+'–'+b).join(', ');
-const slideBtn=(n,label)=>'<button class="go" data-h="slide" data-v="'+n+'">'+(label||'Lesson '+n)+'</button>';
+const slideRanges=st=>st.slides.map(([a,b])=>range6(a,b)).join(', ');
+const slideBtn=(n,label)=>'<button class="go" data-h="slide" data-v="'+n+'">'+(label||'Lesson '+no6(n))+'</button>';
 function unitLinks(st){
  let out=[];
  st.units.forEach(m=>{let u=units[m];if(!u)return;u.items.forEach((it,j)=>out.push('<button class="out" data-h="unit" data-v="'+m+','+j+'" title="'+esc(chapters[m])+'">'+esc(it.title)+'</button>'))});
@@ -4785,17 +4792,17 @@ function vRoadmap(){
  let flow='<button class="out" data-dl="resume">Part 6 · From biological neurons to neural networks →</button><div class="flowline">'+STAGES.map((s,k)=>'<span class="'+(k===i?'on':'')+'">'+pad(k+1)+' '+esc(s.short)+'</span>'+(k<STAGES.length-1?'›':'')).join('')+'</div>';
  let plan=[
   ['Warm-up question','5 min','Ask the class before showing any lesson. Collect two or three answers.',''],
-  ['Course lessons '+slideRanges(st),Math.round(st.minutes*.3)+' min','Explore each example and explain what changes in the visual.','<div class="links">'+st.slides.map(([a,b])=>'<button class="out" data-h="slide" data-v="'+a+'">'+icon('book')+'Open lesson '+a+'</button>').join('')+'</div>'],
+  ['Course lessons '+slideRanges(st),Math.round(st.minutes*.3)+' min','Explore each example and explain what changes in the visual.','<div class="links">'+st.slides.map(([a,b])=>'<button class="out" data-h="slide" data-v="'+a+'">'+icon('book')+'Open lesson '+no6(a)+'</button>').join('')+'</div>'],
   ['Interactive lessons',Math.round(st.minutes*.25)+' min','Predict first, then move the sliders and compare with the prediction.','<div class="links">'+unitLinks(st)+'</div>'],
   ['Lab',Math.round(st.minutes*.25)+' min','Pairs run one experiment, change one setting and explain the difference.','<div class="links">'+studioLinks(st)+'</div>'],
   ['Misconception check','5 min','Read each myth aloud; students vote true or false before you flip the card.',''],
   ['Exit ticket','10 min','Each student answers the self-check and rates their confidence.','<div class="links"><button class="out" data-h="quiz" data-v="'+st.id+'">'+icon('ok')+'Start the exit ticket</button></div>']
  ].map(([t,m,d,l])=>'<li><b>'+t+'</b><span class="min">'+m+'</span><div class="muted small">'+d+'</div>'+l+'</li>').join('');
  let goals=st.goals.map((t,k)=>'<label><input type="checkbox" data-goal="'+k+'"'+(g[k]?' checked':'')+'><span>'+esc(t)+'</span></label>').join('');
- let myths=st.myths.map(([m,f,r],k)=>{let id=st.id+k,on=H.flipped.has(id);return '<button class="myth'+(on?' flip':'')+'" data-h="flip" data-v="'+id+'"><span class="k">'+(on?'What the course shows · lesson '+r:'Myth or fact? Tap to check')+'</span>'+esc(on?f:m)+'</button>'}).join('');
+ let myths=st.myths.map(([m,f,r],k)=>{let id=st.id+k,on=H.flipped.has(id);return '<button class="myth'+(on?' flip':'')+'" data-h="flip" data-v="'+id+'"><span class="k">'+(on?'What the course shows · lesson '+no6(r):'Myth or fact? Tap to check')+'</span>'+esc(on?f:m)+'</button>'}).join('');
  return flow+'<div class="grid2" style="margin-top:1rem">'+stageList()+'<div class="stack">'+
   '<div class="card"><div class="shead"><div><div class="tag">Stage '+pad(i+1)+' of '+STAGES.length+'</div><h2>'+esc(st.title)+'</h2><div class="muted small" style="margin-top:.3rem">Lessons '+slideRanges(st)+' · suggested session '+st.minutes+' min'+(i?' · builds on '+esc(STAGES[i-1].short):'')+'</div></div><div class="row"><span class="pill">'+stagePct(st)+'% mastered</span>'+(b?'<span class="pill gold">Best self-check '+b.s+' / '+b.t+'</span>':'')+'</div></div>'+
-  '<div class="row" style="margin-top:.8rem"><button class="primary" data-h="slide" data-v="'+first+'">'+icon('book')+'Start with lesson '+first+'</button><button class="out" data-h="quiz" data-v="'+st.id+'">'+icon('ok')+'Self-check</button><button class="out" data-h="tab" data-v="recap">'+icon('book')+'Recap</button></div></div>'+
+  '<div class="row" style="margin-top:.8rem"><button class="primary" data-h="slide" data-v="'+first+'">'+icon('book')+'Start with lesson '+no6(first)+'</button><button class="out" data-h="quiz" data-v="'+st.id+'">'+icon('ok')+'Self-check</button><button class="out" data-h="tab" data-v="recap">'+icon('book')+'Recap</button></div></div>'+
   '<div class="card warm"><div class="tag" style="color:#a66100">Warm-up</div><p style="margin-top:.4rem;font-size:1.12rem;font-weight:600">'+esc(st.warm)+'</p>'+(H.revealWarm?'<div class="why">'+esc(st.warmA)+'</div>':'')+'<button class="go" data-h="warm">'+(H.revealWarm?'Hide the model answer':'Show a model answer')+'</button></div>'+
   '<div class="card goals"><div class="between"><h3>By the end of this stage you can…</h3><span class="muted small">'+st.goals.filter((_,k)=>g[k]).length+' / '+st.goals.length+' ticked</span></div><p class="muted small" style="margin:.2rem 0 .3rem">Tick an objective only when you could explain it to a classmate.</p>'+goals+'</div>'+
   '<div class="card"><h3>Session plan</h3><ol class="plan">'+plan+'</ol></div>'+
@@ -4823,7 +4830,7 @@ function runView(){
  let ok=r.pick===right;
  return '<div class="card qcard"><div class="between"><span class="tag">'+(r.kind==='review'?'Daily review':r.kind==='mixed'?'Mixed exam':'Exit ticket · '+esc(st.short))+'</span><span class="row"><span class="muted small">Question '+(r.i+1)+' of '+r.ids.length+'</span><button class="go" data-h="endrun" title="Leave this check">Leave</button></span></div><div class="bar" style="margin-top:.5rem"><i style="width:'+(100*r.i/r.ids.length)+'%"></i></div>'+
   '<p class="qtext">'+esc(text)+'</p><div class="conf"><span>How sure are you?</span>'+conf+'</div><div class="opts">'+o+'</div>'+
-  (done?'<div class="why'+(ok?'':' bad')+'"><b>'+(ok?'Correct. ':'Not quite. ')+'</b>'+esc(why)+'</div><div class="row" style="margin-top:.8rem;justify-content:space-between">'+slideBtn(ref,'Review lesson '+ref)+'<button class="primary" data-h="nextq">'+(r.i+1<r.ids.length?'Next question':'See my results')+icon('right')+'</button></div>':'<p class="muted small" style="margin-top:.8rem">Choose how sure you are, then pick an answer.</p>')+
+  (done?'<div class="why'+(ok?'':' bad')+'"><b>'+(ok?'Correct. ':'Not quite. ')+'</b>'+esc(why)+'</div><div class="row" style="margin-top:.8rem;justify-content:space-between">'+slideBtn(ref,'Review lesson '+no6(ref))+'<button class="primary" data-h="nextq">'+(r.i+1<r.ids.length?'Next question':'See my results')+icon('right')+'</button></div>':'<p class="muted small" style="margin-top:.8rem">Choose how sure you are, then pick an answer.</p>')+
   '</div>'
 }
 function pick(k){
@@ -4839,7 +4846,7 @@ function runSummary(){
  let by=k=>r.log.filter(x=>x.conf===k),cell=k=>{let a=by(k);return a.length?a.filter(x=>x.ok).length+' / '+a.length:'—'};
  let sureWrong=r.log.filter(x=>!x.ok&&x.conf==='sure'),wrong=r.log.filter(x=>!x.ok);
  let msg=pct>=80?'Solid. Move on to the next stage, and come back in a few days for the daily review.':pct>=50?'Good start. Review the lessons linked below, then retry the questions you missed.':'Take another pass through the lessons and interactive lessons before retrying.';
- let list=wrong.map(x=>{let q=QI[x.id].q;return '<div class="why bad" style="margin-top:.5rem"><b>'+esc(q[1])+'</b><br>'+esc(q[2][q[3]])+' · '+esc(q[4])+(x.conf==='sure'?' <span class="pill warn">confident but wrong</span>':'')+'<br>'+slideBtn(q[5],'Review lesson '+q[5])+'</div>'}).join('');
+ let list=wrong.map(x=>{let q=QI[x.id].q;return '<div class="why bad" style="margin-top:.5rem"><b>'+esc(q[1])+'</b><br>'+esc(q[2][q[3]])+' · '+esc(q[4])+(x.conf==='sure'?' <span class="pill warn">confident but wrong</span>':'')+'<br>'+slideBtn(q[5],'Review lesson '+no6(q[5]))+'</div>'}).join('');
  return '<div class="card qcard"><div class="tag">Result</div><div class="row" style="align-items:baseline;gap:1rem"><span class="score">'+n+' / '+t+'</span><span class="muted">'+pct+'%</span></div><p style="margin-top:.3rem">'+msg+'</p>'+
   '<div class="kpis" style="margin-top:1rem"><div class="kpi"><span>When sure</span><strong>'+cell('sure')+'</strong></div><div class="kpi"><span>When not sure</span><strong>'+cell('unsure')+'</strong></div><div class="kpi"><span>When guessing</span><strong>'+cell('guess')+'</strong></div></div>'+
   (sureWrong.length?'<p style="margin-top:1rem"><span class="pill warn">'+sureWrong.length+' confident mistake'+(sureWrong.length>1?'s':'')+'</span> These are the most useful to discuss: they point to a misconception, not a gap.</p>':'')+
@@ -4874,7 +4881,7 @@ function vDecide(){
   step='<div class="card"><div class="tag">Question '+(H.path.length+1)+'</div><p class="ask">'+esc(q)+'</p><div class="answers">'+opts.map(([label,to],k)=>'<button data-h="ans" data-v="'+k+'">'+esc(label)+'</button>').join('')+'</div></div>'
  }
  let ends='<div class="ends">'+Object.entries(t.results).map(([k,v])=>'<span class="'+(k===node?'on':'')+'">'+esc(v[0])+'</span>').join('')+'</div>';
- return '<div class="grid2">'+list+'<div class="stack"><div class="card"><div class="between"><div><h2>'+esc(t.title)+'</h2><p class="muted" style="margin-top:.3rem">'+esc(t.lead)+'</p></div>'+slideBtn(t.ref,'Lesson '+t.ref)+'</div><div class="muted small" style="margin-top:.6rem">Possible outcomes</div>'+ends+'</div>'+scen+crumbs+step+
+ return '<div class="grid2">'+list+'<div class="stack"><div class="card"><div class="between"><div><h2>'+esc(t.title)+'</h2><p class="muted" style="margin-top:.3rem">'+esc(t.lead)+'</p></div>'+slideBtn(t.ref)+'</div><div class="muted small" style="margin-top:.6rem">Possible outcomes</div>'+ends+'</div>'+scen+crumbs+step+
   '<div class="row">'+(H.path.length?'<button class="out" data-h="dback">'+icon('left')+'Back one step</button><button class="out" data-h="drestart">Start again</button>':'')+'<button class="out" data-h="dscen">'+icon('ask')+(H.scen!=null?'Another scenario':'Test me with a scenario')+'</button>'+(H.scen!=null?'<button class="go" data-h="dfree">Explore freely</button>':'')+'</div></div></div>'
 }
 
@@ -4884,7 +4891,7 @@ function vCases(){
  let cards=CASES.map((c,i)=>{let g=HS.cases[i],[title,ref,q,inp,target,type,models,metric,data,act]=c;
   let back=g?'<div class="row"><span class="pill'+(g===type?'':' warn')+'">'+(g===type?'Correct: ':'It is ')+(type==='R'?'regression':'classification')+'</span></div><dl><dt>Target</dt><dd>'+esc(target)+'</dd><dt>Models</dt><dd>'+esc(models)+'</dd><dt>Metric</dt><dd>'+esc(metric)+'</dd><dt>Data</dt><dd>'+esc(data)+'</dd><dt>Activity</dt><dd>'+esc(act)+'</dd></dl>'
    :'<div class="row"><span class="muted small">Regression or classification?</span><button class="out" data-h="guess" data-v="'+i+',R">Regression</button><button class="out" data-h="guess" data-v="'+i+',C">Classification</button></div>';
-  return '<div class="card case"><div class="between"><span class="tag">Case '+pad(i+1)+'</span>'+slideBtn(ref,'Lesson '+ref)+'</div><h3>'+esc(title)+'</h3><p style="font-weight:600">'+esc(q)+'</p><div class="inputs"><b>Inputs:</b> '+esc(inp)+'</div>'+back+'</div>'}).join('');
+  return '<div class="card case"><div class="between"><span class="tag">Case '+pad(i+1)+'</span>'+slideBtn(ref)+'</div><h3>'+esc(title)+'</h3><p style="font-weight:600">'+esc(q)+'</p><div class="inputs"><b>Inputs:</b> '+esc(inp)+'</div>'+back+'</div>'}).join('');
  let teams=H.teams?'<div class="teams">'+H.teams.map((a,k)=>'<div><b>Team '+(k+1)+'</b><br>'+a.map(i=>esc(CASES[i][0])).join('<br>')+'</div>').join('')+'</div>':'';
  return '<div class="card" style="margin-bottom:1rem"><div class="between"><div><h2>Industrial case studies</h2><p class="muted" style="margin-top:.3rem;max-width:54rem">Ten engineering problems from lessons 23–33. Read the inputs, decide the task type, then compare with the course. Suggested order: Car MPG → Machine failure → CNC tool wear.</p></div><div class="row"><span class="pill gold">'+right+' / '+guessed+' correct</span>'+(guessed?'<button class="go" data-h="caseReset">Reset</button>':'')+'</div></div>'+
   '<div class="row" style="margin-top:.9rem"><span class="muted small">Classroom challenge:</span><label class="small">Teams <input class="num" type="number" min="2" max="10" value="'+H.nTeams+'" data-teams></label><button class="out" data-h="teams">Assign cases to teams</button>'+(H.teams?'<button class="go" data-h="teamsOff">Clear</button>':'')+'</div>'+teams+'</div><div class="cols">'+cards+'</div>'
@@ -4906,7 +4913,7 @@ function vPractice(){
  let line='<div class="seqline">'+(H.line.length?H.line.map((v,k)=>'<button data-h="seqDel" data-v="'+k+'" class="'+(full?(v===k?'ok':'no'):'')+'">'+pad(k+1)+' · '+esc(PIPE[v][0])+(full&&v===k?'<span class="muted small"> — '+esc(PIPE[v][1])+'</span>':'')+'</button>').join(''):'<span class="muted small">Tap the steps in the order you would run them.</span>')+'</div>';
  let pfeed=full?(allOk?'<div class="why"><b>Correct order.</b> One caution from lesson 53: in code, call train_test_split before fitting imputers and scalers, and fit them on the training part only. The seven steps describe the tasks; the split protects the test set.</div><pre>'+esc(PIPE.map((p,i)=>'# '+pad(i+1)+' '+p[0]+'\n'+p[2]).join('\n'))+'</pre>':'<div class="why bad"><b>'+H.line.filter((v,i)=>v===i).length+' of 7 in the right place.</b> Tap a red step to send it back, then try again.</div>'):'';
  return '<div class="cols" style="grid-template-columns:repeat(auto-fill,minmax(30rem,1fr))">'+
-  '<div class="card"><div class="between"><div><div class="tag">Exercise 1 · lesson 108</div><h2 style="margin-top:.3rem">Data detective</h2></div><span class="pill gold">'+found.size+' / 5 problems</span></div><p class="muted" style="margin-top:.4rem">Tap every value that needs fixing. The dataset hides five problems.</p><table class="dirty">'+head+rows+'</table><div class="row" style="margin-top:.6rem"><button class="go" data-h="hint">'+(H.hint?'Hide hints':'Show hints')+'</button><button class="go" data-h="detReset">Start again</button>'+slideBtn(109,'Correction lesson 109')+'</div>'+hint+'<div class="found">'+fl+'</div>'+clean+'</div>'+
+  '<div class="card"><div class="between"><div><div class="tag">Exercise 1 · lesson 117</div><h2 style="margin-top:.3rem">Data detective</h2></div><span class="pill gold">'+found.size+' / 5 problems</span></div><p class="muted" style="margin-top:.4rem">Tap every value that needs fixing. The dataset hides five problems.</p><table class="dirty">'+head+rows+'</table><div class="row" style="margin-top:.6rem"><button class="go" data-h="hint">'+(H.hint?'Hide hints':'Show hints')+'</button><button class="go" data-h="detReset">Start again</button>'+slideBtn(109,'Correction lesson 118')+'</div>'+hint+'<div class="found">'+fl+'</div>'+clean+'</div>'+
   '<div class="card"><div class="between"><div><div class="tag">Lesson 54</div><h2 style="margin-top:.3rem">Order the pipeline</h2></div><button class="go" data-h="seqReset">Shuffle again</button></div><p class="muted" style="margin-top:.4rem">Seven tasks take raw income data to a model-ready dataset. Put them in order.</p><div style="margin-top:.7rem">'+pool+'</div><div style="margin-top:.7rem">'+line+'</div>'+pfeed+'</div>'+
  '</div>'
 }
@@ -4939,7 +4946,7 @@ function vProgress(){
 }
 function downloadReport(){
  let d=new Date(),rows=STAGES.map((st,i)=>{let g=goalsOf(st.id),b=HS.best[st.id];return '<tr><td>'+pad(i+1)+' '+esc(st.title)+'</td><td>'+st.goals.filter((_,k)=>g[k]).length+' / '+st.goals.length+'</td><td>'+(b?b.s+' / '+b.t:'—')+'</td><td>'+stagePct(st)+'%</td></tr>'}).join('');
- let weak=wrongNow().map(id=>'<li>'+esc(QI[id].q[1])+' <i>(lesson '+QI[id].q[5]+')</i></li>').join('')||'<li>None</li>';
+ let weak=wrongNow().map(id=>'<li>'+esc(QI[id].q[1])+' <i>(lesson '+no6(QI[id].q[5])+')</i></li>').join('')||'<li>None</li>';
  let html='<!doctype html><html><head><meta charset="utf-8"><title>Learning report</title><style>body{font:14px/1.45 "Segoe UI",Arial,sans-serif;color:#132f38;max-width:760px;margin:30px auto}table{border-collapse:collapse;width:100%}td,th{border-bottom:1px solid #d8e1df;padding:6px;text-align:left}h1{font-size:22px}</style></head><body><h1>Foundations of AI, Machine Learning &amp; Deep Learning · Part 1 learning report</h1><p><b>'+esc(HS.name||'Student')+'</b> · '+d.toLocaleDateString()+'</p><table><tr><th>Stage</th><th>Objectives</th><th>Best self-check</th><th>Mastery</th></tr>'+rows+'</table><h2>Questions to revisit</h2><ul>'+weak+'</ul></body></html>';
  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='learning-report-'+d.toISOString().slice(0,10)+'.html';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)
 }
@@ -5036,7 +5043,7 @@ function vAnim(){
  let player=src?'<div class="vwrap"><video id="hubVid" src="'+src+'"'+(VIDS[a.id+'_poster']?' poster="'+VIDS[a.id+'_poster']+'"':'')+' muted playsinline preload="auto" loop></video><div class="stopbox" id="hubStop" hidden><div class="tag" style="color:#a66100">Pause and predict</div><p id="hubStopQ"></p><div class="why" id="hubStopA" hidden></div><div class="row"><button class="out" data-h="astopA">Show the answer</button><button class="primary" data-h="acont">Continue'+icon('play')+'</button></div></div></div>'
   :'<div class="card warm"><p>This animation is not included in this file.</p></div>';
  let ctl='<div class="row vctl"><button class="primary" data-h="aplay" id="hubPlay">'+icon('play')+'Play</button><button class="out" data-h="arestart">'+icon('reset')+'Restart</button><button class="out" data-h="aslow" aria-pressed="'+(H.rate<1)+'" id="hubSlow">Slow motion</button><label class="small pp"><input type="checkbox" data-pp'+(H.pp?' checked':'')+'> Pause and predict</label></div>';
- return '<div class="grid2">'+list+'<div class="stack"><div class="card"><div class="between"><div><div class="tag">'+esc(st.title)+' · rendered in Blender</div><h2 style="margin-top:.3rem">'+esc(a.title)+'</h2></div><div class="row">'+(a.slide?slideBtn(a.slide,'Lesson '+a.slide):'')+(a.page?'<button class="go" data-h="lpage" data-v="'+a.page+'">'+icon('book')+'Open its lesson page</button>':'')+(a.lab&&catalog[a.lab]?'<button class="go" data-h="studio" data-v="'+a.lab+'">'+icon('flask')+'Try it in the lab</button>':'')+'</div></div></div>'+
+ return '<div class="grid2">'+list+'<div class="stack"><div class="card"><div class="between"><div><div class="tag">'+esc(st.title)+' · rendered in Blender</div><h2 style="margin-top:.3rem">'+esc(a.title)+'</h2></div><div class="row">'+(a.slide?slideBtn(a.slide):'')+(a.page?'<button class="go" data-h="lpage" data-v="'+a.page+'">'+icon('book')+'Open its lesson page</button>':'')+(a.lab&&catalog[a.lab]?'<button class="go" data-h="studio" data-v="'+a.lab+'">'+icon('flask')+'Try it in the lab</button>':'')+'</div></div></div>'+
   '<div class="card warm"><div class="tag" style="color:#a66100">Before you press play</div><p style="margin-top:.4rem;font-size:1.1rem;font-weight:600">'+esc(a.predict)+'</p><div class="why" id="hubPredA" hidden>'+esc(a.answer)+'</div><button class="go" data-h="apred">Show the answer</button></div>'+
   '<div class="card">'+player+ctl+'</div><div class="card"><h3>What to notice</h3><p class="muted small" style="margin:.2rem 0 .5rem">The line that matches the animation lights up as it plays.</p>'+caps+'</div></div></div>'
 }
@@ -5053,9 +5060,9 @@ function wireVideo(){
  });
 }
 function vSources(){
- let rows=KAGGLE.map(([t,ref,type,cite,q,url])=>'<tr><td><b>'+esc(t)+'</b><br><span class="muted small">'+(type==='R'?'Regression':'Classification')+'</span></td><td class="cite">'+esc(cite)+'</td><td>'+(url?'<a class="go" href="'+url+'" target="_blank" rel="noopener">Open dataset</a>':'<a class="go" href="https://www.kaggle.com/search?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener">Find on Kaggle</a>')+'</td><td>'+slideBtn(ref,'Lesson '+ref)+'</td></tr>').join('');
- let mini=MINI.map(([t,where,d,ref])=>'<div class="card"><div class="between"><span class="tag">'+esc(where)+'</span>'+slideBtn(ref,'Lesson '+ref)+'</div><h3 style="margin-top:.3rem">'+esc(t)+'</h3><p class="muted" style="margin-top:.3rem">'+esc(d)+'</p></div>').join('');
- let refs=REFS.map(([t,u,ref])=>'<li><a href="'+u+'" target="_blank" rel="noopener">'+esc(t)+'</a> <span class="muted small">· cited on lesson '+ref+'</span></li>').join('');
+ let rows=KAGGLE.map(([t,ref,type,cite,q,url])=>'<tr><td><b>'+esc(t)+'</b><br><span class="muted small">'+(type==='R'?'Regression':'Classification')+'</span></td><td class="cite">'+esc(cite)+'</td><td>'+(url?'<a class="go" href="'+url+'" target="_blank" rel="noopener">Open dataset</a>':'<a class="go" href="https://www.kaggle.com/search?q='+encodeURIComponent(q)+'" target="_blank" rel="noopener">Find on Kaggle</a>')+'</td><td>'+slideBtn(ref)+'</td></tr>').join('');
+ let mini=MINI.map(([t,where,d,ref])=>'<div class="card"><div class="between"><span class="tag">'+esc(where)+'</span>'+slideBtn(ref)+'</div><h3 style="margin-top:.3rem">'+esc(t)+'</h3><p class="muted" style="margin-top:.3rem">'+esc(d)+'</p></div>').join('');
+ let refs=REFS.map(([t,u,ref])=>'<li><a href="'+u+'" target="_blank" rel="noopener">'+esc(t)+'</a> <span class="muted small">· cited on lesson '+no6(ref)+'</span></li>').join('');
  return '<div class="card"><h2>Where the data comes from</h2><p class="muted" style="margin-top:.3rem;max-width:58rem">Every industrial case in Part 3 is built on a public dataset. The source is written exactly as it appears on the example. Datasets open on Kaggle in a new tab; a free Kaggle account is needed to download them.</p><div style="overflow-x:auto;margin-top:.8rem"><table class="dirty srcs"><tr><th>Case</th><th>Data source</th><th></th><th></th></tr>'+rows+'</table></div></div>'+
   '<div class="card" style="margin-top:1rem"><h3>From a Kaggle page to a DataFrame</h3><ol class="plan"><li><b>Read the data card</b><div class="muted small">Columns, units, number of rows, licence, and which column is the target.</div></li><li><b>Download the CSV</b><div class="muted small">Download button on the dataset page, then unzip next to your notebook.</div></li><li><b>Load and inspect</b><pre>import pandas as pd\ndf = pd.read_csv("file.csv")\ndf.info()            # types and missing values\ndf.describe()        # ranges: spot impossible values\ndf.isna().sum()      # missing values per column</pre></li><li><b>Go back to the 7 steps</b><div class="muted small">Clean, encode, engineer, select, balance, split, then train (lesson 54).</div></li></ol></div>'+
   '<h3 style="margin:1.3rem 0 .6rem">Small datasets inside the course</h3><div class="cols">'+mini+'</div>'+
@@ -5063,7 +5070,7 @@ function vSources(){
 }
 function vCode(){
  return '<div class="card" style="margin-bottom:1rem"><h2>Code corner</h2><p class="muted" style="margin-top:.3rem;max-width:56rem">The Python code shown in the course, ready to copy into a notebook. Read each snippet and answer the question before revealing it.</p></div><div class="cols" style="grid-template-columns:repeat(auto-fill,minmax(32rem,1fr))">'+
- CODE.map(([t,ref,stg,code,q,a],k)=>'<div class="card codecard"><div class="between"><span class="tag">'+esc(stageOf(stg).short)+'</span><div class="row">'+slideBtn(ref,'Lesson '+ref)+'<button class="go" data-h="copy" data-v="'+k+'">Copy</button></div></div><h3 style="margin-top:.3rem">'+esc(t)+'</h3><pre>'+esc(code)+'</pre><p style="margin-top:.6rem;font-weight:600">'+esc(q)+'</p><div class="why" id="codeA'+k+'" hidden>'+esc(a)+'</div><button class="go" data-h="codeA" data-v="'+k+'">Show the answer</button></div>').join('')+'</div>'
+ CODE.map(([t,ref,stg,code,q,a],k)=>'<div class="card codecard"><div class="between"><span class="tag">'+esc(stageOf(stg).short)+'</span><div class="row">'+slideBtn(ref)+'<button class="go" data-h="copy" data-v="'+k+'">Copy</button></div></div><h3 style="margin-top:.3rem">'+esc(t)+'</h3><pre>'+esc(code)+'</pre><p style="margin-top:.6rem;font-weight:600">'+esc(q)+'</p><div class="why" id="codeA'+k+'" hidden>'+esc(a)+'</div><button class="go" data-h="codeA" data-v="'+k+'">Show the answer</button></div>').join('')+'</div>'
 }
 // worked examples (added to Hands-on)
 const mm=(c)=>{let v=SCALE.rows.map(r=>r[c]),lo=Math.min(...v),hi=Math.max(...v);return [lo,hi]};
@@ -5165,7 +5172,7 @@ function mlaDoc(id){let h=mlaSrc();return h?h.replace('<head>','<head><script>wi
 function mlaPost(f,msg){try{f&&f.contentWindow&&f.contentWindow.postMessage({mla:msg},'*')}catch{}}
 function animSpec(){
  if(networkOpen)return null;let id,m,where;
- if(isLecture()){if(!idx)return null;id=PAGEANIM[idx];m=PAGEMLA[idx];where=chapters[pages[idx].ch]+' · lesson '+pages[idx].no}else{id=SLIDEANIM[orig];m=SLIDEMLA[orig];where='course lesson '+orig}
+ if(isLecture()){if(!idx)return null;id=PAGEANIM[idx];m=PAGEMLA[idx];where=chapters[pages[idx].ch]+' · lesson '+pages[idx].no}else{id=SLIDEANIM[orig];m=SLIDEMLA[orig];where='course lesson '+no6(orig)}
  if(id&&VIDS[id]){let a=ANIMS.find(x=>x.id===id);if(a)return {kind:'vid',a,id,title:a.title,where}}
  if(m&&mlaSrc())return {kind:'mla',id:m,title:MLAINFO[m][0],where};
  return null
@@ -5254,7 +5261,7 @@ function watchCard(st){
  let k=Math.min(H.watch[st.id]||0,L.length-1),it=L[k];
  return '<div class="card watchCard"><div class="between"><div><div class="tag" style="color:#a0401f">Watch first</div><h3 style="margin-top:.2rem">'+esc(it.kind==='vid'?it.a.title:MLAINFO[it.id][0])+'</h3></div><span class="muted small">'+(k+1)+' of '+L.length+' animations in this stage</span></div>'+
   '<div id="hubWatchSlot"></div>'+
-  '<div class="wList">'+L.map((x,j)=>'<button data-h="watch" data-v="'+j+'" aria-pressed="'+(j===k)+'">'+icon('play')+esc(x.label)+(x.slide?'<small>lesson '+x.slide+'</small>':'')+'</button>').join('')+'</div>'+
+  '<div class="wList">'+L.map((x,j)=>'<button data-h="watch" data-v="'+j+'" aria-pressed="'+(j===k)+'">'+icon('play')+esc(x.label)+(x.slide?'<small>lesson '+no6(x.slide)+'</small>':'')+'</button>').join('')+'</div>'+
   (it.kind==='vid'?'<p class="muted small" style="margin-top:.5rem"><b>Predict:</b> '+esc(it.a.predict)+'</p>':'')+'</div>'
 }
 function placeWatch(){
@@ -5282,7 +5289,7 @@ function routeOf(sid){
  let st=stageOf(sid),R=[];
  R.push({ph:'warm',t:'Warm-up question and objectives',hub:'roadmap'});
  stageWatch(sid).forEach((w,j)=>R.push({ph:'watch',t:(w.kind==='vid'?'3D animation · ':'Animated lesson · ')+(w.kind==='vid'?w.a.title:MLAINFO[w.id][0]),hub:'roadmap',watch:j}));
- st.slides.forEach(([a,b])=>{for(let n=a;n<=b;n++)if(coursePath[n])R.push({ph:'learn',t:'Lesson '+n+' · '+coursePath[n][0],slide:n})});
+ st.slides.forEach(([a,b])=>{for(let n=a;n<=b;n++)if(coursePath[n])R.push({ph:'learn',t:'Lesson '+no6(n)+' · '+coursePath[n][0],slide:n})});
  st.units.forEach(m=>{let u=units[m];u&&u.items.forEach(it=>R.push({ph:'explore',t:'Lesson · '+it.title,lesson:it.index}))});
  (st.studios||[]).forEach(k=>{if(catalog[k])R.push({ph:'explore',t:'Lab · '+clean(catalog[k][0]),studio:k})});
  (PRACT[sid]||[]).forEach(k=>R.push({ph:'practise',t:tabName(k),hub:k}));
@@ -5383,7 +5390,7 @@ const VERSION='V1.0', TOTAL=122;
 
 const esc42=t=>String(t==null?'':t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const strip=t=>String(t==null?'':t).replace(/<[^>]*>/g,'');
-const title42=n=>strip(pack.labels&&pack.labels[n]||coursePath[n]&&coursePath[n][0]||'Lesson '+n);
+const title42=n=>strip(pack.labels&&pack.labels[n]||coursePath[n]&&coursePath[n][0]||'Lesson '+no6(n));
 const clampN=n=>Math.max(1,Math.min(TOTAL,Math.round(+n||1)));
 const coarse=()=>matchMedia('(pointer:coarse)').matches;
 function syncInert(){let on=deckOpen()||shOpen()||prOpen()||mvOpen()||fcOpen()||rvOpen();['header','main','footer'].forEach(q=>document.querySelector(q).inert=on)}
@@ -5419,6 +5426,7 @@ const PARTS=[{"a":1,"b":16,"k":"Part 1","t":"Introduction to AI","c":"Part 1 · 
 
 
 const partName=p=>(p.k?p.k+' · ':'')+p.t;
+const part6Name=n=>n===107?'Part 6 · Deep learning':partName(partOf(n));
 const partOf=n=>PARTS.find(p=>n>=p.a&&n<=p.b)||PARTS[0];
 const SEG=PARTS.map(p=>[p.a,partName(p)]);
 segments.splice(0,segments.length,...SEG.map(x=>x.slice()));
@@ -5490,10 +5498,10 @@ const TRY={
  108:{s:'Clean the dirty table',open:1,q:'Rows: Alice (29, USA, 50000) · Bob (NaN, uk, 60000) · Charlie (35, Male, −500) · Alice (29, USA, 50000) · Diana (42, U.S.A., 72000).',
   f:[['Problems to fix',5,0],['Rows after cleaning',4,0]],
   h:'Look for a missing value, a duplicate row, a wrong category, an impossible value and inconsistent country formats.',
-  sol:'Bob’s missing age, the duplicate Alice row, “Male” in Charlie’s country, the negative salary −500, and the uk / U.S.A. formats: 5 problems. Removing the duplicate leaves 4 rows (correction on lesson 109).'},
+  sol:'Bob’s missing age, the duplicate Alice row, “Male” in Charlie’s country, the negative salary −500, and the uk / U.S.A. formats: 5 problems. Removing the duplicate leaves 4 rows (correction on lesson 118).'},
  112:{s:'Predict, then compute the MSE',open:1,q:'θ₀ = 5 and θ₁ = 2, so h(x) = 5 + 2x. Data: (1, 8), (2, 9), (3, 12), (4, 13).',
   f:[['MSE',0.5,0.005],['h(6)',17,0]],h:'The predictions are 7, 9, 11 and 13. Square each error, then average.',
-  sol:'h = 7, 9, 11, 13 and the errors are −1, 0, −1, 0. Squares 1, 0, 1, 0, so MSE = 2 / 4 = 0.5. h(6) = 5 + 2 × 6 = 17 (correction on lesson 113).'},
+  sol:'h = 7, 9, 11, 13 and the errors are −1, 0, −1, 0. Squares 1, 0, 1, 0, so MSE = 2 / 4 = 0.5. h(6) = 5 + 2 × 6 = 17 (correction on lesson 122).'},
  35:{s:'Mean or median?',q:'Five ages were recorded: 22, 25, 27, 30 and 96. A sixth age is missing. Compute both candidate replacements, then choose.',
   f:[['Mean',40,0.05],['Median',27,0],['Better choice here',['Mean','Median'],1]],
   h:'Mean = sum / 5. Median = the middle value once sorted. Lesson 35: skewed data or outliers → median.',
@@ -5537,7 +5545,7 @@ const TRY={
  110:{s:'Choose the type of ML · Exercise 2',open:1,q:'For each scenario of the lesson, choose the best type of machine learning. The algorithms are in the solution.',
   f:[['1 · Predict the price of a new house from 10,000 listings',ML4,0],['2 · Group 50,000 customers that have NO labels',ML4,2],['3 · Filter new emails from 5,000 emails labeled spam / not spam',ML4,1],['4 · A robot learns a maze: +1 at the exit, −1 for a wall',ML4,3],['5 · Does a photo show a cat, a dog or a bird?',ML4,1]],
   h:'Do you have labels? Yes → supervised: a number → regression, a category → classification. No labels → unsupervised. Rewards → reinforcement.',
-  sol:'1 Supervised regression (Linear Regression, Random Forest Regressor). 2 Unsupervised clustering (K-Means, DBSCAN). 3 Supervised classification (Logistic Regression, SVM, Naive Bayes). 4 Reinforcement learning (Q-Learning, DQN). 5 Supervised multiclass classification (Softmax Regression, CNN). See lesson 111.'},
+  sol:'1 Supervised regression (Linear Regression, Random Forest Regressor). 2 Unsupervised clustering (K-Means, DBSCAN). 3 Supervised classification (Logistic Regression, SVM, Naive Bayes). 4 Reinforcement learning (Q-Learning, DQN). 5 Supervised multiclass classification (Softmax Regression, CNN). See lesson 120.'},
  117:{s:'Mini-quiz · Part 1',q:'The two questions of the recap lesson.',
   f:[['Which type of ML uses labeled data (input X, output Y)?',['Unsupervised','Supervised','Reinforcement'],1],['Which one is a computer-vision application?',['Predicting house prices','Face recognition','Grouping customers'],1]],
   h:'Labels are the correct answers given during training. Computer vision works on images.',
@@ -5561,7 +5569,7 @@ const TRY={
  114:{s:'Compute the four metrics',open:1,q:'A hospital model on 1,000 patients: TP = 85, FN = 5, FP = 15, TN = 895.',
   f:[['Accuracy (%)',98,0.15,1],['Precision (%)',85,0.15,1],['Recall (%)',94.44,0.15,1],['F1 (%)',89.47,0.1,1]],
   h:'Precision divides by everyone predicted sick (TP + FP). Recall divides by everyone actually sick (TP + FN).',
-  sol:'Accuracy = 980 / 1,000 = 98.0%. Precision = 85 / 100 = 85.0%. Recall = 85 / 90 = 94.4%. F1 = 170 / 190 ≈ 89.5%. Recall matters most here: a missed patient is the costly error (lesson 115).'}
+  sol:'Accuracy = 980 / 1,000 = 98.0%. Precision = 85 / 100 = 85.0%. Recall = 85 / 90 = 94.4%. F1 = 170 / 190 ≈ 89.5%. Recall matters most here: a missed patient is the costly error (lesson 124).'}
 };
 const photos81={"12": "assets/figures/12.png", "13": "assets/figures/13.png", "14": "assets/figures/14.png", "15": "assets/figures/15.png", "22": "assets/figures/22.png", "34": "assets/figures/34.png", "47": "assets/figures/47.png", "48": "assets/figures/48.gif", "49": "assets/figures/49.png", "50": "assets/figures/50.png", "51": "assets/figures/51.png", "53": "assets/figures/53.png", "55": "assets/figures/55.png", "56": "assets/figures/56.png", "60": "assets/figures/60.png", "79": "assets/figures/79.png", "80": "assets/figures/80.png", "81": "assets/figures/81.png", "83": "assets/figures/83.png"};
 // Only stand-alone illustrations accompany the course. The interactive model is kept in the same panel.
@@ -5643,7 +5651,7 @@ function openPicture81(n){
  dialog.showModal();
 }
 function addStudy81(n){
- if([2,91,107,122].includes(n)&&!focus&&!walk27)page.querySelector('.copy')?.insertAdjacentHTML('beforeend','<button class="to85" data-dl="resume">Part 6 · Deep learning →</button>');
+ if([2,91,106,122].includes(n)&&!focus&&!walk27)page.querySelector('.copy')?.insertAdjacentHTML('beforeend','<button class="to85" data-dl="resume">Part 6 · Deep learning →</button>');
  if(walk27||focus)return;
  let col=page.querySelector('.copy');if(!col)return;
  let a=coursePath[n],note=S.note?.[n]||'';
@@ -6336,9 +6344,9 @@ function glossHTML(q){
  let L=glossBuild(),f=fold(q).trim(),num=/^\d+$/.test(f)?+f:0;
  let r=!f?L:num?L.filter(g=>g.s.includes(num)):L.filter(g=>g.h.includes(f));
  if(f&&!num)r=r.filter(g=>g.k.startsWith(f)).concat(r.filter(g=>!g.k.startsWith(f)));
- let head='<p class="v42gsum"><button class="v42fcbtn" data-v42="fcopen">'+icon('play')+'Flashcards</button>'+(num?r.length+' term'+(r.length===1?'':'s')+' taught on lesson '+num:f?r.length+' of '+L.length+' terms':L.length+' terms')+' · English with the French equivalent · a lesson number opens that lesson</p>';
+ let head='<p class="v42gsum"><button class="v42fcbtn" data-v42="fcopen">'+icon('play')+'Flashcards</button>'+(num?r.length+' term'+(r.length===1?'':'s')+' taught on lesson '+no6(num):f?r.length+' of '+L.length+' terms':L.length+' terms')+' · English with the French equivalent · a lesson number opens that lesson</p>';
  if(!r.length)return head+'<p class="v42empty">No term matches. Try an English or French word, or a lesson number.</p>';
- return head+r.map(g=>'<div class="definition v42def"><b>'+gT(g)+'</b>'+sayBtn(spoken(g.t),'en-US','Pronounce in English')+(g.fr?'<i lang="fr">FR · '+esc42(g.fr)+sayBtn(spoken(g.fr),'fr-FR','Prononcer en français')+'</i>':'')+'<p>'+(g.raw?g.d:esc42(g.d))+'</p><div class="v42dsl">'+(g.s.length?'<span>Lessons</span>'+g.s.map(n=>'<button data-v42="open" data-n="'+n+'" title="Lesson '+n+' · '+esc42(title42(n))+'">'+n+'</button>').join(''):'<span>Background term, not on a lesson of this course</span>')+'</div></div>').join('');
+ return head+r.map(g=>'<div class="definition v42def"><b>'+gT(g)+'</b>'+sayBtn(spoken(g.t),'en-US','Pronounce in English')+(g.fr?'<i lang="fr">FR · '+esc42(g.fr)+sayBtn(spoken(g.fr),'fr-FR','Prononcer en français')+'</i>':'')+'<p>'+(g.raw?g.d:esc42(g.d))+'</p><div class="v42dsl">'+(g.s.length?'<span>Lessons</span>'+g.s.map(n=>'<button data-v42="open" data-n="'+n+'" title="Lesson '+no6(n)+' · '+esc42(title42(n))+'">'+no6(n)+'</button>').join(''):'<span>Background term, not on a lesson of this course</span>')+'</div></div>').join('');
 }
 try{termList=glossHTML}catch(e){console.warn('V42 glossary',e)}
 function openGloss(q){
@@ -6494,8 +6502,8 @@ const names81=["Introduction to AI","Working with data","AI in industry","Prepar
 const concepts81=['Labels, groups and rewards','Data types and collection','Sensors and forecasts','Cleaning, scaling and splits','Learning from feedback','Fitting and measuring error','Probabilities and decisions','Four worked problems','Review Parts 1–5'];
 const image81=k=>photos81[k]||'assets/video/'+k+'.jpg';
 function chapterCards81(){
- let parts=[['Introduction to AI','Tasks, examples and feedback',1,16,'13'],['Data preparation','Industry cases and features',17,54,'pipeline'],['ML fundamentals','Labels, groups and rewards',55,64,'kmeans'],['Linear regression','Fit a line and measure error',65,91,'linreg'],['Classification','Scores, thresholds and errors',92,107,'logistic'],['Deep learning','Neurons, layers and architectures',0,0,'nn']];
- return parts.map(([h,t,a,b,k],i)=>'<button class="topic81" '+(a?'data-src="'+a+'"':'data-dl="resume"')+'><span class="thumb81"><img alt="" src="'+image81(k)+'"></span><span class="desc81"><small>Part '+(i+1)+' <i></i> '+(a?'Lessons '+a+'–'+b:'10 lessons')+'</small><b>'+h+'</b><span>'+t+'</span>'+(a?'<span class="track81"><i style="width:'+100*seenCount(a,b)/(b-a+1)+'%"></i></span>':'<span class="track81"><i id="dlMeter"></i></span>')+'</span></button>').join('')+'<div class="more85"><button data-src="23">Industry cases · 23–33</button><button data-src="34">Features · 34–54</button><button data-src="108">Exercises · 108–115</button><button data-src="116">Review · 116–122</button></div>'
+ let parts=[['Introduction to AI','Tasks, examples and feedback',1,16,'13'],['Data preparation','Industry cases and features',17,54,'pipeline'],['ML fundamentals','Labels, groups and rewards',55,64,'kmeans'],['Linear regression','Fit a line and measure error',65,91,'linreg'],['Classification','Scores, thresholds and errors',92,106,'logistic'],['Deep learning','Neurons, layers and architectures',0,0,'nn']];
+ return parts.map(([h,t,a,b,k],i)=>'<button class="topic81" '+(a?'data-src="'+a+'"':'data-dl="resume"')+'><span class="thumb81"><img alt="" src="'+image81(k)+'"></span><span class="desc81"><small>Part '+(i+1)+' <i></i> '+(a?'Lessons '+range6(a,b):'Lessons 107–116')+'</small><b>'+h+'</b><span>'+t+'</span>'+(a?'<span class="track81"><i style="width:'+100*seenCount(a,b)/(b-a+1)+'%"></i></span>':'<span class="track81"><i id="dlMeter"></i></span>')+'</span></button>').join('')+'<div class="more85"><button data-src="23">Industry cases · 23–33</button><button data-src="34">Features · 34–54</button><button data-src="108">Exercises · 117–124</button><button data-src="116">Review · 125–131</button></div>'
 }
 
 
@@ -6574,7 +6582,7 @@ function feature81(type){
 }
 renderHome=function(){
  let last=S.last&&S.last>1?clampN(S.last):0;
- let go=last?'Continue · '+pad(last):'Start · Video tour';
+ let go=last?'Continue · '+pad(no6(last)):'Start · Video tour';
  let reviews=Object.values(S.mark).filter(t=>t==='rev').length;
  page.innerHTML='<div class="home81"><div class="hero81"><div class="intro81">'+logos()+access26()+'<h1>Foundations of AI,<br> Machine Learning<br> <i>&amp; Deep Learning</i></h1><div class="names81"><strong>Prof. FRI Mouhsene</strong><small>Euromed Polytechnic School</small></div><div class="heroBtns81"><button class="primary" data-src="'+(last||1)+'" title="'+esc42(title42(last||1))+'">'+icon('play')+go+'</button>'+(last?'<button class="outline81" data-src="1">Video tour</button>':'')+'<button class="outline81" data-v42="deck">'+icon('deck')+'Core library · 122</button></div></div><section class="feature81" aria-label="Featured experiments"><div class="reel81"></div><div class="boundary81" hidden><div class="viz" id="viz"></div><div class="introctl">'+controlsHTML(pages[0])+'<div id="status"></div>'+icButton('reset','reset','Reset boundary')+'</div></div><div class="mediaTabs81">'+[['nn','Network'],['kmeans','Clusters'],['linreg','Line fit'],['boundary','Boundary']].map(([k,l])=>'<button data-movie81="'+k+'">'+l+'</button>').join('')+'</div></section></div>'+
  '<section class="topics81"><div class="bar81"><h2>Course map</h2><div><button data-go="workshops">'+icon('flask')+'Labs</button><button data-v42="practice">'+icon('pencil')+'Practice</button><button data-v42="progress">'+icon('ok')+seenCount()+' / 122</button></div></div><div id="tiles">'+chapterCards81()+'</div></section>'+
@@ -6584,7 +6592,7 @@ renderHome=function(){
 };
 function lessonCard81(i,s){
  let p=PARTS.indexOf(partOf(i)),src=image81(gallery81[i]?.[0]||covers81[p]);
- return '<div class="v42card s-'+s+(i===orig&&!isLecture()?' cur':'')+'"><button class="v42cm" data-v42="open" data-n="'+i+'"><span class="v42im" data-sample81="'+i+'"><img loading="lazy" src="'+src+'" alt=""></span><span class="v42ci"><em>'+pad(i)+'</em><b>'+esc42(title42(i))+'</b></span><span class="meta81">'+(TRY[i]?'Your turn':gallery81[i]?'Illustration':scenes[i].lab?'Lab':'Explore')+(S.note?.[i]?' · Notes':'')+'</span>'+(STATUS[s]?'<span class="v42st">'+STATUS[s]+'</span>':'')+'</button></div>'
+ return '<div class="v42card s-'+s+(i===orig&&!isLecture()?' cur':'')+'"><button class="v42cm" data-v42="open" data-n="'+i+'"><span class="v42im" data-sample81="'+i+'"><img loading="lazy" src="'+src+'" alt=""></span><span class="v42ci"><em>'+pad(no6(i))+'</em><b>'+esc42(title42(i))+'</b></span><span class="meta81">'+(TRY[i]?'Your turn':gallery81[i]?'Illustration':scenes[i].lab?'Lab':'Explore')+(S.note?.[i]?' · Notes':'')+'</span>'+(STATUS[s]?'<span class="v42st">'+STATUS[s]+'</span>':'')+'</button></div>'
 }
 let observer81;
 function previews81(){
@@ -7054,9 +7062,9 @@ function prSum(){
 }
 function prPaint(){
  let x=PR.cur,t=prTpl(x.id);
- document.getElementById('v42pbody').innerHTML='<div class="v42try v42pcard" data-pid="'+x.id+'"><div class="v42ph"><b>'+esc42(t.c)+'</b><span>Variant '+x.seed+' · as on lesson '+t.slide+'</span></div><div class="v42pq">'+x.q+'</div>'+
+ document.getElementById('v42pbody').innerHTML='<div class="v42try v42pcard" data-pid="'+x.id+'"><div class="v42ph"><b>'+esc42(t.c)+'</b><span>Variant '+x.seed+' · as on lesson '+no6(t.slide)+'</span></div><div class="v42pq">'+x.q+'</div>'+
   '<div class="v42fields">'+x.f.map((f,j)=>'<label><span>'+esc42(f[0])+'</span><input inputmode="decimal" enterkeyhint="done" autocomplete="off" spellcheck="false" data-v42p="'+j+'" placeholder="?"></label>').join('')+'</div>'+
-  '<div class="v42row"><button class="v42go" data-v42="pcheck">'+icon('ok')+'Check</button><button data-v42="phint">Hint</button><button data-v42="psolve">Solution</button><button data-v42="pnew">'+icon('play')+'New numbers</button><button data-v42="open" data-n="'+t.slide+'">Open lesson '+t.slide+'</button><button data-v42="plink" title="Copy a link that opens this exact exercise">'+icon('link')+'Copy link</button></div><div class="v42fb" aria-live="polite"></div></div>';
+  '<div class="v42row"><button class="v42go" data-v42="pcheck">'+icon('ok')+'Check</button><button data-v42="phint">Hint</button><button data-v42="psolve">Solution</button><button data-v42="pnew">'+icon('play')+'New numbers</button><button data-v42="open" data-n="'+t.slide+'">Open lesson '+no6(t.slide)+'</button><button data-v42="plink" title="Copy a link that opens this exact exercise">'+icon('link')+'Copy link</button></div><div class="v42fb" aria-live="polite"></div></div>';
  prSum();
  if(!coarse())setTimeout(()=>{let i=document.querySelector('#v42pbody input');i&&i.focus({preventScroll:true})},30);
 }
@@ -7093,7 +7101,7 @@ function prCheck(){
 }
 
 // printable practice sheet: one exercise of each kind with new numbers, then the answer key
-function prBox(x){let t=prTpl(x.id);return '<div class="wsBox"><div class="wsL">'+esc42(t.c)+' · variant '+x.seed+' · lesson '+t.slide+'</div><div class="wsQ">'+x.q+'</div><div class="wsF">'+x.f.map(f=>'<span class="wsN">'+esc42(f[0])+' = <u></u></span>').join('')+'</div></div>'}
+function prBox(x){let t=prTpl(x.id);return '<div class="wsBox"><div class="wsL">'+esc42(t.c)+' · variant '+x.seed+' · lesson '+no6(t.slide)+'</div><div class="wsQ">'+x.q+'</div><div class="wsF">'+x.f.map(f=>'<span class="wsN">'+esc42(f[0])+' = <u></u></span>').join('')+'</div></div>'}
 window.preparePracticeSheet=async function(seed,challenge){
  try{stop()}catch{}try{network.stop()}catch{}
  let deck=$('printDeck'),rows=[],j=0,sd=Math.floor(+seed||0);if(!(sd>=1000&&sd<=9999))sd=1000+Math.floor(Math.random()*9000);
@@ -7166,7 +7174,7 @@ function chLink(){let fb=document.querySelector('.v42pcard .v42fb'),url=location
 
 // ---- deck gallery
 const DK={part:-1,st:'all',q:'',ct:'all'};
-function hay(n){let c=coursePath[n]||[];return (title42(n)+' '+c.join(' ')+' '+(scenes[n]?scenes[n].caption:'')+' '+(termsOn(n).map(g=>g.t+' '+g.fr).join(' '))+' '+partName(partOf(n))+' lesson '+n).toLowerCase()}
+function hay(n){let c=coursePath[n]||[];return (title42(n)+' '+c.join(' ')+' '+(scenes[n]?scenes[n].caption:'')+' '+(termsOn(n).map(g=>g.t+' '+g.fr).join(' '))+' '+part6Name(n)+' lesson '+no6(n)).toLowerCase()}
 let HAY=null;
 function deckBuild(){
  if(document.getElementById('v42deck'))return;
@@ -7194,7 +7202,7 @@ function deckPaint(){
    shown++;DK.list.push(i);
    cards+=lessonCard81(i,s);
   }
-  if(cards)out+='<section><h3>'+esc42(partName(p))+'<small>Lessons '+p.a+'–'+p.b+' · '+seenCount(p.a,p.b)+' of '+cnt+' seen</small></h3><div class="v42grid">'+cards+'</div></section>';
+  if(cards)out+='<section><h3>'+esc42(partName(p))+'<small>Lessons '+range6(p.a,p.b)+' · '+seenCount(p.a,p.b)+' of '+cnt+' seen</small></h3><div class="v42grid">'+cards+'</div></section>';
  });
  document.getElementById('v42dbody').innerHTML=out||'<p class="v42empty">No lesson matches. Try a shorter search or another filter.</p>';;previews81()
  let solved=Object.keys(TRY).filter(k=>{let t=S.try[k];return t&&t.ok&&t.ok.length&&t.ok.every(x=>x===true)}).length;
@@ -7249,7 +7257,7 @@ const WORKSHEET='assets/pdf/ML_Studio_Your_turn_worksheet.pdf';
 const GLOSSPDF='assets/pdf/ML_Studio_Glossary_EN_FR.pdf';
 // printable glossary: entries flow down three columns, then an index from French to English
 function glEntry(g,letter){
- return '<div class="glE">'+(letter?'<em class="glL">'+letter+'</em>':'')+'<b>'+gT(g)+'</b>'+(g.fr?'<i lang="fr">FR · '+esc42(g.fr)+'</i>':'')+'<p>'+(g.raw?g.d:esc42(g.d))+'</p><small>'+(g.s.length?'Lesson'+(g.s.length>1?'s ':' ')+g.s.join(', '):'Background term, not on a lesson of this course')+'</small></div>';
+ return '<div class="glE">'+(letter?'<em class="glL">'+letter+'</em>':'')+'<b>'+gT(g)+'</b>'+(g.fr?'<i lang="fr">FR · '+esc42(g.fr)+'</i>':'')+'<p>'+(g.raw?g.d:esc42(g.d))+'</p><small>'+(g.s.length?'Lesson'+(g.s.length>1?'s ':' ')+g.s.map(no6).join(', '):'Background term, not on a lesson of this course')+'</small></div>';
 }
 window.prepareGlossary=async function(){
  try{stop()}catch{}try{network.stop()}catch{}
@@ -7274,7 +7282,7 @@ function wsBox(n){
  let t=TRY[n],p=partOf(n),full=t.f.length>=5,wide=full||t.f.some(f=>Array.isArray(f[1]))&&(t.f.length>3||t.f.some(f=>Array.isArray(f[1])&&f[1].join('').length>60));
  let fields=t.f.map(f=>Array.isArray(f[1])?'<div class="wsC"><b>'+esc42(f[0])+'</b><span>'+f[1].map(o=>'<i>○</i> '+esc42(o)).join('&emsp;')+'</span></div>':'<span class="wsN">'+esc42(f[0])+' = <u></u></span>').join('');
  let allc=t.f.every(f=>Array.isArray(f[1]));
- return {wide,full,html:'<div class="wsBox'+(full?' full':wide?' wide':'')+(allc?' ch':'')+'"><div class="wsL">Lesson '+n+' · '+esc42(partName(p))+'</div><h3>'+esc42(t.s)+'</h3><p>'+esc42(t.q)+'</p><div class="wsF">'+fields+'</div></div>'}
+ return {wide,full,html:'<div class="wsBox'+(full?' full':wide?' wide':'')+(allc?' ch':'')+'"><div class="wsL">Lesson '+no6(n)+' · '+esc42(partName(p))+'</div><h3>'+esc42(t.s)+'</h3><p>'+esc42(t.q)+'</p><div class="wsF">'+fields+'</div></div>'}
 }
 window.prepareWorksheet=async function(){
  try{stop()}catch{}try{network.stop()}catch{}
@@ -7286,7 +7294,7 @@ window.prepareWorksheet=async function(){
  flush();
  let kp=[],ku=0;
  const kflush=()=>{if(kp.length){rows.push(printUnit(++j,'Your-turn worksheet &nbsp; / &nbsp; Answer key','<div class="wsKeys">'+kp.join('')+'</div>'));kp=[];ku=0}};
- for(const n of ids){let w=TRY[n].sol.length>300,u=w?2:1;if(ku+u>8)kflush();kp.push('<div class="wsK'+(w?' wide':'')+'"><b>Lesson '+n+' · '+esc42(TRY[n].s)+'</b><p>'+esc42(TRY[n].sol)+'</p></div>');ku+=u}
+ for(const n of ids){let w=TRY[n].sol.length>300,u=w?2:1;if(ku+u>8)kflush();kp.push('<div class="wsK'+(w?' wide':'')+'"><b>Lesson '+no6(n)+' · '+esc42(TRY[n].s)+'</b><p>'+esc42(TRY[n].sol)+'</p></div>');ku+=u}
  kflush();
  deck.innerHTML=rows.join('');deck.hidden=false;document.body.classList.add('paperMode');
  await document.fonts.ready;
@@ -7393,7 +7401,7 @@ const shOpen=()=>{let e=document.getElementById('v42share');return !!e&&!e.hidde
 function shWhat(){
  if(document.body.classList.contains('hubOpen'))return 'the learning path';
  if(networkOpen)return 'this lab';
- if(!isLecture())return 'lesson '+orig+' · '+title42(orig);
+ if(!isLecture())return 'lesson '+no6(orig)+' · '+title42(orig);
  if(!idx)return 'the course home';
  return 'this interactive lesson';
 }
@@ -7435,7 +7443,7 @@ window.prepareNotesPrint=async function(){
  try{stop()}catch{}try{network.stop()}catch{}
  let deck=$('printDeck'),rows=[],j=0,who=S.name?' · '+esc42(S.name):'';
  rows.push(printUnit(++j,'Euromed Polytechnic School',printFront('My notes'+who,ns.length+' lesson'+(ns.length>1?'s':'')+' of ML Studio with my notes, organized by topic.','notes')));
- for(let k=0;k<ns.length;k+=3)rows.push(printUnit(++j,'My notes &nbsp; / &nbsp; lessons '+ns[k]+(ns[Math.min(k+2,ns.length-1)]!==ns[k]?'–'+ns[Math.min(k+2,ns.length-1)]:''),'<div class="noteRows">'+ns.slice(k,k+3).map(n=>'<div class="noteRow"><div class="noteTopic">'+esc42(partName(partOf(n)))+'</div><div><b>Lesson '+n+' · '+esc42(title42(n))+'</b><p>'+esc42(S.note[n]).replace(/\n/g,'<br>')+'</p></div></div>').join('')+'</div>'));
+ for(let k=0;k<ns.length;k+=3)rows.push(printUnit(++j,'My notes &nbsp; / &nbsp; lessons '+no6(ns[k])+(ns[Math.min(k+2,ns.length-1)]!==ns[k]?'–'+no6(ns[Math.min(k+2,ns.length-1)]):''),'<div class="noteRows">'+ns.slice(k,k+3).map(n=>'<div class="noteRow"><div class="noteTopic">'+esc42(part6Name(n))+'</div><div><b>Lesson '+no6(n)+' · '+esc42(title42(n))+'</b><p>'+esc42(S.note[n]).replace(/\n/g,'<br>')+'</p></div></div>').join('')+'</div>'));
  deck.innerHTML=rows.join('');deck.hidden=false;document.body.classList.add('paperMode');
  await Promise.all([...deck.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));await document.fonts.ready;
  for(let el of deck.querySelectorAll('.noteRow p')){let w=100;while(el.scrollHeight>el.clientHeight+1&&w>60){w-=4;el.style.fontSize=w+'%'}}
@@ -7469,7 +7477,7 @@ function fcPaint(){
  let g=FC.deck[FC.i],lang=FC.side==='fr'?'fr-FR':'en-US',said=FC.side==='fr'?g.fr:g.t,canSay=true;
  c.innerHTML='<div class="v42fcbar" aria-hidden="true"><i style="width:'+Math.round(FC.i/FC.deck.length*100)+'%"></i></div><div class="v42fccard'+(FC.flip?' back':'')+'">'+
   '<p class="v42fck">Card '+(FC.i+1)+' of '+FC.deck.length+(fcBox(g)?' · box '+fcBox(g):' · new')+'</p><div class="v42fcterm">'+fcFront(g)+(canSay?sayBtn(spoken(said),lang,'Pronounce'):'')+'</div>'+
-  (FC.flip?'<div class="v42fcans">'+(FC.side!=='en'?'<p class="v42fcen"><b>'+gT(g)+'</b></p>':'')+(FC.side!=='fr'&&g.fr?'<p lang="fr">FR · '+esc42(g.fr)+'</p>':'')+'<p class="v42fcd">'+(g.raw?g.d:esc42(g.d))+'</p>'+(g.s.length?'<p class="v42fcs">Taught in lesson'+(g.s.length>1?'s ':' ')+g.s.slice(0,6).join(', ')+'</p>':'')+'</div>'+
+  (FC.flip?'<div class="v42fcans">'+(FC.side!=='en'?'<p class="v42fcen"><b>'+gT(g)+'</b></p>':'')+(FC.side!=='fr'&&g.fr?'<p lang="fr">FR · '+esc42(g.fr)+'</p>':'')+'<p class="v42fcd">'+(g.raw?g.d:esc42(g.d))+'</p>'+(g.s.length?'<p class="v42fcs">Taught in lesson'+(g.s.length>1?'s ':' ')+g.s.slice(0,6).map(no6).join(', ')+'</p>':'')+'</div>'+
    '<div class="v42row v42fcact"><button data-v42="fcagain">'+icon('reset')+'Again <kbd>1</kbd></button><button class="v42go" data-v42="fcknew">'+icon('ok')+'I knew it <kbd>2</kbd></button></div>'
   :'<p class="v42fchint">'+(FC.side==='en'?'What does it mean, and how do you say it in French?':'What is the English term, and what does it mean?')+'</p><div class="v42row v42fcact"><button class="v42go" data-v42="fcflip">'+icon('eye')+'Turn the card <kbd>Space</kbd></button></div>')+'</div>';
  setTimeout(()=>{let b=c.querySelector('.v42fcact .v42go');b&&b.focus({preventScroll:true})},20)
@@ -7849,7 +7857,7 @@ function mvBuild(){
 }
 function mvStats(s){
  let seen=s.seen||{},mark=s.mark||{},tr=s.try||{},pr=s.pr||{};
- let parts=PARTS.map(p=>{let c=0;for(let i=p.a;i<=p.b;i++)if(seen[i])c++;return [partName(p)+(PARTS.filter(q=>partName(q)===partName(p)).length>1?' (lessons '+p.a+'–'+p.b+')':''),c,p.b-p.a+1]});
+ let parts=PARTS.map(p=>{let c=0;for(let i=p.a;i<=p.b;i++)if(seen[i])c++;return [partName(p)+(PARTS.filter(q=>partName(q)===partName(p)).length>1?' (lessons '+range6(p.a,p.b)+')':''),c,p.b-p.a+1]});
  let nseen=Object.keys(seen).filter(k=>k>=1&&k<=TOTAL).length,mv=Object.values(mark);
  let tk=Object.keys(TRY),solved=tk.filter(n=>{let t=tr[n];return !!(t&&t.ok&&t.ok.length&&t.ok.every(x=>x===true))}).length;
  let ch=pr.ch||[],best=ch.reduce((b,c)=>!b||c.g/c.t>b.g/b.t?c:b,null);
@@ -8003,7 +8011,7 @@ const NGOAL82=STAGE82.reduce((a,s)=>a+s.g.length,0);
 const st82=n=>STAGE82.find(s=>s.r.some(([a,b])=>n>=a&&n<=b));
 const first82=n=>STAGE82.find(s=>s.r.some(([a])=>a===n));
 const last82=n=>STAGE82.find(s=>s.r.at(-1)[1]===n);
-const range82=s=>s.r.map(([a,b])=>a+'–'+b).join(' and ');
+const range82=s=>s.r.map(([a,b])=>range6(a,b)).join(' and ');
 S.ans=S.ans&&typeof S.ans==='object'?S.ans:{};S.q=S.q&&typeof S.q==='object'?S.q:{};S.goal=S.goal&&typeof S.goal==='object'?S.goal:{};S.rub=S.rub&&typeof S.rub==='object'?S.rub:{};S.gs=S.gs&&typeof S.gs==='object'?S.gs:{};
 // questions already marked "Review later" join the review queue, due now
 Object.keys(S.mark).forEach(n=>{if(S.mark[n]==='rev'&&!S.q[n])S.q[n]={b:1,d:0}});
@@ -8014,7 +8022,7 @@ function goals82(s,n){
  let i=STAGE82.indexOf(s),open=!S.gs[s.id+'@'+n];S.gs[s.id+'@'+n]=1;save();
  return '<details class="v82goals"'+(open?' open':'')+'><summary>'+icon('book')+'<b>Stage '+(i+1)+' goals</b><span>'+esc42(s.t)+(n!==s.r[0][0]?' · continued':'')+'</span></summary>'+
   '<p>By the end of this stage you can:</p><ol>'+s.g.map(g=>'<li>'+esc42(g)+'</li>').join('')+'</ol>'+
-  '<p class="v82small">Lesson '+s.r.at(-1)[1]+' asks you to rate each goal.</p></details>'
+  '<p class="v82small">Lesson '+no6(s.r.at(-1)[1])+' asks you to rate each goal.</p></details>'
 }
 function can82sum(s){
  let r=S.goal[s.id]||[],y=r.filter(x=>x===2).length,p=r.filter(x=>x===1).length,z=r.filter(x=>x===0).length;
@@ -8115,10 +8123,10 @@ function rvPaint(){
  }
  let n=L[RV.i],a=coursePath[n]||[],q=S.q[n]||{b:1},b3=Math.max(1,Math.min(3,+q.b||1));
  s.textContent=(RV.i+1)+' of '+L.length+' · step '+b3+' of 3';
- b.innerHTML='<article class="v82rvcard"><small>Lesson '+n+' · '+esc42(partName(partOf(n)))+'</small><h3>'+esc42(a[0]||title42(n))+'</h3><p class="v82rvq">'+esc42(a[3]||'')+'</p>'+
+ b.innerHTML='<article class="v82rvcard"><small>Lesson '+no6(n)+' · '+esc42(part6Name(n))+'</small><h3>'+esc42(a[0]||title42(n))+'</h3><p class="v82rvq">'+esc42(a[3]||'')+'</p>'+
   '<label class="v82try"><span>Your answer, from memory</span><textarea rows="3" maxlength="600" id="v82rvA" placeholder="Answer before you look"></textarea></label>'+
-  (RV.shown?'<div class="v82rva"><b>Answer</b><p>'+esc42(a[4]||'')+'</p></div><div class="v42row v82rate"><button data-v42="rvagain">'+icon('reset')+'Not yet · again tomorrow</button><button class="v42go" data-v42="rvgot">'+icon('ok')+(b3>=3?'Got it · done':'Got it · back in '+WAIT82[b3+1]+' days')+'</button><button data-v42="rvlesson" data-n="'+n+'">Open lesson '+n+'</button></div>'
-   :'<div class="v42row"><button class="v42go" data-v42="rvshow">Show the answer</button><button data-v42="rvlesson" data-n="'+n+'">Open lesson '+n+'</button></div>')+'</article>';
+  (RV.shown?'<div class="v82rva"><b>Answer</b><p>'+esc42(a[4]||'')+'</p></div><div class="v42row v82rate"><button data-v42="rvagain">'+icon('reset')+'Not yet · again tomorrow</button><button class="v42go" data-v42="rvgot">'+icon('ok')+(b3>=3?'Got it · done':'Got it · back in '+WAIT82[b3+1]+' days')+'</button><button data-v42="rvlesson" data-n="'+n+'">Open lesson '+no6(n)+'</button></div>'
+   :'<div class="v42row"><button class="v42go" data-v42="rvshow">Show the answer</button><button data-v42="rvlesson" data-n="'+n+'">Open lesson '+no6(n)+'</button></div>')+'</article>';
  let t=document.getElementById('v82rvA');if(t){t.value=RV.txt||'';t.addEventListener('input',()=>{RV.txt=t.value})}
  if(RV.shown){let g=b.querySelector('[data-v42=rvgot]');if(g)try{g.focus({preventScroll:true})}catch{}}else rvFocus()
 }
@@ -8475,7 +8483,7 @@ function show(){
 }
 function guide(){
  const u=units[ch],fr=D.fr?1:0,p=ranges[ch],st=st82(p.a);
- return tag(safe(partName(p))+' · Lessons '+p.a+'–'+p.b+' · '+safe(st.t))+'<h2 lang="'+(fr?'fr':'en')+'">'+u[fr]+'</h2>'+row('<button data-dl="resume">Part 6 · Deep learning</button>'+btn('fr',fr?'English':'Résumé en français')+btn('tab1',fr?'Voir l’animation':'Watch explanation','go84')+btn('lab','Open '+safe(catalog[u[4]][0])+' ↗'))+
+ return tag(safe(partName(p))+' · Lessons '+range6(p.a,p.b)+' · '+safe(st.t))+'<h2 lang="'+(fr?'fr':'en')+'">'+u[fr]+'</h2>'+row('<button data-dl="resume">Part 6 · Deep learning</button>'+btn('fr',fr?'English':'Résumé en français')+btn('tab1',fr?'Voir l’animation':'Watch explanation','go84')+btn('lab','Open '+safe(catalog[u[4]][0])+' ↗'))+
  '<div class="grid84">'+box('<h3>'+(fr?'Idée essentielle':'Key idea')+'</h3><p lang="'+(fr?'fr':'en')+'">'+u[2+fr]+'</p>'+tag(fr?'Application':'Engineering task')+'<p>'+u[6]+'</p>'+btn('task','Try a decision')+' '+btn('tab5','Write report'))+
  box('<h3>'+(fr?'Leçons essentielles':'Core lessons')+'</h3>'+u[5].map(n=>'<p>'+lesson(n)+'</p>').join(''))+'</div>'+
  box(tag('Learning path')+'<p>'+st.g.map(safe).join('</p><p>')+'</p>'+row(btn('tab2','Run a paired experiment')+btn('tab3','Check understanding')+(ch<8?btn('next','Next section →'):'')))}
@@ -8708,7 +8716,6 @@ const css=document.createElement('style');css.textContent=`
 #page.integrated6 .head6,#page.integrated6 .bioHeading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.4rem;margin:0 0 .8rem}
 #page.integrated6 #bioLab{padding:0;margin:0;border:0}
 #page.integrated6 #bioLab .bioGrid{display:block}
-#page.integrated6 #bioLab h2{display:none}
 #page.integrated6 #bioLab .bioHeading small{font-size:.95rem;letter-spacing:.025em}
 #page.integrated6 #bioLab .bioHeading button{font-size:.94rem;min-height:38px;padding:.45rem .8rem}
 #page.integrated6 #bioLab svg,#page.integrated6 #viz26 svg{width:100%;height:auto;max-height:55vh;background:#0b2633}
@@ -8723,27 +8730,37 @@ const css=document.createElement('style');css.textContent=`
 #page.integrated6 .test85 [role=status]{width:100%;color:#00766b}
 #page.integrated6 pre{overflow:auto;max-width:100%}
 #page.integrated6 .copy{min-width:0}
+#page.integrated6 #dl85.part6panel .labhead button svg{width:1.2em;height:1.2em;max-height:none;margin:0;background:none;border-radius:0;flex:none}#page.integrated6 #dl85 .labhead .flex{flex-wrap:nowrap;align-items:center}
+#page.integrated6 #dl85 .labhead{padding:0 0 .7rem;border:0}#page.integrated6 #dl85 .labhead h2{font:660 1.17rem/1.21 var(--font);letter-spacing:-.023em;margin:0}
+#page.integrated6 #dl85 .labhead button{font:600 1rem/1.3 var(--font);border:0;border-radius:.55em;min-height:35px;margin:0}#page.integrated6 #dl85 .labhead .lablink{background:#e3f2ee;color:var(--teal);padding:.55em .78em;margin-right:.34rem}#page.integrated6 #dl85 .labhead .ic{background:none;color:var(--ink);padding:.52em}#page.integrated6 #dl85 .labhead .ic:hover{background:var(--sage)}
+#page.integrated6 #viz26 svg{background:#fff;max-height:35vh}#page.integrated6 #viz6 svg{width:100%;height:auto;max-height:50vh;margin:0;border-radius:0}#page.integrated6.focus #viz6 svg{max-height:58vh}
+#page.intro6 .remarks6{display:grid;width:100%}#page.intro6 .remarks6>div{grid-area:1/1;visibility:hidden;margin-top:.3em}#page.intro6 .remarks6>.on{visibility:visible}#page.intro6 .remarks6 strong{display:block;margin-top:.45em;font-weight:650;color:#075b58}
+#page.intro6 .bioSteps{margin:.9rem 0 .2rem}#page.intro6 .bioSteps button{font-size:.95rem}#page.intro6 .check{margin-top:.9em;padding-top:.8em}
+.time6{height:3px;background:#e3ebe9;border-radius:3px;overflow:hidden;margin:.2rem 0 .7rem}.time6 i{display:block;height:100%;background:var(--teal);transform-origin:left;transform:scaleX(0)}
+#dl85 .pick26 .scaleNote6{align-self:center;font-size:14px;color:var(--muted)}#dl85 .pick26 [data-scale6][aria-pressed=true]{background:#00766b;border-color:#00766b;color:#fff}
+@media screen and (max-width:810px),(orientation:portrait){#page.integrated6 #viz6 svg{max-height:none}#page.integrated6>.copy,#page.integrated6 #dl85.part6panel{flex:none;overflow:visible}}
 #page.integrated6.focus>.copy{display:none}
 @media(max-width:810px),(orientation:portrait){#page.integrated6 #dl85.part6panel{max-height:none;padding:.8rem}#page.integrated6 #bioLab .bioHeading button{font-size:14px}#page.integrated6 .bioActions{margin:0}}#compareDL85{width:min(1000px,95vw);max-height:92dvh;padding:1.2rem;overflow:auto}#compareDL85 .top85,#compareDL85 .nav85{display:flex;justify-content:space-between;align-items:center}#compareDL85 button{padding:.6rem;background:#006f65;color:white;border-radius:.6rem}`;document.head.append(css);
 let i=0,done={},back='',last=1;
 try{let d=JSON.parse(profile26.store.getItem('dl85'))||{};done=d.done||{};last=d.last||1}catch{}
-function progress85(){let n=Object.keys(done).filter(k=>+k>0&&+k<10&&done[k]).length;let m=document.getElementById('dlMeter');if(m)m.style.width=n*100/9+'%';return n}
-function save(){try{profile26.store.setItem('dl85',JSON.stringify({last:i+1,done}))}catch{}last=i+1;progress85()}
+const slot6=l=>l>1&&l<6?5:l;
+function progress85(){let n=Object.keys(done).filter(k=>+k>4&&+k<13&&done[k]).length;let m=document.getElementById('dlMeter');if(m)m.style.width=n*100/8+'%';return n}
+function save(at=i+1){try{profile26.store.setItem('dl85',JSON.stringify({last:at,done}))}catch{}last=at;progress85()}
 function draw(){
-const out=page.querySelector('#viz26'),sig=x=>1/(1+Math.exp(-x)),fmt=(x,d=3)=>Number(x.toFixed(d)),card=(a,b)=>`<div class="read26"><small>${a}</small><strong>${b}</strong></div>`,svg=x=>`<svg viewBox="0 0 500 245" style="background:#102e38" role="img" aria-label="${lessons[i][0]}">${x}</svg>`,line=(x,y,a,b,c='#689399')=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="1.6"/>`,label=(x,y,t,c='#fff',f=16)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${f}">${t}</text>`,dot=(x,y,r,c='#68e0c8')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,colors=['#60ebcd','#ffab78','#adbaff'],curve=(fn,c,min,max,low,high)=>{
+const out=page.querySelector('#viz26'),sig=x=>1/(1+Math.exp(-x)),fmt=(x,d=3)=>Number(x.toFixed(d)),card=(a,b)=>`<div class="read26"><small>${a}</small><strong>${b}</strong></div>`,svg=x=>`<svg viewBox="0 0 500 245" style="background:#fff" role="img" aria-label="${lessons[i][0]}">${x}</svg>`,line=(x,y,a,b,c='#8fa9a5')=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="1.6"/>`,label=(x,y,t,c='#132f38',f=16)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${f}">${t}</text>`,dot=(x,y,r,c='#00796f')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,colors=['#00796f','#c9522f','#5a67b8'],curve=(fn,c,min,max,low,high)=>{
 let X=x=>38+426*(x-min)/(max-min),Y=y=>206-171*(y-low)/(high-low);
 return `<polyline fill="none" stroke="${c}" stroke-width="3" points="${Array.from({length:161},(_,k)=>{let x=min+(max-min)*k/160;return X(x)+','+Y(fn(x))}).join(' ')}"/>`};
 let h='',x=value;
 if(i===0){
 let g=line(146,186,354,186)+line(146,186,146,42),n=0;
-for(let a of [0,1])for(let b of [0,1]){let u=146+a*208,v=186-b*144,y=a^b,ok=Number(a+b>=x)===y;n+=+ok;g+=dot(u,v,17,colors[y])+label(u,v+6,y,'#102e38')+label(u+(a?56:-56),v+5,`(${a}, ${b})`)}
-let p=Math.max(0,x-1),q=Math.min(1,x);g+=line(146+208*p,186-144*q,146+208*q,186-144*p,'#fff')+label(250,227,'Predict 1 when x₁ + x₂ ≥ '+x);
+for(let a of [0,1])for(let b of [0,1]){let u=146+a*208,v=186-b*144,y=a^b,ok=Number(a+b>=x)===y;n+=+ok;g+=dot(u,v,17,colors[y])+label(u,v+6,y,'#fff')+label(u+(a?56:-56),v+5,`(${a}, ${b})`)}
+let p=Math.max(0,x-1),q=Math.min(1,x);g+=line(146+208*p,186-144*q,146+208*q,186-144*p,'#132f38')+label(250,227,'Predict 1 when x₁ + x₂ ≥ '+x);
 h=svg(g)+card('Correct predictions',n+' / 4')
 }else if(i===1||i===6){
 let dims=i===6?[784,128,64,10]:x===1?[2,2,1]:[2,3,2,1],g='',sum=0,prev=[];
 dims.forEach((n,j)=>{let X=54+j*392/(dims.length-1),m=Math.min(6,n),ys=Array.from({length:m},(_,k)=>115+(k-(m-1)/2)*Math.min(52,144/Math.max(m-1,1)));
 if(j)sum+=(dims[j-1]+1)*n;
-for(let y of ys)for(let [a,b] of prev)g+=line(a,b,X,y,j===x||i===1?'#598590':'#30525f');
+for(let y of ys)for(let [a,b] of prev)g+=line(a,b,X,y,j===x||i===1?'#8fa9a5':'#d3dfdc');
 prev=ys.map(y=>[X,y]);g+=label(X,24,n)+label(X,225,j===0?'Input':j===dims.length-1?'Output':'Hidden '+j);for(let y of ys)g+=dot(X,y,10,colors[j===0?0:j===dims.length-1?1:2])});
 h=svg(g)+card('Trainable parameters',sum.toLocaleString('en-US'));
 if(i===6)h+=card('Selected dense layer · nodes shown schematically',`(${dims[x-1]} + 1) × ${dims[x]} = ${(dims[x-1]+1)*dims[x]}`)
@@ -8751,15 +8768,15 @@ if(i===6)h+=card('Selected dense layer · nodes shown schematically',`(${dims[x-
 let a=[.09,.07,-.25],g='',v=0;[...a,x].forEach((d,k)=>{let y=38+k*48;g+=label(75,y+5,['0.3 × 0.3','0.7 × 0.1','−0.5 × 0.5','Bias'][k])+line(235+v*390,y,235+(v+d)*390,y,colors[d<0?1:0])+dot(235+(v+d)*390,y,6,colors[d<0?1:0]);v+=d;g+=label(431,y+5,fmt(v))});h=svg(g+label(250,230,'Running total after each addition'))+card('Score','−0.09 + ('+x+') = '+fmt(v))
 }else if(i===3||i===4){
 let [w,v]=i===3?[.5,.8]:[[.1,.1],[.5,.8],[2,3]][x],z=2*w+3*v+1,y=sig(z),step=i===3?x:4;
-let g='';for(let k of [0,1]){let a=70+96*k;g+=dot(44,a,22)+label(44,a+6,k+2,'#122e36',19);
-if(step>=2)g+=line(66,a,151,a)+label(110,a-12,'× '+[w,v][k])+dot(178,a,25,colors[2])+label(178,a+6,fmt((k+2)*[w,v][k]),'#102e38');
+let g='';for(let k of [0,1]){let a=70+96*k;g+=dot(44,a,22)+label(44,a+6,k+2,'#fff',19);
+if(step>=2)g+=line(66,a,151,a)+label(110,a-12,'× '+[w,v][k])+dot(178,a,25,colors[2])+label(178,a+6,fmt((k+2)*[w,v][k]),'#fff');
 if(step>=3)g+=line(203,a,275,118)}
-if(step>=3)g+=dot(305,118,34,colors[1])+label(305,124,fmt(z),'#102e38',19)+label(305,55,'+ 1 bias');
-if(step===4)g+=line(339,118,396,118)+label(368,104,'σ')+dot(439,118,42)+label(439,124,fmt(y,3),'#102e38',18);
+if(step>=3)g+=dot(305,118,34,colors[1])+label(305,124,fmt(z),'#fff',19)+label(305,55,'+ 1 bias');
+if(step===4)g+=line(339,118,396,118)+label(368,104,'σ')+dot(439,118,42)+label(439,124,fmt(y,3),'#fff',18);
 h=svg(g+label(250,225,['','Inputs','Multiply each input','Add products and bias','Apply sigmoid'][step]))+card('Calculation',step===1?'x = [2, 3]':step===2?'2 × 0.5 = 1  ·  3 × 0.8 = 2.4':`z = ${fmt(2*w)} + ${fmt(3*v)} + 1 = ${fmt(z)}`)+(step===4?card('Sigmoid',`1 / (1 + exp(−${fmt(z)})) = ${y.toFixed(6)}`):'')
 }else if(i===5||i===8){
 let loss=i===8,b=loss?4:6,lo=loss?0:-1.2,hi=loss?16:6,F=loss?[t=>t*t,Math.abs,t=>Math.abs(t)<=1?t*t/2:Math.abs(t)-.5]:[t=>Math.max(0,t),Math.tanh,sig],names=loss?['Squared','Absolute','Huber']:['ReLU','tanh','Sigmoid'],X=250+213*x/b,Y=t=>206-171*(t-lo)/(hi-lo);
-let g=line(38,Y(0),464,Y(0))+line(250,35,250,206)+line(X,35,X,206,'#ddd')+label(38,230,-b)+label(464,230,b)+label(250,230,loss?'Error':'Score z');
+let g=line(38,Y(0),464,Y(0))+line(250,35,250,206)+line(X,35,X,206,'#49626b')+label(38,230,-b)+label(464,230,b)+label(250,230,loss?'Error':'Score z');
 F.forEach((fn,k)=>{g+=curve(t=>Math.min(hi,fn(t)),colors[k],-b,b,lo,hi)+label(84+166*k,21,names[k],colors[k]);if(fn(x)<=hi)g+=dot(X,Y(fn(x)),5,colors[k])});
 h=svg(g)+card(loss?'Loss per observation':'Outputs',F.map((fn,k)=>names[k]+' '+fmt(fn(x))).join(' · '))
 }else if(i===7){
@@ -8776,15 +8793,251 @@ function leave(){dialog.close();show(1)}
 function before86(){
  if(!dialog.open){deckClose();back=location.hash.startsWith('#deep-learning')?'#course':location.hash;dialog.showModal()}
  history.replaceState(null,'','#deep-learning-compare');
- dialog.innerHTML='<div class="top85"><strong>Part 6 · Before neural networks</strong><button id="exit85">← Course</button></div><div class="body85" tabindex="-1">'+compare86()+'</div><div class="nav85"><button id="begin86" class="next85">Start neural networks →</button>'+(last>1?'<button id="resume86">Resume lesson '+last+' →</button>':'')+'</div>';
- dialog.querySelector('#exit85').onclick=leave;dialog.querySelector('#begin86').onclick=()=>{dialog.close();show(1)};let resume=dialog.querySelector('#resume86');if(resume)resume.onclick=()=>{dialog.close();show(last)};dialog.querySelector('.body85').focus({preventScroll:true});
+ dialog.innerHTML='<div class="top85"><strong>Part 6 · Before neural networks</strong><button id="exit85">← Course</button></div><div class="body85" tabindex="-1">'+compare86()+'</div><div class="nav85"><button id="begin86" class="next85">Start neural networks →</button>'+(last>1?'<button id="resume86">Resume lesson '+(106+slot6(last))+' →</button>':'')+'</div>';
+ dialog.querySelector('#exit85').onclick=leave;dialog.querySelector('#begin86').onclick=()=>{dialog.close();show(1)};let resume=dialog.querySelector('#resume86');if(resume)resume.onclick=()=>{dialog.close();show(slot6(last))};dialog.querySelector('.body85').focus({preventScroll:true});
+}
+// ---- Part 6 opening: three animated lessons, with the remarks on the left
+const INTRO6=[
+{title:'ML, deep learning and LLMs',panel:'Three nested approaches',
+ lead:'Each approach is a special case of the one before. Compare who finds the useful patterns and what the model learns to predict.',
+ stages:[
+ ['Big picture',7,'One inside the other','LLMs belong to deep learning, deep learning belongs to machine learning, and machine learning belongs to AI. The reverse is false: a crack detector is not an LLM.','LLM ⊂ DL ⊂ ML ⊂ AI'],
+ ['ML',11,'A person chooses the features','Ear pointiness and snout length were chosen by hand. The algorithm only adjusts the line until it separates the two classes.','p(cat) = σ(w₁x₁ + w₂x₂ + b)'],
+ ['Deep learning',13,'The network learns the features','It starts from raw pixels. After each guess, the error travels backward and corrects the weights. Real layers divide the work less neatly than “edges, shapes, parts”.','Guess → error → correction → repeat'],
+ ['LLM',13,'Predict the next token, then repeat','Thicker arcs mean more attention. The model scores every possible next token, adds one and starts again. The percentages are illustrative.','P(next token | previous tokens)']],
+ q:'Who chose ear pointiness and snout length in the ML example?',options:['A person','The algorithm','The LLM'],answer:0,feedback:'In classic machine learning a person usually designs the features. A deep network learns its own.',
+ note:'The ML scene trains a real logistic regression on 20 made-up animals. The other two scenes are illustrations.'},
+{title:'Data, compute and training',panel:'What does training cost?',
+ lead:'Compare one real-scale example of each approach. Every step up needs hundreds to billions of times more.',
+ stages:[
+ ['Data',6,'Training data','A small table can be enough for ML. Deep learning often needs many labelled examples. An LLM reads raw text, where the next token is already the label.','10⁴ rows → 10⁶ images → 10¹³ tokens'],
+ ['Parameters',6,'Values learned in training','Twenty features and one intercept give 21 parameters. More parameters can capture more, but with too little data they tend to memorize.','21 → 25.6 million → 405 billion'],
+ ['Compute',6,'Parameters and data multiply','For a dense Transformer, training takes about 6 operations per parameter and per token.','6 × 405·10⁹ × 15.6·10¹² ≈ 3.8·10²⁵'],
+ ['One laptop',6,'The same training at home','Assume 10¹¹ operations per second. This is why LLMs are trained on thousands of GPUs, and why we usually start from a pretrained model.','Time = operations ÷ 10¹¹ per second']],
+ q:'A Transformer gets 10 times more parameters and 10 times more tokens. Its training compute grows about…',options:['10 times','20 times','100 times'],answer:2,feedback:'The two factors multiply: 10 × 10 = 100.',
+ note:'Examples: logistic regression on 10,000 rows and 20 features; ResNet-50 on ImageNet, 90 epochs; Llama 3.1 405B, figures published by Meta (2024). The other compute values and the laptop times are orders of magnitude.'},
+{title:'Types of neural networks',panel:'Match the network to the data',
+ lead:'The shape of your data suggests which network to try first.',
+ stages:[
+ ['MLP',8,'Tables of numbers','Every input connects to every unit. A good first network when the order of the columns has no meaning. On tables, also compare it with boosted trees.','Columns → dense layers → prediction'],
+ ['CNN',12,'Images','The same small filter looks for a pattern everywhere. It needs few weights and can find a crack wherever it is.','Image → filters → pooling → class'],
+ ['LSTM',12,'Time series and sensor signals','It reads values in order and carries a memory. Three gates choose what to forget, store and use.','Past values + memory → next value'],
+ ['Transformer',10.8,'Text and long sequences','Attention links distant words directly. Here, “it” looks mostly at “motor”. LLMs use this architecture.','Attention → context → next token'],
+ ['Autoencoder',11,'Anomalies and noise','Train it to rebuild normal data only. An unusual input is rebuilt badly, so its error rises.','Error = |input − rebuilt|'],
+ ['GNN',9.5,'Networks of connected objects','Nodes exchange messages along links. Each extra layer lets information travel one link further.','Node + neighbours → new node'],
+ ['Choose',9,'Start here, then compare','These are first choices, not rules. Test a simple baseline too, and keep what works best on validation data.','Data → network → validation']],
+ q:'You have photos of metal parts and want to find cracks. Which network do you try first?',options:['MLP','CNN','LSTM'],answer:1,feedback:'A CNN looks for the same local pattern everywhere in the image.',
+ note:'The CNN scene computes a real 3 × 3 convolution. The other values are illustrative. Transformers are also used for images and time series.'}
+];
+const titles6=[lessons[0][0],INTRO6[0].title,INTRO6[1].title,title42(107),INTRO6[2].title,...lessons.slice(5).map(x=>x[0])];
+function scenes6(g){
+ const NS='http://www.w3.org/2000/svg',ink='#132f38',mute='#49626b',P={gray:['#e9efed','#9fb6b2'],teal:['#cfeae3','#00796f'],purple:['#dfe2f6','#5a67b8'],coral:['#fbdccf','#df603e'],amber:['#fdebc8','#c98512']};
+ const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),ease=v=>{v=cl(v);return v*v*(3-2*v)},set=(e,k,v)=>e.setAttribute(k,v);
+ const el=(tag,at,t,to=g)=>{const e=document.createElementNS(NS,tag);for(const k in at)set(e,k,at[k]);if(t!=null)e.textContent=t;to.append(e);return e};
+ const paint=(e,c)=>{set(e,'fill',P[c][0]);set(e,'stroke',P[c][1])};
+ const shape=(tag,c,at)=>{const e=el(tag,at);paint(e,c);return e};
+ const text=(x,y,t,big,a='middle')=>el('text',{x,y,'text-anchor':a,'dominant-baseline':'central','font-size':big?16:14.5,'font-weight':big?650:500,fill:big?ink:mute},t);
+ const big=()=>{
+  const R=[['gray',310,155,'Artificial intelligence','Machines doing smart tasks'],['teal',255,120,'Machine learning','Learns patterns from data'],['purple',200,85,'Deep learning','Many-layered neural networks'],['coral',135,46,'LLM','Predicts the next token']];
+  const it=R.map((r,k)=>{const cy=335-r[2],y=k===3?cy-10:335-2*r[2]+19;return [shape('ellipse',r[0],{cx:340,cy,rx:r[1],ry:r[2],'stroke-width':1.5}),text(340,y,r[3],1),text(340,y+20,r[4])]});
+  return t=>it.forEach((a,k)=>a.forEach((e,j)=>set(e,'opacity',ease((t-.2-k*1.2-(j?.3:0))/.7))))
+ };
+ const ml=()=>{
+  const cats=[[.62,.2],[.7,.35],[.8,.15],[.85,.4],[.58,.32],[.75,.24],[.9,.28],[.68,.12],[.82,.5],[.6,.42]],dogs=[[.15,.6],[.25,.8],[.35,.62],[.42,.85],[.2,.72],[.46,.66],[.3,.52],[.12,.86],[.38,.74],[.5,.78]];
+  const D=[...cats.map(p=>[p[0]-.5,p[1]-.5,1]),...dogs.map(p=>[p[0]-.5,p[1]-.5,0])],H=[];
+  for(let s=0,a=1.5,b=1.5,c=.1;s<=160;s++){H.push([a,b,c]);let ga=0,gb=0,gc=0;for(const [x,y,k] of D){const d=1/(1+Math.exp(-(a*x+b*y+c)))-k;ga+=d*x;gb+=d*y;gc+=d}a-=ga/20;b-=gb/20;c-=gc/20}
+  const X=v=>40+(v+.5)*330,Y=v=>285-(v+.5)*240;
+  text(40,24,'Snout length ↑',0,'start');text(370,306,'Ear pointiness →',0,'end');
+  el('rect',{x:40,y:45,width:330,height:240,rx:6,fill:'#f7faf9',stroke:'#cad7d4'});
+  const cp=el('clipPath',{id:'clip6'});el('rect',{x:40,y:45,width:330,height:240},null,cp);
+  const pts=D.map(([x,y,k])=>k?shape('circle','purple',{cx:X(x),cy:Y(y),r:8,'stroke-width':2}):shape('rect','teal',{x:X(x)-7,y:Y(y)-7,width:14,height:14,'stroke-width':2}));
+  const line=el('line',{stroke:'#df603e','stroke-width':3.5,'clip-path':'url(#clip6)'}),nw=shape('circle','amber',{cx:X(.12),r:11,'stroke-width':3});
+  shape('circle','purple',{cx:418,cy:62,r:8,'stroke-width':2});text(434,62,'Cat',0,'start');shape('rect','teal',{x:479,y:55,width:14,height:14,'stroke-width':2});text(501,62,'Dog',0,'start');el('line',{x1:550,x2:572,y1:62,y2:62,stroke:'#df603e','stroke-width':3.5});text(580,62,'Boundary',0,'start');
+  text(410,120,'Training step',0,'start');const a=text(645,120,'',1,'end');text(410,152,'Classified correctly',0,'start');const b=text(645,152,'',1,'end');
+  const nb=[shape('rect','amber',{x:410,y:195,width:235,height:64,rx:8,'stroke-width':1.5}),text(527,216,'New animal arrives',1),text(527,239,'')];
+  return t=>{const s=Math.round(cl((t-1)/5.5)*160),[p,q,c]=H[s],n=Math.hypot(p,q)||1,dx=-q/n,dy=p/n,ox=-c*p/(n*n),oy=-c*q/(n*n);
+   set(line,'x1',X(ox-2*dx));set(line,'y1',Y(oy-2*dy));set(line,'x2',X(ox+2*dx));set(line,'y2',Y(oy+2*dy));
+   let ok=0;D.forEach(([x,y,k],j)=>{const r=(p*x+q*y+c>0)===!!k;ok+=r;set(pts[j],'opacity',r?1:.3)});a.textContent=s;b.textContent=ok+' / 20';
+   const d=ease((t-7.2)/.9);set(nw,'opacity',d);set(nw,'cy',57+(Y(-.17)-57)*d);nb.forEach(e=>set(e,'opacity',ease((t-7)/.5)));
+   nb[2].textContent=t<8.4?'Which side of the line?':(p*.12-q*.17+c>0)?'Prediction: cat':'Prediction: dog'}
+ };
+ const dl=()=>{
+  const art=['10000001','11000011','11111111','10111101','11111111','11100111','11011011','01111110'],px=[],E=[],N=[];
+  const st=text(340,18,'',1);
+  art.forEach((r,y)=>[...r].forEach((v,x)=>px.push([shape('rect',v==='1'?'purple':'gray',{x:30+x*16,y:102+y*16,width:15,height:15,'stroke-width':1}),x])));
+  const L=[[158,[116,146,166,186,216]],[245,[76,121,166,211,256]],[345,[76,121,166,211,256]],[445,[98,143,189,234]],[540,[126,206]]];
+  for(let l=0;l<4;l++)L[l][1].forEach((y1,a)=>L[l+1][1].forEach((y2,b)=>E.push([el('line',{x1:L[l][0]+(l?14:4),y1,x2:L[l+1][0]-14,y2}),l,((a*7+b*5+l*3)%10)/10])));
+  for(let l=1;l<5;l++)L[l][1].forEach((y,k)=>N.push([shape('circle',l===4?(k?'teal':'purple'):'gray',{cx:L[l][0],cy:y,r:13,'stroke-width':1.8}),l]));
+  const pc=text(562,126,'',1,'start'),pd=text(562,206,'',1,'start');
+  [['Raw pixels',94],['Edges',245],['Shapes',345],['Parts',445],['Answer',540]].forEach(a=>text(a[1],308,a[0]));
+  const G=[48,71,88,96];
+  return t=>{const k=Math.min(3,Math.floor(t/3)),u=t-k*3,fw=u<1.7,f=fw?u/1.7*4.4:k<3?4.2-(u-1.7)/1.2*4.6:9;
+   st.textContent=fw?'Forward · make a guess':k<3?'Backward · correct the weights':'Trained';
+   E.forEach(([e,l,w])=>{const h=Math.max(0,1-Math.abs(f-l-.5)*1.3);set(e,'stroke',h>.15?(fw?'#c98512':'#df603e'):'#8fa9a5');set(e,'opacity',cl(.22+h*.75*(.35+w)));set(e,'stroke-width',.6+w*(k+1)*.75)});
+   N.forEach(([e,l])=>{const h=Math.max(0,1-Math.abs(f-l)*1.2);set(e,'r',13+h*3);if(l<4)paint(e,h>.25?(fw?'amber':'coral'):'gray')});
+   px.forEach(([e,x])=>set(e,'opacity',k?1:ease((u*8-x*.5)/1.5)));
+   const v=u>1.5?G[k]:k?G[k-1]:null;pc.textContent=v==null?'Cat ?':'Cat '+v+'%';pd.textContent=v==null?'Dog ?':'Dog '+(100-v)+'%'}
+ };
+ const llm=()=>{
+  const W=['The','cat','sat','on','the','mat','and','fell','asleep'],C=[[['mat',62],['sofa',21],['floor',13],['moon',1]],[['and',48],['while',19],['all',9],['blue',1]],[['fell',37],['purred',28],['slept',17],['drove',1]],[['asleep',81],['over',9],['down',5],['green',1]]];
+  const A=[[.1,.6,1,.9,.3],[.1,.5,.8,.2,.1,.7],[.1,1,.7,.1,.1,.3,.6],[.1,.9,.5,.1,.1,.4,.3,1]],X=k=>50+k*72.5;
+  const arcs=W.slice(0,8).map(()=>el('path',{fill:'none',stroke:'#c98512','stroke-linecap':'round'}));
+  const B=W.map((w,k)=>[shape('rect','gray',{x:X(k)-33,y:150,width:66,height:36,rx:7,'stroke-width':1.5}),text(X(k),168,w,1)]);
+  const R=[0,1,2,3].map(k=>{const y=222+k*29;return [text(205,y,'',1,'end'),shape('rect','gray',{x:218,y:y-9,width:2,height:18,rx:3,'stroke-width':1.2}),text(0,y,'',0,'start')]});
+  return t=>{const k=Math.min(3,Math.floor(t/3)),u=t-k*3,n=5+k,done=u>2.3;
+   B.forEach(([r,x],j)=>{const o=j<=n?1:0;set(r,'opacity',o);set(x,'opacity',o);paint(r,j===n?'coral':j>4?'purple':'gray');x.textContent=j===n&&!done?'?':W[j]});
+   arcs.forEach((a,j)=>{if(j>=n){set(a,'opacity',0);return}const x1=X(n),x2=X(j),h=Math.min(64,(x1-x2)*.16+10),w=A[k][j];set(a,'d',`M${x1} 145Q${(x1+x2)/2} ${145-2*h} ${x2} 145`);set(a,'stroke-width',1+w*4.5);set(a,'opacity',(.2+.8*w)*ease((u-(n-j)*.08)/.5)*(1-.6*ease((u-2.4)/.4)))});
+   R.forEach(([a,r,p],j)=>{const [w,v]=C[k][j],z=ease((u-1.1)/.8);a.textContent=w;p.textContent=Math.round(v*z)+'%';set(r,'width',Math.max(3,v*3.8*z));set(p,'x',228+v*3.8*z);paint(r,done&&!j?'coral':'gray');[a,r,p].forEach(e=>set(e,'opacity',ease((u-.9)/.3)))})}
+ };
+ const M=[['Training data',[[1e4,'10 thousand rows'],[1.28e6,'1.28 million images'],[1.56e13,'15.6 trillion tokens']]],['Parameters',[[21,'21'],[2.56e7,'25.6 million'],[4.05e11,'405 billion']]],['Training compute',[[1e8,'~10⁸ operations'],[3e18,'~3 × 10¹⁸ operations'],[3.8e25,'3.8 × 10²⁵ operations']]],['The same training on one laptop',[[1e-3,'About a millisecond'],[3e7,'About 1 year'],[3.8e14,'About 12 million years']]]];
+ const cost=stage=>()=>{
+  const G=M.map(([title,rows],m)=>{const y=12+m*85,head=text(20,y,title,1,'start'),lo=m===3?1e-4:1,mx=rows[2][0];
+   return {head,rows:rows.map(([v,l],j)=>{const Y=y+22+j*19;el('rect',{x:125,y:Y-6,width:350,height:12,rx:3,fill:'#eef3f1'});return {log:Math.log(v/lo)/Math.log(mx/lo),lin:v/mx,name:text(20,Y,['ML','Deep learning','LLM'][j],0,'start'),bar:el('rect',{x:125,y:Y-6,width:0,height:12,rx:3,fill:['#00796f','#5a67b8','#df603e'][j]}),val:text(487,Y,l,0,'start')}})}});
+  return (t,scale)=>G.forEach((o,m)=>{set(o.head,'fill',m===stage?'#00796f':ink);o.rows.forEach((r,j)=>{const z=m<stage?1:m>stage?0:ease((t-.3-j*.9)/.9);set(r.bar,'width',350*r[scale]*z);set(r.bar,'opacity',m===stage?1:.55);set(r.val,'opacity',m<=stage?z:0)})})
+ };
+ // ---- Types of neural networks (lesson 111)
+ const link=(x1,y1,x2,y2,c='#8fa9a5',w=1.2)=>el('line',{x1,y1,x2,y2,stroke:c,'stroke-width':w});
+ const arrow=(x1,x2,y)=>[link(x1,y,x2-5,y,'#49626b',2),el('path',{d:`M${x2-8} ${y-5}L${x2} ${y}L${x2-8} ${y+5}Z`,fill:'#49626b'})];
+ const mlp=()=>{
+  text(340,16,'A table of measurements → one prediction',1);
+  const F=[['Temperature','78 °C'],['Vibration','4.2 mm/s'],['Load','91 %'],['Age','6 years']],Y=[90,145,200,255];
+  F.forEach(([a,b],k)=>{el('rect',{x:20,y:Y[k]-20,width:190,height:40,rx:6,fill:k%2?'#fff':'#f1f6f4',stroke:'#cad7d4'});text(32,Y[k],a,0,'start');text(198,Y[k],b,1,'end')});
+  const L=[[250,Y],[350,[68,120,172,224,276]],[450,[94,146,198,250]],[545,[172]]],E=[],N=[];
+  for(let l=0;l<3;l++)L[l][1].forEach((y1,a)=>L[l+1][1].forEach((y2,b)=>E.push([link(L[l][0],y1,L[l+1][0],y2),l,((a*7+b*5+l*3)%10)/10])));
+  L.forEach(([x,ys],l)=>ys.forEach(y=>N.push([shape('circle',l?'gray':'teal',{cx:x,cy:y,r:13,'stroke-width':1.8}),l])));
+  const out=[text(615,150,'Failure risk'),text(615,176,'',1)];
+  text(115,312,'Features');text(400,312,'Dense layers: every link has a weight');
+  return t=>{const f=t<6.5?(t%3.2)/3.2*4.2-.4:9;
+   E.forEach(([e,l,w])=>{const h=Math.max(0,1-Math.abs(f-l-.5)*1.4);set(e,'stroke',h>.15?'#c98512':'#8fa9a5');set(e,'stroke-width',.7+w*1.6+h*1.2);set(e,'opacity',.35+h*.6)});
+   N.forEach(([e,l])=>paint(e,Math.abs(f-l)<.45?'amber':l===3&&t>2.6?'coral':l?'gray':'teal'));
+   out[1].textContent=t>2.6?'82 %':'?'}
+ };
+ const cnn=()=>{
+  text(340,16,'One small filter scans the whole image',1);
+  const col=[4,4,5,5,4,4,3,4,5,5],I=col.map((c,y)=>[...Array(10)].map((_,x)=>x===c?1:0)),K=[[-1,2,-1],[-1,2,-1],[-1,2,-1]];
+  const C=[...Array(8)].map((_,y)=>[...Array(8)].map((_,x)=>{let s=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++)s+=I[y+a][x+b]*K[a][b];return Math.max(0,s)}));
+  const P=[...Array(4)].map((_,y)=>[...Array(4)].map((_,x)=>Math.max(C[2*y][2*x],C[2*y][2*x+1],C[2*y+1][2*x],C[2*y+1][2*x+1])));
+  const cell=(x,y,s,fill)=>el('rect',{x,y,width:s-1,height:s-1,fill});
+  I.forEach((r,y)=>r.forEach((v,x)=>cell(20+x*19,70+y*19,19,v?'#33474f':'#dfe6e4')));
+  const mix=v=>{v/=6;return `rgb(${Math.round(232-v*232)},${Math.round(240-v*119)},${Math.round(238-v*127)})`};
+  const M=C.map((r,y)=>r.map((v,x)=>[cell(272+x*19,89+y*19,19,mix(v))])),Q=P.map((r,y)=>r.map((v,x)=>cell(472+x*24,117+y*24,24,mix(v))));
+  const win=el('rect',{width:57,height:57,fill:'#fdebc8','fill-opacity':.35,stroke:'#c98512','stroke-width':3,rx:3}),dot=el('rect',{width:19,height:19,fill:'none',stroke:'#c98512','stroke-width':3});
+  arrow(222,262,165);arrow(434,464,165);arrow(578,602,165);
+  [['Image',115],['Feature map',348],['Pooling',519]].forEach(a=>text(a[1],290,a[0]));
+  const ans=[shape('rect','coral',{x:606,y:143,width:70,height:44,rx:8,'stroke-width':1.5}),text(641,165,'Crack',1)];
+  text(340,325,'Dark green = the filter found a vertical line here');
+  return t=>{const n=Math.min(63,Math.floor(cl((t-.4)/6.4)*64)),y=n>>3,x=n&7,s=t<7.1?1:0;
+   set(win,'x',20+x*19-.5);set(win,'y',70+y*19-.5);set(dot,'x',271+x*19);set(dot,'y',88+y*19);set(win,'opacity',s);set(dot,'opacity',s);
+   M.forEach((r,b)=>r.forEach(([e],a)=>set(e,'opacity',b*8+a<=n?1:.12)));
+   Q.forEach((r,b)=>r.forEach((e,a)=>set(e,'opacity',Math.max(.12,ease((t-7.2-(b*4+a)*.08)/.3)))));
+   ans.forEach(e=>set(e,'opacity',ease((t-9)/.5)))}
+ };
+ const lstm=()=>{
+  text(340,16,'Read the past in order, then forecast the next value',1);
+  const V=[.35,.55,.78,.6,.38,.57,.8,.62],X=k=>62+k*79,Y=v=>165-v*125;
+  link(30,165,660,165,'#cad7d4');
+  const seg=V.slice(1).map((v,k)=>el('line',{x1:X(k),y1:Y(V[k]),x2:X(k+1),y2:Y(v),stroke:k===6?'#df603e':'#00796f','stroke-width':3,'stroke-dasharray':k===6?'6 5':'none'}));
+  const down=V.slice(0,7).map((v,k)=>el('line',{x1:X(k),y1:Y(v)+9,x2:X(k),y2:200,stroke:'#9fb6b2','stroke-dasharray':'3 4'}));
+  const mem=V.slice(0,7).map((v,k)=>link(X(k)+29,222,X(k+1)-(k===6?16:29),222,'#5a67b8',4));
+  const pts=V.map((v,k)=>shape('circle',k===7?'coral':'teal',{cx:X(k),cy:Y(v),r:7,'stroke-width':2.5}));
+  const box=V.slice(0,7).map((v,k)=>[shape('rect','gray',{x:X(k)-29,y:200,width:58,height:44,rx:8,'stroke-width':1.6}),text(X(k),222,'LSTM',1)]);
+  box.forEach(b=>set(b[1],'font-size',14.5));
+  const up=[el('line',{x1:X(7),y1:210,x2:X(7),y2:Y(V[7])+11,stroke:'#df603e','stroke-width':2.5,'stroke-dasharray':'6 5'}),text(X(7),232,'Forecast',1)];
+  text(300,264,'Purple line = memory passed from step to step');
+  const G=[['Forget','drop old information'],['Input','store new information'],['Output','use what matters now']].map(([a,b],k)=>[shape('rect','gray',{x:35+k*208,y:284,width:194,height:52,rx:8,'stroke-width':1.5}),text(132+k*208,300,a+' gate',1),text(132+k*208,320,b)]);
+  return t=>{const k=Math.floor((t-.3)/1.2),u=(t-.3)/1.2-k;
+   pts.forEach((e,j)=>set(e,'opacity',j<7?(j<=k?1:.25):ease((t-9.2)/.5)));seg.forEach((e,j)=>set(e,'opacity',j<6?(j<k?1:.12):ease((t-9.2)/.5)));
+   down.forEach((e,j)=>set(e,'opacity',j===k?1:.25));box.forEach(([r],j)=>paint(r,j===k?'amber':j<k?'purple':'gray'));
+   mem.forEach((e,j)=>set(e,'opacity',j<k||(j===k&&u>.8)?1:.12));up.forEach(e=>set(e,'opacity',ease((t-8.8)/.5)));
+   G.forEach(([r],j)=>paint(r,k>=0&&k<7&&Math.floor(u*3)===j?'amber':'gray'))}
+ };
+ const transformer=()=>{
+  text(340,16,'Every word can look at every other word at once',1);
+  const W=['The','motor','stopped','because','it','overheated'],A=[[2,[4,52,12,14,8,10]],[4,[5,68,8,5,8,6]],[5,[3,45,14,9,19,10]]],X=k=>65+k*110;
+  const arcs=W.map(()=>el('path',{fill:'none',stroke:'#c98512','stroke-linecap':'round'}));
+  const B=W.map((w,k)=>[shape('rect','gray',{x:X(k)-49,y:140,width:98,height:38,rx:7,'stroke-width':1.6}),text(X(k),159,w,1)]);
+  const bars=W.map((w,k)=>[el('rect',{x:X(k)-22,width:44,rx:3,fill:'#5a67b8'}),text(X(k),0,'')]);link(16,290,664,290,'#cad7d4');
+  const cap=text(340,322,'');
+  return t=>{const q=Math.min(2,Math.floor(t/3.6)),u=t-q*3.6,[n,w]=A[q],z=ease((u-.4)/.9);
+   B.forEach(([r],j)=>paint(r,j===n?'coral':w[j]>40&&u>1?'amber':'gray'));
+   arcs.forEach((a,j)=>{if(j===n){set(a,'opacity',0);return}const h=Math.min(100,Math.abs(j-n)*20+14),v=w[j]/100;set(a,'d',`M${X(n)} 136Q${(X(n)+X(j))/2} ${136-2*h} ${X(j)} 136`);set(a,'stroke-width',1+v*8);set(a,'opacity',(.25+.75*Math.min(1,v*1.5))*z)});
+   bars.forEach(([r,p],j)=>{const h=w[j]*1.1*z;set(r,'y',290-h);set(r,'height',h);set(p,'y',280-h);p.textContent=Math.round(w[j]*z)+' %'});
+   cap.textContent='How much “'+W[n]+'” looks at each word'}
+ };
+ const auto=()=>{
+  text(340,16,'Compress, rebuild, then compare',1);
+  const S=k=>Math.sin(k*.42)*26,bump=k=>58*Math.exp(-((k-19)**2)/3),R=[...Array(31).keys()];
+  const curve=(x,f)=>R.map(k=>(k?'L':'M')+(x+k*5)+' '+(140-f(k)).toFixed(1)).join('');
+  [[15,'Input'],[507,'Rebuilt']].forEach(([x,n])=>{el('rect',{x,y:55,width:158,height:150,rx:7,fill:'#f7faf9',stroke:'#cad7d4'});text(x+79,224,n)});
+  const p1=el('path',{fill:'none',stroke:'#00796f','stroke-width':3}),p2=el('path',{fill:'none',stroke:'#5a67b8','stroke-width':3,d:curve(511,k=>S(k)*.94)});
+  const L=[[205,[60,95,130,165,200]],[272,[90,130,170]],[340,[112,148]],[408,[90,130,170]],[475,[60,95,130,165,200]]],E=[],N=[];
+  for(let l=0;l<4;l++)L[l][1].forEach(a=>L[l+1][1].forEach(b=>E.push([link(L[l][0],a,L[l+1][0],b),l])));
+  L.forEach(([x,ys],l)=>ys.forEach(y=>N.push([shape('circle','gray',{cx:x,cy:y,r:10,'stroke-width':1.7}),l])));
+  text(238,224,'Encoder');text(340,224,'Code',1);text(442,224,'Decoder');
+  const D=f=>R.reduce((s,k)=>s+Math.abs(f(k)-S(k)*.94),0)/31,err=[D(S),D(k=>S(k)+bump(k))],W=v=>v*42;
+  text(150,276,'Rebuild error',0,'end');el('rect',{x:165,y:266,width:330,height:20,rx:4,fill:'#eef3f1'});const bar=el('rect',{x:165,y:266,height:20,rx:4});
+  const lim=165+W(3);el('line',{x1:lim,x2:lim,y1:258,y2:294,stroke:'#132f38','stroke-width':2.5});text(lim,309,'Alarm limit');const verdict=text(585,276,'',1);
+  return t=>{const q=t<5.5?0:1,u=t-q*5.5,f=u/2.2*5-.5;set(p1,'d',curve(19,q?k=>S(k)+bump(k):S));
+   E.forEach(([e,l])=>{const h=Math.max(0,1-Math.abs(f-l-.5)*1.3);set(e,'stroke',h>.15?'#c98512':'#8fa9a5');set(e,'opacity',.35+h*.6);set(e,'stroke-width',1+h*1.4)});
+   N.forEach(([e,l])=>paint(e,Math.abs(f-l)<.5?'amber':l===2?'purple':'gray'));
+   set(p2,'opacity',ease((u-2.2)/.5));set(bar,'width',Math.max(0,W(err[q])*ease((u-2.9)/.8)));set(bar,'fill',q?'#df603e':'#00796f');verdict.textContent=u<3.7?'':q?'Anomaly':'Normal';set(verdict,'fill',q?'#b94323':'#00796f')}
+ };
+ const gnn=()=>{
+  text(340,16,'Each node learns from its neighbours',1);
+  const N=[[75,95,0],[205,70,1],[185,195,1],[320,130,2],[310,270,2],[85,280,2],[425,205,3]],E=[[0,1],[0,2],[1,2],[1,3],[2,4],[2,5],[3,6],[4,6]];
+  E.forEach(([a,b])=>link(N[a][0],N[a][1],N[b][0],N[b][1],'#9fb6b2',3));
+  const M=E.filter(([a,b])=>N[b][2]===N[a][2]+1).map(([a,b])=>[shape('circle','coral',{r:7,'stroke-width':2}),N[a],N[b]]);
+  const C=N.map(([x,y],k)=>[shape('circle','gray',{cx:x,cy:y,r:22,'stroke-width':2}),text(x,y,'ABCDEFG'[k],1)]);
+  const R=['Node A has new information','Layer 1 · reaches B and C','Layer 2 · reaches D, E and F','Layer 3 · reaches G'].map((s,k)=>[shape('rect','gray',{x:468,y:62+k*62,width:204,height:46,rx:8,'stroke-width':1.5}),text(570,85+k*62,s)]);
+  R.forEach(r=>set(r[1],'font-size',14));
+  text(250,328,'Nodes: substations, atoms, people… Links: cables, bonds, contacts…');
+  const c=['coral','amber','purple','teal'];
+  return t=>{const f=(t-1.2)/2.2;C.forEach(([e],k)=>paint(e,f>=N[k][2]-(N[k][2]?.05:9)?c[N[k][2]]:'gray'));
+   M.forEach(([e,a,b])=>{const u=f-a[2],o=u>0&&u<1;set(e,'opacity',o?1:0);const z=ease(cl(u));set(e,'cx',a[0]+(b[0]-a[0])*z);set(e,'cy',a[1]+(b[1]-a[1])*z)});
+   R.forEach(([r,x],k)=>{const on=!k||f>=k-1;paint(r,on?c[k]:'gray');set(r,'opacity',on?1:.35);set(x,'opacity',on?1:.35)})}
+ };
+ const choose=()=>{
+  const T=[['Table of measurements','MLP','Failure risk, energy use','teal'],['Images','CNN','Crack detection, X-rays','amber'],['Time series','LSTM','Demand or sensor forecast','purple'],['Text','Transformer','Translation, assistants','coral'],['Mostly normal data','Autoencoder','Anomalies, noise removal','teal'],['Graphs','GNN','Power grids, molecules','purple']];
+  [['Your data',120],['Start with',335],['Example',555]].forEach(a=>text(a[1],20,a[0],1));
+  const R=T.map(([a,b,c,p],k)=>{const y=62+k*49;return [[shape('rect','gray',{x:15,y:y-19,width:210,height:38,rx:7,'stroke-width':1.2}),text(120,y,a)],[...arrow(230,262,y),shape('rect',p,{x:268,y:y-19,width:134,height:38,rx:7,'stroke-width':1.8}),text(335,y,b,1)],[...arrow(407,439,y),text(555,y,c)]]});
+  return t=>R.forEach((r,k)=>r.forEach((g,j)=>g.forEach(e=>set(e,'opacity',ease((t-.2-k*.95-j*.3)/.35)))))
+ };
+ return [[big,ml,dl,llm],[0,1,2,3].map(cost),[mlp,cnn,lstm,transformer,auto,gnn,choose]]
+}
+function paintIntro6(n){
+ const X=INTRO6[n-1],$$=q=>page.querySelector(q);
+ page.className='lesson guidedCourse newCourse integrated6 intro6'+(focus?' focus':'');
+ page.innerHTML=`<div class="copy"><div class="over">Part 6 · Deep learning <em>/</em> ${n===3?111:107+n}</div><h1>${X.title}</h1><p class="lead">${X.lead}</p>
+<div class="bioSteps" role="group" aria-label="Animation steps">${X.stages.map((s,k)=>`<button data-stage6="${k}">${k+1} · ${s[0]}</button>`).join('')}</div>
+<div class="remarks6">${X.stages.map(s=>`<div class="example27"><b>${s[2]}</b>${s[3]}<strong>${s[4]}</strong></div>`).join('')}</div>
+<div class="check"><div class="key">${icon('ask')} Question</div><p>${X.q}</p><div class="test85">${X.options.map((o,j)=>`<button data-opt="${j}">${o}</button>`).join('')}<div role="status"></div></div>
+<div class="flex"><button class="link answer6">Reveal answer ${icon('down')}</button><button class="terms" data-go="terms">Glossary</button></div><p class="answerText6" hidden>${X.options[X.answer]} · ${X.feedback}</p></div></div>
+<section id="dl85" class="panel28 part6panel"><div class="labhead"><h2>${X.panel}</h2><div class="flex"><button class="lablink run6"></button>${icButton('reset','reset','Restart the animation (R)')+icButton('focus','full','Enlarge visual (Z)')}</div></div>
+<div id="viz6"><svg viewBox="0 0 760 392" role="img" aria-label="${X.panel}. The remarks beside the animation describe each step."><g transform="scale(1.1176)"></g></svg></div>
+<div class="time6"><i></i></div>${n===2?'<div class="pick26"><button data-scale6="log">Log scale</button><button data-scale6="lin">Linear scale</button><span class="scaleNote6" aria-live="polite"></span></div>':''}<button id="reset26" hidden></button><p class="labnote26">${X.note}</p></section>`;
+ const root=$$('#viz6'),g=root.querySelector('g'),make=scenes6(g)[n-1],run=$$('.run6'),bar=$$('.time6 i');
+ let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,k=0,t=0,prev=0,raf,update,scale='log',held=false;
+ const paint=()=>{update(t,scale);bar.style.transform='scaleX('+Math.min(1,t/X.stages[k][1])+')'};
+ const stage=(j,at=0)=>{k=j;t=at;g.replaceChildren();update=make[j]();page.querySelectorAll('[data-stage6]').forEach((b,a)=>b.setAttribute('aria-pressed',String(a===j)));page.querySelectorAll('.remarks6>div').forEach((b,a)=>b.classList.toggle('on',a===j));paint()};
+ const tick=now=>{if(!root.isConnected||!playing)return;if(prev)t+=Math.min(now-prev,100)/1000;prev=now;if(t>=X.stages[k][1])stage(held?k:(k+1)%X.stages.length);else paint();raf=requestAnimationFrame(tick)};
+ const sync=()=>{cancelAnimationFrame(raf);prev=0;run.innerHTML=playing?'Ⅱ Pause':icon('play')+'Play';if(playing)raf=requestAnimationFrame(tick)};
+ const end=j=>X.stages[j][1]-.05;
+ page.querySelectorAll('[data-stage6]').forEach(b=>b.onclick=()=>{held=true;const j=+b.dataset.stage6;stage(j,playing?0:end(j));sync()});
+ run.onclick=()=>{playing=!playing;if(playing&&t>=end(k))t=0;sync()};
+ $$('#reset26').onclick=()=>{held=false;playing=true;stage(0);sync()};
+ const setScale=s=>{scale=s;page.querySelectorAll('[data-scale6]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scale6===s)));$$('.scaleNote6').textContent=s==='log'?'Equal lengths mean equal multiplications.':'ML and deep learning are there, but too small to see.';paint()};
+ stage(0,playing?0:end(0));if(n===2){setScale('log');page.querySelectorAll('[data-scale6]').forEach(b=>b.onclick=()=>setScale(b.dataset.scale6))}
+ sync();
+ $$('.answer6').onclick=()=>{const a=$$('.answerText6');a.hidden=!a.hidden;$$('.answer6').textContent=a.hidden?'Reveal answer':'Hide answer'};
+ page.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.opt===X.answer;page.querySelectorAll('[data-opt]').forEach(o=>{o.setAttribute('aria-pressed',String(o===b));o.classList.remove('good85')});b.classList.toggle('good85',ok);$$('[role=status]').textContent=ok?'Correct. '+X.feedback:'Try again.';if(ok){done[9+n]=true;save(last)}});
+ page.scrollTop=0
 }
 let part6Index=0;
 const part6Active=()=>!!part6Index&&!networkOpen&&!isLecture();
 function show(n){
  if(modal.open)modal.close();deckClose();if(networkOpen)network.stop();networkOpen=false;
  set81=null;mode='originals';inLab=false;walk27=null;focus=false;explainIndex=0;returnFrom=0;
- part6Index=Math.max(1,Math.min(10,Number(n)||1));render()
+ part6Index=Math.max(1,Math.min(10,Number(n)||1));if(part6Index===4)return go(107,'originals');render()
 }
 const normalGo=go,normalSelect=selectSlide,normalTurn=turn,normalCmd=cmd,normalCourse=renderCourse28;
 go=function(...args){part6Index=0;return normalGo(...args)};
@@ -8792,7 +9045,7 @@ selectSlide=function(...args){part6Index=0;return normalSelect(...args)};
 turn=function(d){
  if(part6Active()){
  let j=part6Index+d;
- if(j<1||j>10)return go(j<1?107:108,'originals');
+ if(j<1||j>10)return go(j<1?106:108,'originals');
  return show(j)
  }
 
@@ -8810,28 +9063,29 @@ cmd=function(a){
 };
 const baseNumber=$('number').onkeydown;
 $('number').onkeydown=function(e){
- if(part6Active()&&e.key==='Enter'){let n=Number(this.value);if(n>=1&&n<=10&&Number.isInteger(n))show(n);else if(n>10&&n<=122)go(n,'originals');else this.value=pad(part6Index);return}
+ if(!isLecture()&&!networkOpen&&e.key==='Enter'){let n=Number(this.value);if(Number.isInteger(n)&&n>=1&&n<=131){if(n<107)go(n,'originals');else if(n<117)show(n-106);else go(n-9,'originals')}else{this.value=pad(part6Active()?106+part6Index:no6(orig));toast('Enter a number from 1 to 131')}return}
  return baseNumber.call(this,e)
 };
-const blurNumber=$('number').onblur;$('number').onblur=function(e){if(part6Active())this.value=pad(part6Index);else blurNumber.call(this,e)};
+const blurNumber=$('number').onblur;$('number').onblur=function(e){if(part6Active())this.value=pad(106+part6Index);else if(!isLecture())this.value=pad(no6(orig));else blurNumber.call(this,e)};
 renderCourse28=function(){if(part6Active())return paint6(part6Index);return normalCourse.apply(this,arguments)};
-window.part6Outline=()=>lessons.map(([t],j)=>[j+1,t,j+1===part6Index]);
+window.part6Outline=()=>titles6.map((t,j)=>[j+1,t,j+1===part6Index]);
 window.part6Footer=function(){
  if(!part6Active())return false;
- let n=part6Index,title=lessons[n-1][0];
- $('number').parentElement.hidden=false;$('number').value=pad(n);$('total').textContent='10';$('prev').disabled=false;$('next').disabled=false;
- $('next').innerHTML='<span>'+(n===10?'Exercises':'Next')+'</span>'+icon('right');
+ let n=part6Index,title=titles6[n-1];
+ $('number').parentElement.hidden=false;$('number').value=pad(106+n);$('total').textContent='131';$('prev').disabled=false;$('next').disabled=false;
+ $('next').innerHTML='<span>'+'Next'+'</span>'+icon('right');
  $('ref').innerHTML=icon(focus?'shrink':'full')+'<span>'+(focus?'Show lesson':'Enlarge')+'</span>';
  $('outline').innerHTML=icon('book')+'<span>Outline</span>';
- $('progress').innerHTML=lessons.map(([t],j)=>'<button data-dl="'+(j+1)+'" title="'+t+'" aria-label="Part 6 · '+t+'" style="flex:1;--fill:'+(j<n?100:0)+'%"></button>').join('');
+ $('progress').innerHTML=progress6(106+n);
  page.setAttribute('aria-label','Part 6 · Deep learning · '+title);document.title=title+' · Part 6 · ML Studio';
- document.documentElement.style.setProperty('--fs',zoom);page.classList.add('in');document.activeElement?.blur();
+ setPace();page.classList.add('in');document.activeElement?.blur();
  history.replaceState(null,'','#deep-learning-'+n);return true
 };
 window.openSix=show;
 function paint6(n){
+if(n===2||n===3||n===5)return paintIntro6(n===5?3:n-1);
 const dialog=page;
-i=Math.max(0,Math.min(9,(Number(n)||1)-1));
+i=Math.max(0,Math.min(9,n-1));
 let [title,a,b,intro,why,q,options,answer,feedback]=lessons[i];
 const resume=i===0&&last>1&&last<=10?last:0;if(!resume)save();
 const [unit,min,max,initial,step]=[['Threshold',0,2,1,.1],['Hidden layers',1,2,1,1],['Bias',-.1,.2,.01,.01],['Forward pass',1,4,1,1],['Weight pair',0,2,1,1],['Score z',-6,6,0,.1],['Dense layer',1,3,1,1],['Updates',1,100,20,1],['Error',-4,4,3,.1],['Gradient',-3,3,2,.1]][i];
@@ -8841,7 +9095,7 @@ let choices=i===5?['relu','tanh','sigmoid']:i===7?['SGD','Momentum','RMSprop']:[
 let $=q=>dialog.querySelector(q);
 page.className='lesson guidedCourse newCourse integrated6'+(focus?' focus':'');
 const first=i===0;
-dialog.innerHTML=`<div class="copy"><div class="over">Part 6 · Deep learning <em>/</em> ${pad(i+1)}</div><h1>${first?'From a neuron to a network':title}</h1>
+dialog.innerHTML=`<div class="copy"><div class="over">Part 6 · Deep learning <em>/</em> ${pad(106+n)}</div><h1>${first?'From a neuron to a network':title}</h1>
 <p class="lead">${first?'A biological neuron receives signals, combines them and may send an impulse to other cells. How does this inspire an artificial neuron?':intro}</p>
 ${first?'<div id="bioText6"></div><div class="flex"><button class="terms compare6">Compare ML, DL &amp; LLMs</button></div>':`<div class="example27">${why}</div>
 <div class="check"><div class="key">${icon('ask')} Question</div><p>${q}</p>
@@ -8849,12 +9103,12 @@ ${first?'<div id="bioText6"></div><div class="flex"><button class="terms compare
 <div class="flex"><button class="teach explain6">${icon('book')} Explain</button><button class="link answer6">Reveal answer ${icon('down')}</button><button class="terms" data-go="terms">Glossary</button></div>
 <p class="answerText6" hidden>${options[answer]} · ${feedback}</p></div>
 ${i===6?'<details><summary>View MNIST code · Python</summary><pre id="mnist26"></pre><button id="download26">Download Python</button></details>':''}`}
-${resume?'<button class="terms" id="continuePart6">Resume lesson '+resume+' →</button>':''}</div>
+${resume?'<button class="terms" id="continuePart6">Resume lesson '+(106+slot6(resume))+' →</button>':''}</div>
 <section id="dl85" class="panel28 part6panel">
-${first?'<section id="bioLab"></section>':`<div class="head6"><strong>${unit}</strong><button class="lab85">Open ${[2,3,4].includes(i)?'forward pass':i===6?'Keras':'neural network'} lab ↗</button></div>
+${first?'<section id="bioLab"></section>':`<div class="labhead"><h2>${unit}</h2><div class="flex"><button class="lablink lab85" title="Open ${[2,3,4].includes(i)?'forward pass':i===6?'Keras':'neural network'} lab">${icon('flask')}Lab</button>${icButton('reset','reset','Restore the example (R)')+icButton('focus','full','Enlarge visual (Z)')}</div></div>
 <div id="viz26" aria-live="polite"></div>
 <label>${unit} · <b id="val85"></b><input type="range" min="${min}" max="${max}" value="${initial}" step="${step}"></label>
-<div class="pick26">${i===4?['Small · 0.1 / 0.1','Medium · 0.5 / 0.8','Large · 2 / 3'].map((t,k)=>`<button data-weightchoice="${k}">${t}</button>`).join(''):i===3?'<button id="step26">Next calculation →</button>':''}<button id="reset26">Reset</button>
+<div class="pick26">${i===4?['Small · 0.1 / 0.1','Medium · 0.5 / 0.8','Large · 2 / 3'].map((t,k)=>`<button data-weightchoice="${k}">${t}</button>`).join(''):i===3?'<button id="step26">Next calculation →</button>':''}<button id="reset26" hidden>Reset</button>
 ${choices.length?`<select id="cfg26" aria-label="Lab setting">${choices.map(t=>`<option>${t}</option>`).join('')}</select>`:''}</div>
 <section id="explain26" hidden></section><p class="labnote26">${notes}</p>`}</section>`;
 if(first){$('.compare6').onclick=before86}else{
@@ -8878,7 +9132,7 @@ const inputs=['M80 305 L242 359','M80 359 H242','M80 413 L242 359'];
 const label=(x,y,t,c='#d4eceb',z=17)=>`<text x="${x}" y="${y}" fill="${c}" font-size="${z}" text-anchor="middle" font-weight="600">${t}</text>`;
 const node=(x,y,r,t)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#143f49" stroke="#6bdac6" stroke-width="2"/>${label(x,y+6,t,'white',19)}`;
 const route=(d,k)=>`<path class="nerveTrack" d="${d}" fill="none" stroke="none" data-segment="${k}"/>`;
-root.innerHTML=`<div class="bioHeading"><div><small>PART 6 · BIOLOGICAL INSPIRATION</small><h2>From a neuron to a network</h2></div><div class="bioActions"><button class="runBio"></button><button class="lab85">Open neural network lab ↗</button></div></div>
+root.innerHTML=`<div class="labhead"><h2>Biological inspiration</h2><div class="flex"><button class="lablink runBio"></button><button class="lablink lab85" title="Open neural network lab">${icon('flask')}Lab</button>${icButton('focus','full','Enlarge visual (Z)')}</div></div>
 <div class="bioGrid"><div><svg viewBox="0 0 840 462" role="img" aria-label="A branching biological neuron above a perceptron. Follow the moving signals from left to right.">
 <defs><radialGradient id="cytoplasm"><stop stop-color="#bbffed"/><stop offset=".68" stop-color="#47c8b3"/><stop offset="1" stop-color="#18797c"/></radialGradient><linearGradient id="sheath" x2="0" y2="1"><stop stop-color="#48658d"/><stop offset=".35" stop-color="#c7d9ff"/><stop offset=".7" stop-color="#809ed5"/><stop offset="1" stop-color="#435d87"/></linearGradient><radialGradient id="spark"><stop stop-color="#fff"/><stop offset=".26" stop-color="#ffcd68"/><stop offset="1" stop-color="#ffac42" stop-opacity="0"/></radialGradient></defs>
 <rect width="840" height="462" fill="#0b2633"/><rect y="255" width="840" height="207" fill="#103442"/>
@@ -8944,7 +9198,7 @@ display(i===3?x-1:Number(area.dataset.step||0))
 let slider=$('input');function refresh(x){value=+x;slider.value=x;$('#val85').textContent=i===4?['Small','Medium','Large'][value]:value;dialog.querySelectorAll('[data-weightchoice]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.weightchoice===value));if(i===3)$('#step26').textContent=value===4?'Restart calculation':'Next calculation →';draw();explain26()}
 if(i!==0){slider.oninput=()=>refresh(slider.value);$('#reset26').onclick=()=>refresh(initial);dialog.querySelectorAll('[data-weightchoice]').forEach(b=>b.onclick=()=>refresh(b.dataset.weightchoice));if(i===3)$('#step26').onclick=()=>refresh(value%4+1);refresh(value);if(choices.length&&settings26[i]?.setting)$("#cfg26").value=settings26[i].setting;}
 if(i===6){$('#mnist26').textContent=mnist26;$('#download26').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([mnist26],{type:'text/plain'}));a.download='mnist_ml_studio.py';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}}
-if(resume)$('#continuePart6').onclick=()=>show(resume);
+if(resume)$('#continuePart6').onclick=()=>show(slot6(resume));
 
 $('.lab85').onclick=()=>{
 let kind=[2,3,4].includes(i)?'forward':i===6?'keras':'ann',cfg={task:'binary',dataset:'xor',features:[0,1],H:i===1&&value===2?[3,2]:[2],act:i===5?$('#cfg26').value:'tanh',opt:i===7?$('#cfg26').value:'Adam',reg:'None',lr:i===9?.001:.03,noise:0,batch:16,epochs:100,seed:42,n:300};
@@ -8965,7 +9219,7 @@ let initial=window.__hubHash||location.hash;if(initial.startsWith('#deep-learnin
 new MutationObserver(()=>{progress85();if(!returnLesson)return;
 let bar=page.querySelector('.nbar');if(!bar){returnLesson=0;return}
 if(bar.querySelector('.backAnn26'))return;
-let btn=document.createElement('button');btn.className='backAnn26';btn.textContent='← Part 6 · Lesson '+returnLesson;
+let btn=document.createElement('button');btn.className='backAnn26';btn.textContent='← Part 6 · Lesson '+(106+returnLesson);
 btn.onclick=e=>{e.stopPropagation();let n=returnLesson;returnLesson=0;network.close();if(!part6Active())show(n)};bar.prepend(btn)
 }).observe(page,{childList:true});progress85();
 })();

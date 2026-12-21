@@ -1566,7 +1566,8 @@ function heat(rows,names){
  names.forEach((t,i)=>{b+=tx(x+w*(i+.5),77,t,19,ink,600)+tx(x-17,y+h*(i+.5)+6,t,19,ink,600,'end');rows[i].forEach((v,j)=>{let a=x+w*j,d=y+h*i,q=i===j,k=v/max(1,sum(rows[i])),dark=k>.59;b+=rect(a+2,d,w-5,h-5,dark?(q?teal:'#b64025'):v?(q?pale:peach):'#f2f5f4',10)+tx(a+w/2,d+h/2+(n===2?1:9),v,32,dark?'white':q?teal:v?'#9b341e':muted,700);if(n===2)b+=tx(a+w/2,d+h/2+31,[['True positive','False negative'],['False positive','True negative']][i][j],17,dark?'white':ink,500)})});return b
 }
 const R=(key,name,lo,hi,step,val,fmt=null)=>({key,name,lo,hi,step,val,fmt}),choice=(key,name,items,val=0)=>({key,name,items,val}),act=(name,fn,primary=false)=>({name,fn,primary}),run=(n=12,ms=520)=>({run:n,ms}),view=(picture,...metrics)=>({picture,metrics});
-const chapters=['Foundations','Data pipeline','Industrial AI','Data preparation','Learning strategies','Regression & optimization','Classification','Neural networks · Part 6','Practice & review'];
+const topicLabel26=i=>['Part 1','Part 2','Part 2','Part 2','Part 3','Part 4','Part 5','Part 6','Review'][i];
+const chapters=['Foundations','Data pipeline','Industrial AI','Data preparation','Learning strategies','Regression & optimization','Classification','Neural networks','Practice & review'];
 const pages=[];let ch=0;
 function add(ref,title,lead,math,q,a,lab,controls,render,route=''){
  pages.push({ch,ref,title,lead,math,q,a,lab,controls,render,route,values:Object.fromEntries(controls.filter(v=>v.key).map(v=>[v.key,v.val])),answer:false});
@@ -2033,7 +2034,7 @@ function labTools(s){
  return b+icButton('focus',focus?'shrink':'full',focus?'Show lesson (Z)':'Enlarge chart (Z)')
 }
 function renderLesson(s){
- page.innerHTML='<div class="copy"><div class="over">'+(inLab?'Lab':'')+' '+pad(s.ch+1)+' <em>/</em> '+chapters[s.ch]+'</div><h1>'+s.title+'</h1><p class="lead">'+s.lead+'</p>'+(s.math?'<div class="math">'+s.math+'</div>':'')+'<div class="check" id="check" aria-live="polite"></div></div><div class="lab"><div class="labhead"><h2>'+s.lab+'</h2><div class="flex">'+labTools(s)+'</div></div><div class="viz" id="viz"></div><div class="status" id="status"></div>'+(s.quiz?'<div id="choices" class="choices"></div>':s.controls.length?'<div class="controls">'+controlsHTML(s)+'</div>':'')+'</div>';
+ page.innerHTML='<div class="copy"><div class="over">'+(inLab?'Lab':'')+' '+topicLabel26(s.ch)+' <em>/</em> '+chapters[s.ch]+'</div><h1>'+s.title+'</h1><p class="lead">'+s.lead+'</p>'+(s.math?'<div class="math">'+s.math+'</div>':'')+'<div class="check" id="check" aria-live="polite"></div></div><div class="lab"><div class="labhead"><h2>'+s.lab+'</h2><div class="flex">'+labTools(s)+'</div></div><div class="viz" id="viz"></div><div class="status" id="status"></div>'+(s.quiz?'<div id="choices" class="choices"></div>':s.controls.length?'<div class="controls">'+controlsHTML(s)+'</div>':'')+'</div>';
  update()
 }
 function update(){
@@ -2093,7 +2094,7 @@ function listMenu(){
  }else if(dialogMode==='workshops'){
  html=studioLibrary(q);
  }else if(isLecture()||dialogMode==='activities'){
- for(let p of pages.slice(1)){let t=p.title,h=pad(p.ch+1)+' / '+chapters[p.ch];if(q&&!(t+' '+h+' '+p.lab+' '+p.lead+' '+p.no).toLowerCase().includes(q))continue;section(h);html+='<button data-slide="'+p.index+'" class="'+(idx===p.index?'selected':'')+'"><span class="idx">'+pad(p.no)+'</span>'+t+(p.index===idx?icon('ok'):'')+'</button>'}
+ for(let p of pages.slice(1)){let t=p.title,h=topicLabel26(p.ch)+' / '+chapters[p.ch];if(q&&!(t+' '+h+' '+p.lab+' '+p.lead+' '+p.no).toLowerCase().includes(q))continue;section(h);html+='<button data-slide="'+p.index+'" class="'+(idx===p.index?'selected':'')+'"><span class="idx">'+pad(p.no)+'</span>'+t+(p.index===idx?icon('ok'):'')+'</button>'}
  }else{
  for(let i=1;i<=122;i++){let h=groups.filter(([a])=>a<=i).at(-1)[1],t=pack.labels[i];if(q&&!(!isNaN(q)?+q===i:(t+' '+h+' '+coursePath[i].join(' ')+' '+scenes[i].caption).toLowerCase().includes(q)))continue;section(h);html+='<button data-page="'+i+'" class="'+(orig===i?'selected':'')+'"><span class="idx">'+pad(i)+'</span>'+clean(t)+'</button>'}
  }
@@ -2310,7 +2311,7 @@ function createNetwork(printOnly=false){
  }
  record('binary','circle',10,0,'Read the decision surface','Circle · epoch 10','Run the default network for ten epochs. The background shows its prediction. Solid dots are training observations and rings are validation observations.','Accuracy = correct / 60','How many validation points lie in a region of the wrong color?',(h,e)=>'The model gets '+(60-e)+' of the 60 validation cases right. The remaining '+e+' rings fall in the other class’s region. The 60 held-out test observations play no part in this count.');
  record('binary','circle',100,2,'Choose a stopping point','Circle · 100 epochs','Continue training with the same settings. Compare the validation loss after ten epochs with its lowest value over this run.','Log loss = −mean(log pₜᵣᵤₑ)','Which epoch would you keep if the rule were to minimize validation loss?',h=>{let best=hist.slice(1).reduce((x,y)=>x.vl<=y.vl?x:y);return 'At epoch 10 the validation loss is '+fmt(hist[10].vl)+'. Its lowest value is '+fmt(best.vl)+' at epoch '+best.e+'. Keep that checkpoint. The test data are reserved for the final score.'});
- record('multi','iris',50,3,'Read a three-class result','Iris · validation matrix','Choose Multiclass and Iris. Keep the two petal features, seed 42 and the same hidden layers. Train for 50 epochs. Rows identify the true species.','Accuracy = diagonal sum / 30','How many flowers are misclassified on the validation split?',(h,e)=>'The diagonal sums to '+(30-e)+' out of 30 flowers, leaving '+e+' errors. Chapter 9 uses four features and a separate test split. A direct comparison of these scores would be misleading.');
+ record('multi','iris',50,3,'Read a three-class result','Iris · validation matrix','Choose Multiclass and Iris. Keep the two petal features, seed 42 and the same hidden layers. Train for 50 epochs. Rows identify the true species.','Accuracy = diagonal sum / 30','How many flowers are misclassified on the validation split?',(h,e)=>'The diagonal sums to '+(30-e)+' out of 30 flowers, leaving '+e+' errors. The Iris project uses four features and a separate test split. A direct comparison of these scores would be misleading.');
  record('reg','wave',50,3,'Estimate the size of an error','Wave · validation predictions','Use Regression and Wave with 300 samples, noise 0.10 and seed 42. Keep Adam at 0.03, two tanh layers of sizes 8 and 4, and train for 50 epochs.','RMSE = √MSE','What does a point above the dashed diagonal mean?',h=>'The prediction exceeds the observation. A validation MSE of '+fmt(h.vm)+' gives an RMSE of '+fmt(Math.sqrt(h.vm))+' in the units of the target. Inspect the scatter for regions where the residuals are systematically positive.');
  return examples
  }
@@ -2707,7 +2708,7 @@ function py(){ensure();let S=JSON.stringify(schema.map(s=>s.type==='num'?{...s,c
   const pagesBtn=header.length>5?wb('cols','Next columns'):'';
   if(i===0){
    if(!iris)panel=wChoice('dataset','Application',[['stack','Stack loss'],['breast','Diagnostics'],['energy','Energy'],['cnc','Tool wear'],['water','Water'],['failure','Failures']],caseID)+wxText(clean(source))+'<label class="wfile">'+icon('save')+'Import CSV<input type="file" accept=".csv,text/csv" id="import26"></label>';
-   else {panel=wxText('Use petal length and width to predict the species of a new flower. Compare a majority baseline, softmax regression, nearest neighbors and a decision tree.')+wxGuide('This studio fits two features. The fixed comparison in Chapter 9 uses four.');heading='Classify flowers';fig=pages.find(s=>s.id===14).render({c:2.5}).picture;title='Iris · petal measurements'}
+   else {panel=wxText('Use petal length and width to predict the species of a new flower. Compare a majority baseline, softmax regression, nearest neighbors and a decision tree.')+wxGuide('This studio fits two features. The fixed comparison in the Iris project uses four.');heading='Classify flowers';fig=pages.find(s=>s.id===14).render({c:2.5}).picture;title='Iris · petal measurements'}
    run=wb('jump','Prepare data',1,true)+pagesBtn+wb('raw','Raw CSV');
   }else if(i===1){
    if(pickTarget){
@@ -2881,7 +2882,7 @@ function guidedStudio(s){
   if(a==='op')e.controls[+value].fn(v);
   if(a==='one')next();if(a==='clear')reset()
  }
- return {readSettings:()=>({...v}),sourcePage:s,view:renderLab,name:'Exercise '+pad(s.ch+1)+'.'+pad(s.no),ch:s.ch,tabs,handle,step:next,reset,files:()=>guidedFiles(s,v),live(k,t){v[k]=t;return true},delay:cursor?.key==='step'?450:170}
+ return {readSettings:()=>({...v}),sourcePage:s,view:renderLab,name:'Exercise '+chapters[s.ch]+' · '+pad(s.no),ch:s.ch,tabs,handle,step:next,reset,files:()=>guidedFiles(s,v),live(k,t){v[k]=t;return true},delay:cursor?.key==='step'?450:170}
 }
 
  const quizzes=[
@@ -2956,7 +2957,7 @@ function studioLibrary(q){
  let entries=Object.entries(catalog).filter(([id,[a,b]])=>q?(a+' '+b+' '+id).toLowerCase().includes(q):!browserTab?!['study','trials'].includes(id):browserTab===2&&['study','trials'].includes(id));
  let cards=entries.map(([k,[a,b]])=>'<button data-studio="'+k+'">'+tinyArt(k)+'<span><strong>'+a+'</strong><small>'+b+'</small></span>'+icon('right')+'</button>');
  let previous=-1;
- let guided=(!q&&browserTab!==1)?'':allLabs.map(p=>{let a=p.activity;if(q&&!(a.title+' '+a.lab+' '+chapters[p.ch]).toLowerCase().includes(q))return '';let head=previous!==p.ch?'<h3>'+pad(p.ch+1)+' / '+chapters[p.ch]+'</h3>':'';previous=p.ch;return head+'<button data-lab="'+p.index+'"><span class="idx">'+pad(p.no)+'</span><span>'+a.title+'<small>'+a.lab+'</small></span>'+icon('right')+'</button>'}).join('');
+ let guided=(!q&&browserTab!==1)?'':allLabs.map(p=>{let a=p.activity;if(q&&!(a.title+' '+a.lab+' '+chapters[p.ch]).toLowerCase().includes(q))return '';let head=previous!==p.ch?'<h3>'+topicLabel26(p.ch)+' / '+chapters[p.ch]+'</h3>':'';previous=p.ch;return head+'<button data-lab="'+p.index+'"><span class="idx">'+pad(p.no)+'</span><span>'+a.title+'<small>'+a.lab+'</small></span>'+icon('right')+'</button>'}).join('');
  return nav+(cards.length?'<div class="libcards">'+cards.join('')+'</div>':'')+guided+(!guided&&!cards.length?'<p>No matching labs. Try another topic.</p>':'')
 }
 const wb=(action,title,value='',primary=false,attrs='')=>'<button data-wx="'+action+'" data-value="'+value+'" class="'+(primary?'primary':'')+'" '+attrs+'>'+title+'</button>';
@@ -3277,7 +3278,7 @@ function helpActions(back,tweak){
 }
 function fillGuide(s,metrics){
  let c=page.querySelector('.copy'),i=s.index,notes=lessonNotes[i];
- c.classList.add('studySteps');c.innerHTML='<div class="over">'+pad(s.ch+1)+' <em>/</em> '+chapters[s.ch]+'</div><h1>'+s.title+'</h1>'+stepBox(1,'Read the visual',notes[1])+stepBox(2,s.controls.length?'With your settings':'Worked example',miniLesson(i,s.values,metrics))+stepBox(3,s.controls.length?'What to try':'What to remember',notes[2])+helpActions('Lesson',guideTry[i]?(s.before?'Restore':'Try example'):null);setPace()
+ c.classList.add('studySteps');c.innerHTML='<div class="over">'+topicLabel26(s.ch)+' <em>/</em> '+chapters[s.ch]+'</div><h1>'+s.title+'</h1>'+stepBox(1,'Read the visual',notes[1])+stepBox(2,s.controls.length?'With your settings':'Worked example',miniLesson(i,s.values,metrics))+stepBox(3,s.controls.length?'What to try':'What to remember',notes[2])+helpActions('Lesson',guideTry[i]?(s.before?'Restore':'Try example'):null);setPace()
 }
 const workshopRead={
  ann:['The background shows what the network predicts throughout the input plane. At epoch zero the weights are random. Compare the predicted regions with the samples after training.','Follow a signal from inputs to the hidden layers and then to the output. Each link has a weight. The bias shifts a unit’s response.','An epoch is one pass through the training set. The optimizer changes weights using mini-batches. Compare the two loss curves at the same epoch.','Validation measures performance on examples excluded from weight updates. Choose a model using this split, then reveal the test score once.'],
@@ -3494,7 +3495,7 @@ function explore27(){
  selectSlide(n);returnFrom=orig;explainIndex=n;render()
 }
 function startTiles(){
- let t=segments.map(([n,k],j)=>'<button class="tile" data-src="'+n+'"><em>'+pad(j+1)+'</em><b>'+k+'</b>'+icon('right')+'</button>').join('');
+ let t=segments.map(([n,k],j)=>'<button class="tile" data-src="'+n+'"><em>'+pad(n)+'</em><b>'+k+'</b>'+icon('right')+'</button>').join('');
  return t+'<button class="tile extra27" data-slide="36"><em>'+icon('flask')+'</em><b>Neural networks</b>'+icon('right')+'</button><button class="tile extra27" data-go="activities"><em>'+icon('grid')+'</em><b>Interactive lessons</b>'+icon('right')+'</button>'
 }
 const words27=`Accuracy|Fraction of all predictions that are correct. For example, 810 correct decisions out of 1,000 give 81%.
@@ -4249,9 +4250,9 @@ function download(n,content,type='application/octet-stream'){
 }
 function pdfMenu(){
  let rows=[['main','Illustrated course','122 lessons with visualizations, calculations and answers.'],['all','Interactive lessons & labs','Nine additional chapters with worked examples and experiments.'],['labs','Applications and solutions','A separate workbook with the practical exercises and answers.']];
- if((idx&&isLecture())||networkOpen)rows.splice(2,0,[String(networkOpen?network.chapter():activeChapter),'Chapter '+pad(networkOpen?network.chapter()+1:activeChapter+1)+' · '+chapters[networkOpen?network.chapter():activeChapter],'This chapter with its exercises and solutions.']);
+ if((idx&&isLecture())||networkOpen)rows.splice(2,0,[String(networkOpen?network.chapter():activeChapter),topicLabel26(networkOpen?network.chapter():activeChapter)+' · '+chapters[networkOpen?network.chapter():activeChapter],'This chapter with its exercises and solutions.']);
  if(idx||!isLecture()||networkOpen)rows.push(['this','Current lesson','Print the figures and values on this lesson, or save them as a PDF.']);
- const homeExtras=!idx&&isLecture()&&!networkOpen?'<h3>Interactive chapters</h3><div class="chapPDF">'+units.map((u,i)=>'<button data-pdf="'+i+'"><b>'+pad(i+1)+'</b>'+u.title+icon('save')+'</button>').join('')+'</div>':'<p>Choose the full course for all 122 lessons or the interactive lessons for additional practice. For a live experiment, choose the current lesson and select Save as PDF in the print dialog.</p>';
+ const homeExtras=!idx&&isLecture()&&!networkOpen?'<h3>Interactive sections</h3><div class="chapPDF">'+units.map((u,i)=>'<button data-pdf="'+i+'"><b>'+topicLabel26(i)+'</b>'+u.title+icon('save')+'</button>').join('')+'</div>':'<p>Choose the full course for all 122 lessons or the interactive lessons for additional practice. For a live experiment, choose the current lesson and select Save as PDF in the print dialog.</p>';
  popup('pdf','Export PDF',rows.map(([k,t,d])=>'<button data-pdf="'+k+'">'+icon('save')+'<span>'+t+'<small>'+d+'</small></span>'+icon('right')+'</button>').join('')+homeExtras)
 }
 async function exportPDF(k){
@@ -4265,14 +4266,14 @@ function paperChart(s,v,id){
 }
 function printFront(title,subtitle,which){
  let m=pages[0],r=m.render(m.initial);
- let links=units.map((u,k)=>'<a href="#chapter'+k+'"><b>'+pad(k+1)+'</b>'+u.title+'</a>').join('');
+ let links=units.map((u,k)=>'<a href="#chapter'+k+'"><b>'+topicLabel26(k)+'</b>'+u.title+'</a>').join('');
  return '<div class="pCover"><div>'+logos()+'<h1>Foundations of AI,<br> Machine Learning<br> <i>&amp; Deep Learning</i></h1><h2>Prof. FRI Mouhsene</h2><p>Euromed Polytechnic School</p><small class="credit81">V1.0 · Foundations of AI, Machine Learning &amp; Deep Learning</small></div><div class="pArt">'+svg(r.picture.replaceAll(/(id=\"|url\(#)(paper|fog|edge|mint|orange)/g,'$1print_$2'),m.lab,800,518)+'</div></div><div class="pContents"><div>'+title+'</div>'+(which==='all'||which==='labs'?'<nav>'+links+'</nav>':'<p>'+subtitle+'</p>')+'</div>'
 }
 function paperLesson(s,j,live=false){
  let lab=s.kind==='lab',v=live?s.values:lab?s.solution:s.initial;
  let question=s.quiz?s.quiz.options.map((o,n)=>'ABC'[n]+'. '+o).join('     ·     '):s.q;
  let answer=s.quiz?'Answer '+('ABC'[s.quiz.right])+'. '+s.quiz.why:s.a;
- let copy='<div class="pLabel">'+(lab?'Application':s.quiz?'Knowledge check':'Lesson')+'  /  '+pad(s.ch+1)+'.'+pad(s.no)+'</div><h1>'+s.title+'</h1><p>'+s.lead+'</p>'+(s.math?'<div class="eq">'+s.math+'</div>':'')+'<div class="pQuestion"><b>Question</b><p>'+question+'</p></div>';
+ let copy='<div class="pLabel">'+(lab?'Application':s.quiz?'Knowledge check':'Lesson')+'  /  '+chapters[s.ch]+' · '+pad(s.no)+'</div><h1>'+s.title+'</h1><p>'+s.lead+'</p>'+(s.math?'<div class="eq">'+s.math+'</div>':'')+'<div class="pQuestion"><b>Question</b><p>'+question+'</p></div>';
  copy=copy.replace('<div class="pQuestion">',paperExplanation(s,v)+'<div class="pQuestion">');let b=paperChart(s,v,j);
  return '<div class="pBody"><div class="pCopy">'+copy+'</div>'+b+'</div><div class="pAnswer"><b>'+(lab?'Solution':'Answer')+'</b><span>'+answer+'</span></div>'
 }
@@ -4298,17 +4299,17 @@ async function preparePrint(k){
  if(network.current?.readSettings){let e=network.current.sourcePage.activity,v=network.current.readSettings();s.detail=miniLesson(activityIndex(e),v,e.render(v).metrics)}s.ch=network.chapter();s.no=n.no||1;s.a=n.a||s.a;s.q=n.q||s.q;s.lab=n.lab||s.lab;content(network.title(),paperLesson(s,1,true))
  }else if(k==='this'&&idx){content(chapters[current().ch],paperLesson(current(),1,true))}
  else{
- let all=k==='all',labsOnly=k==='labs',unit=+k,title=all?'Course &amp; applications':labsOnly?'Applications &amp; solutions':'Chapter '+pad(unit+1)+' · '+chapters[unit];
+ let all=k==='all',labsOnly=k==='labs',unit=+k,title=all?'Course &amp; applications':labsOnly?'Applications &amp; solutions':topicLabel26(unit)+' · '+chapters[unit];
  content('Euromed Polytechnic School',printFront(title,'Illustrated lessons, applications and worked solutions.',k));
  units.forEach((u,m)=>{
  if(!all&&!labsOnly&&unit!==m)return;
  let first=true;
  for(let s of u.items){
- let addPage=t=>{content(pad(m+1)+' &nbsp; / &nbsp; '+u.title,paperLesson(t,j+1),first?'chapter'+m:'');first=false};
+ let addPage=t=>{content(topicLabel26(m)+' &nbsp; / &nbsp; '+u.title,paperLesson(t,j+1),first?'chapter'+m:'');first=false};
  if(!labsOnly||s.quiz)addPage(s);
  if(s.activity)addPage(s.activity)
  }
- if(m!==7)studioPrint(m,(t)=>content(pad(m+1)+" &nbsp; / &nbsp; "+u.title,paperLesson(t,j+1)));
+ if(m!==7)studioPrint(m,(t)=>content(topicLabel26(m)+" &nbsp; / &nbsp; "+u.title,paperLesson(t,j+1)));
  if(m===7){
  const caption='08 &nbsp; / &nbsp; Neural networks';
  content(caption,printExtra());
@@ -5147,7 +5148,7 @@ function mlaDoc(id){let h=mlaSrc();return h?h.replace('<head>','<head><script>wi
 function mlaPost(f,msg){try{f&&f.contentWindow&&f.contentWindow.postMessage({mla:msg},'*')}catch{}}
 function animSpec(){
  if(networkOpen)return null;let id,m,where;
- if(isLecture()){if(!idx)return null;id=PAGEANIM[idx];m=PAGEMLA[idx];where='lesson '+(pages[idx].ch+1)+'.'+pages[idx].no}else{id=SLIDEANIM[orig];m=SLIDEMLA[orig];where='course lesson '+orig}
+ if(isLecture()){if(!idx)return null;id=PAGEANIM[idx];m=PAGEMLA[idx];where=chapters[pages[idx].ch]+' · lesson '+pages[idx].no}else{id=SLIDEANIM[orig];m=SLIDEMLA[orig];where='course lesson '+orig}
  if(id&&VIDS[id]){let a=ANIMS.find(x=>x.id===id);if(a)return {kind:'vid',a,id,title:a.title,where}}
  if(m&&mlaSrc())return {kind:'mla',id:m,title:MLAINFO[m][0],where};
  return null
@@ -5390,7 +5391,7 @@ Object.assign(I,{
 });
 
 // ---- the PDF's own parts (orange banners on the lessons)
-const PARTS=[{"a":1,"b":16,"k":"Chapter 1","t":"Introduction to AI","c":"Part 1 · Introduction to AI"},{"a":17,"b":22,"k":"Chapter 2","t":"Working with data","c":"Part 2 · Working with data"},{"a":23,"b":33,"k":"Chapter 3","t":"AI in industry","c":"Case studies · AI in industry"},{"a":34,"b":54,"k":"Chapter 4","t":"Preparing features","c":"Part 2 · Preparing features"},{"a":55,"b":64,"k":"Chapter 5","t":"How machines learn","c":"Part 3 · How machines learn"},{"a":65,"b":91,"k":"Chapter 6","t":"Linear regression","c":"Part 4 · Linear regression"},{"a":92,"b":107,"k":"Chapter 7","t":"Classification","c":"Part 5 · Classification"},{"a":108,"b":115,"k":"Chapter 8","t":"Exercises & solutions","c":"Exercises · Exercises & solutions"},{"a":116,"b":122,"k":"Chapter 9","t":"Review & conclusion","c":"Recap · Review & conclusion"}];
+const PARTS=[{"a":1,"b":16,"k":"Part 1","t":"Introduction to AI","c":"Part 1 · Introduction to AI"},{"a":17,"b":22,"k":"Part 2","t":"Working with data","c":"Part 2 · Working with data"},{"a":23,"b":33,"k":"Part 2","t":"AI in industry","c":"Part 2 · AI in industry"},{"a":34,"b":54,"k":"Part 2","t":"Preparing features","c":"Part 2 · Preparing features"},{"a":55,"b":64,"k":"Part 3","t":"ML fundamentals","c":"Part 3 · ML fundamentals"},{"a":65,"b":91,"k":"Part 4","t":"Linear regression","c":"Part 4 · Linear regression"},{"a":92,"b":107,"k":"Part 5","t":"Classification","c":"Part 5 · Classification"},{"a":108,"b":115,"k":"","t":"Exercises & solutions","c":"Exercises & solutions"},{"a":116,"b":122,"k":"","t":"Review & Iris project","c":"Review & Iris project"}];
 
 
 
@@ -8451,16 +8452,16 @@ room.onclose=stop;
 launch.onclick=()=>{clip=-1;question=null;votes=[0,0];reveal=false;ch=onCourse()?Math.max(0,current()):Math.max(0,ranges.findIndex(p=>S.last>=p.a&&S.last<=p.b));tab=0;show()};
 function show(){
  stop();if(!room.open)room.showModal();
- room.innerHTML='<div class="top84"><strong>Study room</strong><select id="engChapter" aria-label="Chapter">'+chapters.map((t,i)=>'<option value="'+i+'" '+(ch===i?'selected':'')+'>'+num(i+1)+' · '+t+'</option>').join('')+'</select><span class="stretch84"></span>'+btn('close','Close ×')+'</div><div class="nav84">'+tabs.map((t,i)=>'<button data-e="tab'+i+'" aria-pressed="'+(tab===i)+'">'+t+'</button>').join('')+'</div><div id="engBody" tabindex="-1"></div><div id="engMsg" role="status"></div>';
+ room.innerHTML='<div class="top84"><strong>Study room</strong><select id="engChapter" aria-label="Study section">'+chapters.map((t,i)=>'<option value="'+i+'" '+(ch===i?'selected':'')+'>'+safe(partName(ranges[i]))+'</option>').join('')+'</select><span class="stretch84"></span>'+btn('close','Close ×')+'</div><div class="nav84">'+tabs.map((t,i)=>'<button data-e="tab'+i+'" aria-pressed="'+(tab===i)+'">'+t+'</button>').join('')+'</div><div id="engBody" tabindex="-1"></div><div id="engMsg" role="status"></div>';
  const b=el('engBody');b.innerHTML=[guide,watch,experiment,assess,progress,project,classroom][tab]();el('engChapter').onchange=e=>{ch=+e.target.value;votes=[0,0];reveal=false;clip=-1;question=null;show()};
  room.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});b.focus({preventScroll:true});if(tab===1)animate();if(tab===2)calc();
 }
 function guide(){
  const u=units[ch],fr=D.fr?1:0,p=ranges[ch],st=st82(p.a);
- return tag('Chapter '+num(ch+1)+' · Lessons '+p.a+'–'+p.b+' · '+safe(st.t))+'<h2 lang="'+(fr?'fr':'en')+'">'+u[fr]+'</h2>'+row('<button data-dl="resume">Part 6 · Deep learning</button>'+btn('fr',fr?'English':'Résumé en français')+btn('tab1',fr?'Voir l’animation':'Watch explanation','go84')+btn('lab','Open '+safe(catalog[u[4]][0])+' ↗'))+
+ return tag(safe(partName(p))+' · Lessons '+p.a+'–'+p.b+' · '+safe(st.t))+'<h2 lang="'+(fr?'fr':'en')+'">'+u[fr]+'</h2>'+row('<button data-dl="resume">Part 6 · Deep learning</button>'+btn('fr',fr?'English':'Résumé en français')+btn('tab1',fr?'Voir l’animation':'Watch explanation','go84')+btn('lab','Open '+safe(catalog[u[4]][0])+' ↗'))+
  '<div class="grid84">'+box('<h3>'+(fr?'Idée essentielle':'Key idea')+'</h3><p lang="'+(fr?'fr':'en')+'">'+u[2+fr]+'</p>'+tag(fr?'Application':'Engineering task')+'<p>'+u[6]+'</p>'+btn('task','Try a decision')+' '+btn('tab5','Write report'))+
  box('<h3>'+(fr?'Leçons essentielles':'Core lessons')+'</h3>'+u[5].map(n=>'<p>'+lesson(n)+'</p>').join(''))+'</div>'+
- box(tag('Learning path')+'<p>'+st.g.map(safe).join('</p><p>')+'</p>'+row(btn('tab2','Run a paired experiment')+btn('tab3','Check understanding')+(ch<8?btn('next','Next chapter →'):'')))}
+ box(tag('Learning path')+'<p>'+st.g.map(safe).join('</p><p>')+'</p>'+row(btn('tab2','Run a paired experiment')+btn('tab3','Check understanding')+(ch<8?btn('next','Next section →'):'')))}
 function score(t){return t.reduce((a,r)=>a+Number(r.ok),0)}
 function assess(){
  if(run&&run.i>=9){const t=run.log;return tag(run.name)+'<h2>'+score(t)+' / 9</h2>'+row(btn('finish','Return to assessments')+btn('tab4','View progress'))+t.map(r=>box('<b>'+chapters[r.ch]+'</b><p>'+prompts[r.id][0]+'</p><p>Selected: '+prompts[r.id][r.a]+'</p>'+prompts[r.id][3],r.ok?'good84':'bad84')).join('')}
@@ -8479,7 +8480,7 @@ const evidence=i=>[D.tests.Diagnostic?.[i],D.answers[i],D.tests.Final?.[i]].filt
 function progress(){
  let a=D.tests.Diagnostic,b=D.tests.Final;
  return tag('Evidence of learning')+'<h2>Progress by chapter</h2>'+box('<p>Diagnostic '+(a?score(a)+'/9':'pending')+' · Final '+(b?score(b)+'/9':'pending')+(a&&b?' · Change '+(score(b)-score(a))+' points':'')+'</p><small>These short forms sample different skills. A change is descriptive, not a validated measure of learning gain.</small>')+
- '<div class="grid84">'+chapters.map((t,i)=>{let e=evidence(i),n=score(e);return box(tag(num(i+1)+' · '+t)+'<h3>'+units[i][0]+'</h3><p>'+(e.length?n+' / '+e.length+' correct':'No answers yet')+' · '+(e.some(r=>r.sure&&!r.ok)?'Review a confident error':'')+'</p><progress max="3" value="'+n+'"></progress><p>Report sections drafted: '+reportKeys.filter((_,j)=>D.work[i+'r'+j]?.trim()).length+' / 5</p><label>Self-rating <select data-rate="'+i+'">'+['Unrated','Not yet','Partly','Ready'].map((s,j)=>'<option '+(D.conf[i]===j?'selected':'')+'>'+s+'</option>').join('')+'</select></label> '+btn('study'+i,'Study'))}).join('')+'</div>'+btn('export','Export scores only')}
+ '<div class="grid84">'+chapters.map((t,i)=>{let e=evidence(i),n=score(e);return box(tag(safe(partName(ranges[i])))+'<h3>'+units[i][0]+'</h3><p>'+(e.length?n+' / '+e.length+' correct':'No answers yet')+' · '+(e.some(r=>r.sure&&!r.ok)?'Review a confident error':'')+'</p><progress max="3" value="'+n+'"></progress><p>Report sections drafted: '+reportKeys.filter((_,j)=>D.work[i+'r'+j]?.trim()).length+' / 5</p><label>Self-rating <select data-rate="'+i+'">'+['Unrated','Not yet','Partly','Ready'].map((s,j)=>'<option '+(D.conf[i]===j?'selected':'')+'>'+s+'</option>').join('')+'</select></label> '+btn('study'+i,'Study'))}).join('')+'</div>'+btn('export','Export scores only')}
 
 const clips=[
 [12,'Learning signals','Find the signal','A teacher gives labels, a clustering algorithm sees inputs alone, and an agent receives rewards.','Input → prediction → label|Inputs → groups|Action → reward → policy'],

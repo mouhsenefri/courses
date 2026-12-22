@@ -1468,7 +1468,7 @@ dialog#modal.terms:hover{text-decoration:none;color:var(--ink)}
 @container (max-width:390px){#page .access26 button{padding:7px;font-size:13px}#page .access26 button svg{display:none}#page .ed26{font-size:13px}}
 </style><style>
 body pre.mlPython,body #page pre.mlPython,body #hub pre.mlPython,body #engRoom pre.mlPython{
-background:#fbfcfe!important;color:#172741!important;border:1px solid #cdd9e4;border-left:4px solid #127a76;border-radius:12px;padding:1em 1.15em!important;font:500 clamp(14px,1.04vw,20px)/1.65 Consolas,"Cascadia Code",monospace!important;tab-size:4;white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal;overflow:auto;text-align:left;max-width:100%;box-sizing:border-box;scrollbar-color:#8da8b5 #eef3f8;user-select:text}
+background:#fbfcfe!important;color:#172741!important;border:1px solid #cdd9e4;border-left:4px solid #127a76;border-radius:12px;padding:1em 1.15em!important;font:500 clamp(14px,1.04vw,20px)/1.65 Consolas,"Cascadia Code",monospace!important;tab-size:4;white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:normal;overflow:auto;-webkit-text-stroke:.4px currentColor;text-align:left;max-width:100%;box-sizing:border-box;scrollbar-color:#8da8b5 #eef3f8;user-select:text}
 pre.mlPython span{font:inherit!important;display:inline!important;background:transparent!important;padding:0!important}
 pre.mlPython .py0{color:#246944!important;font-style:italic!important}
 pre.mlPython .py1{color:#a12c26!important}
@@ -1478,6 +1478,8 @@ pre.mlPython .py4{color:#005e88!important;font-weight:bold!important}
 pre.mlPython .py5{color:#006659!important}
 pre.mlPython .py7{color:#92337c!important}
 pre.mlPython ::selection,pre.mlPython::selection{background:#bee2ff;color:#102339}
+pre.mlPython.pyLine{display:block;margin:.4rem 0 0!important;padding:.6em .8em!important;font-size:.92rem!important;letter-spacing:0}
+.codeSvg text,.codeSvg tspan{font-family:Consolas,"Cascadia Code",Menlo,monospace!important;white-space:pre}.codeSvg text{stroke-width:.4px;paint-order:normal}
 @media print{pre.mlPython{max-height:none!important;overflow:visible!important}}
 </style><script>
 function pythonNotes(source){
@@ -1537,17 +1539,24 @@ function pythonNotes(source){
  }
  return out.join('\n')
 }
-function pythonHTML(source){
+function pythonHTML(source,notes=true){
  const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
  const pattern=/(#[^\n]*)|((?:[rfbu]{0,2})(?:'''[\s\S]*?'''|"""[\s\S]*?"""|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"))|(\b(?:if|else|elif|for|in|while|break|continue|return|def|class|import|from|as|try|except|raise|with|lambda|and|or|not|is|pass|assert|yield|global|finally)\b)|(\b(?:True|False|None|(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\b)|([A-Za-z_]\w*(?=\s*\())|(\b(?:np|pd|plt|tf|sklearn|sns|keras|scipy|math)\b)|([A-Za-z_]\w*)|([=+*\/%<>!@|-]+)|([\s\S])/g;
  let html='';
- for(const m of pythonNotes(source).matchAll(pattern)){
+ for(const m of (notes?pythonNotes(source):source).matchAll(pattern)){
  const k=m.slice(1).findIndex(x=>x!==undefined),v=esc(m[0]);
  html+=k===6||k===8?v:'<span class="py'+k+'">'+v+'</span>';
  }
  return html
 }
 </script><style id="mathStyle">
+.codeBox{position:relative;display:flow-root;max-width:100%;min-width:0}
+.codeBox>pre.mlPython{padding-top:2.75rem!important}
+.codeBox>.copyCode,body #page .codeBox>.copyCode,body #hub .codeBox>.copyCode{position:absolute;top:.5rem;right:1.7rem;z-index:2;margin:0;padding:.32em .75em;min-height:0;border:1px solid #b9ccd6;border-radius:.5rem;background:#fff;color:#0b655e;font:650 .84rem/1.35 var(--font,system-ui);cursor:pointer;box-shadow:0 1px 3px #17274114}
+.codeBox>.copyCode:hover{background:#e2f1ee!important}.codeBox>.copyCode.done{background:#127a76!important;color:#fff!important}
+.copySvg{cursor:pointer}.copySvg:hover rect{fill:#e2f1ee}.copySvg:focus-visible rect{stroke:#127a76;stroke-width:2.5}
+@media print{.copyCode,.copySvg{display:none!important}}
+.run6 kbd,.runBio kbd{font:600 .82em/1 inherit;font-family:inherit;margin-left:.45em;padding:.2em .45em;border:1px solid currentColor;border-radius:.35em;background:transparent;color:inherit}
 .mxfo{height:100%;display:flex;align-items:center;gap:.6em;color:#123039;white-space:nowrap}
 math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Noto Sans Math",math;font-weight:400;letter-spacing:0;font-size:1.08em}
 math.mxb{math-style:normal}.mxOn{line-height:1.5;color:#123039}.math.mxOn{color:#075b58;font-size:calc(1.4rem * var(--fs));max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.15em 0}
@@ -1609,6 +1618,27 @@ window.__hubHash=location.hash;addEventListener('keydown',function(e){if(window.
 <section id="printDeck" hidden></section>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="dhead between"><h2 id="modalTitle"></h2><button class="ic" data-go="close" data-icon="x" title="Close"></button></div><div class="find"><input id="find" placeholder="Search by topic or lesson number" aria-label="Search"></div><div id="list" class="list"></div></dialog>
 <div id="toast" hidden role="status"></div><div id="pointer" hidden></div><div id="black" hidden></div>
+<script id="copyCode">
+// Copy button at the top right of every Python block.
+(()=>{
+ const put=async t=>{try{await navigator.clipboard.writeText(t);return true}catch{
+  const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';(document.querySelector('dialog[open]')||document.body).append(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch{}a.remove();return ok}};
+ const wrap=p=>{
+  if(p.parentElement?.classList.contains('codeBox'))return;
+  const box=document.createElement('div'),b=document.createElement('button');box.className='codeBox';b.type='button';b.className='copyCode';b.textContent='Copy';b.title='Copy the code';b.setAttribute('aria-live','polite');
+  p.before(box);box.append(p,b);p.style.setProperty('padding-top','2.75rem','important');b.style.top=p.offsetTop+(p.classList.contains('pyLine')?4:8)+'px'
+ };
+ const run=async(b,text,label)=>{const ok=await put(text);label.textContent=ok?'Copied ✓':'Select and copy';b.classList.toggle('done',ok);clearTimeout(b.wait);b.wait=setTimeout(()=>{label.textContent='Copy';b.classList.remove('done')},1600)};
+ const act=e=>{
+  const b=e.target.closest?.('.copyCode,.copySvg');if(!b)return;
+  if(e.type==='keydown'&&(!b.matches('.copySvg')||!['Enter',' '].includes(e.key)))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  if(b.matches('.copySvg'))run(b,b.dataset.code,b.querySelector('text'));else run(b,b.parentElement.querySelector('pre').textContent,b)
+ };
+ window.addEventListener('click',act,true);window.addEventListener('keydown',act,true);
+ new MutationObserver(l=>{for(const m of l)for(const n of m.addedNodes)if(n.nodeType===1&&n.isConnected){if(n.matches('pre.mlPython'))wrap(n);n.querySelectorAll('pre.mlPython').forEach(wrap)}}).observe(document.documentElement,{childList:true,subtree:true})
+})();
+</script>
 <script id="mathText">
 // ---- Typeset equations. Plain formulas in the course text become MathML: real fractions, powers, indices and sums.
 window.mathText=(()=>{
@@ -1770,7 +1800,7 @@ window.mathText=(()=>{
   if(e.querySelector('math'))return;
   let s='',kids=[...e.childNodes],head='';
   for(const n of kids){if(n.nodeType===3)s+=n.data;else if(n.nodeType===1&&/^(SUP|SUB)$/.test(n.tagName))s+=(n.tagName==='SUP'?'^{':'_{')+n.textContent+'}';else if(n.nodeType===1&&/^(SMALL|B)$/.test(n.tagName)&&!s.trim())head+=n.outerHTML;else return}
-  const h=formula(s);if(h){e.innerHTML=head+h;e.classList.add('mxOn');const w=e.clientWidth,W=e.scrollWidth;if(w&&W>w+1)e.querySelectorAll('.mxw').forEach(x=>x.style.fontSize=Math.max(.68,w/W*.98)+'em')}else if(/^\s*\w+\(.*=/.test(s))e.classList.add('mxCode')
+  const h=formula(s);if(h){e.innerHTML=head+h;e.classList.add('mxOn');const w=e.clientWidth,W=e.scrollWidth;if(w&&W>w+1)e.querySelectorAll('.mxw').forEach(x=>x.style.fontSize=Math.max(.68,w/W*.98)+'em')}else if(/^\s*\w+\(.*=/.test(s)&&!e.querySelector('pre'))e.innerHTML=head+'<pre class="mlPython pyLine">'+pythonHTML(s.trim().replace(/\s*→\s*(.*)$/,'\n# $1'),false)+'</pre>'
  }
  function text(n){
   const e=n.parentElement;if(!e||e.closest(SKIP))return;const g=e.closest('svg');if(g&&!e.closest('foreignObject'))return;
@@ -2268,6 +2298,9 @@ let idx=0,mode='lecture',orig=1,playback=null,focus=false,zoom=1,dialogMode='',p
 // Displayed lesson numbers. Part 6 takes 107-116, course lesson 107 is its fourth lesson and the exercises start at 117.
 const no6=n=>{n=+n;return n<107?n:n===107?110:n+9};
 const range6=(a,b)=>a<107&&b>=107?a+'–106, '+(b===107?'110':no6(b)):no6(a)+'–'+no6(b);
+const lectureTotal=()=>pages.length-1;
+function progressLecture(){return units.filter(u=>u.items.length).map(u=>{const a=u.items[0].index,c=u.items.length,t=topicLabel26(chapters.indexOf(u.title))+' · '+u.title;return '<button data-slide="'+a+'" title="'+t+'" aria-label="Jump to '+t+'" style="flex:'+c+';--fill:'+clamp((idx+1-a)/c*100,0,100)+'%"></button>'}).join('')}
+function labFooter(k,n){$('number').parentElement.hidden=false;$('number').value=pad(k+1);$('total').textContent=pad(n)}
 function progress6(at){
  const seg=groups.map(([a,t])=>[no6(a),t,'data-page="'+a+'"']);seg.push([107,'Part 6 · Deep learning','data-dl="1"']);seg.sort((x,y)=>x[0]-y[0]);
  return seg.map(([a,t,d],i)=>{const count=(seg[i+1]?.[0]||132)-a;return '<button '+d+' title="'+t+'" aria-label="Jump to '+t+'" style="flex:'+count+';--fill:'+clamp((at+1-a)/count*100,0,100)+'%"></button>'}).join('')
@@ -2311,7 +2344,7 @@ function labTools(s){
  return b+icButton('focus',focus?'shrink':'full',focus?'Show lesson (Z)':'Enlarge chart (Z)')
 }
 function renderLesson(s){
- page.innerHTML='<div class="copy"><div class="over">'+(inLab?'Lab':'')+' '+topicLabel26(s.ch)+' <em>/</em> '+chapters[s.ch]+'</div><h1>'+s.title+'</h1><p class="lead">'+s.lead+'</p>'+(s.math?'<div class="math">'+s.math+'</div>':'')+'<div class="check" id="check" aria-live="polite"></div></div><div class="lab"><div class="labhead"><h2>'+s.lab+'</h2><div class="flex">'+labTools(s)+'</div></div><div class="viz" id="viz"></div><div class="status" id="status"></div>'+(s.quiz?'<div id="choices" class="choices"></div>':s.controls.length?'<div class="controls">'+controlsHTML(s)+'</div>':'')+'</div>';
+ page.innerHTML='<div class="copy"><div class="over">'+(inLab?'Lab':'')+' '+topicLabel26(s.ch)+' · '+chapters[s.ch]+' <em>/</em> '+pad(s.index||idx)+'</div><h1>'+s.title+'</h1><p class="lead">'+s.lead+'</p>'+(s.math?'<div class="math">'+s.math+'</div>':'')+'<div class="check" id="check" aria-live="polite"></div></div><div class="lab"><div class="labhead"><h2>'+s.lab+'</h2><div class="flex">'+labTools(s)+'</div></div><div class="viz" id="viz"></div><div class="status" id="status"></div>'+(s.quiz?'<div id="choices" class="choices"></div>':s.controls.length?'<div class="controls">'+controlsHTML(s)+'</div>':'')+'</div>';
  update()
 }
 function update(){
@@ -2336,11 +2369,10 @@ function render(){
  if(!isLecture())renderCourse28();
  else if(!idx)renderHome();else renderLesson(s);
  if(window.part6Footer?.())return;
- $('number').value=pad(isLecture()?position():no6(orig));$('total').textContent=pad(isLecture()?total():131);$('prev').disabled=isLecture()?!idx:orig===1;
+ $('number').value=pad(isLecture()?idx:no6(orig));$('total').textContent=pad(isLecture()?lectureTotal():131);$('prev').disabled=isLecture()?!idx:orig===1;
  let end=isLecture()?idx===pages.length-1:orig===122;
- $('next').innerHTML='<span>'+(end?'Chapters':position()===total()&&isLecture()?'Next chapter':'Next')+'</span>'+icon('right');$('next').disabled=false;
- let a=isLecture()?units[activeChapter].items.map(p=>[p.no,p.title]):groups;
- $('progress').innerHTML=!isLecture()?progress6(no6(orig)):a.map(([start,t],i)=>{let count=(a[i+1]?.[0]||total()+1)-start;return '<button data-page="'+start+'" title="'+t+'" aria-label="Jump to '+t+'" style="flex:'+count+';--fill:'+clamp((position()+1-start)/count*100,0,100)+'%"></button>'}).join('');
+ $('next').innerHTML='<span>'+(end?'Chapters':'Next')+'</span>'+icon('right');$('next').disabled=false;
+ $('progress').innerHTML=isLecture()?progressLecture():progress6(no6(orig));
  $('ref').innerHTML=icon(isLecture()?'book':focus?'shrink':'full')+'<span>'+(isLecture()?(returnFrom?'Back to lesson '+no6(returnFrom):'Course '+no6(s.ref)):walk27?'Back to chart':focus?'Show lesson':'Enlarge')+'</span>';$('ref').title=isLecture()?'Show course lesson '+no6(returnFrom||s.ref):'Toggle visual size (Z)';
  $('outline').innerHTML=icon('book')+'<span>Outline</span>';$('number').parentElement.hidden=false;
  setPace();page.classList.add('in');if(document.activeElement!==document.body)document.activeElement.blur();
@@ -2368,11 +2400,11 @@ function listMenu(){
  function section(t){if(t!==group){group=t;html+='<h3>'+t+'</h3>'}}
  if(dialogMode==='terms'){html=termList(q)}else if(dialogMode==='settings'){
  html='<div class="settings"><div class="between"><b>Lecture text</b><div class="seg">'+[.92,1,1.14].map((v,i)=>'<button data-zoom="'+v+'" aria-pressed="'+(zoom===v)+'">'+['Compact','Standard','Large'][i]+'</button>').join('')+'</div></div><div class="between"><b>High contrast</b><button data-go="contrast" aria-pressed="'+document.body.classList.contains('contrast')+'">'+(document.body.classList.contains('contrast')?'High':'Standard')+'</button></div>';
- html+=[['Explanation / glossary','E  /  G'],['Previous or next','←  →   /   PgUp  PgDn'],['Chapters / search lessons','H  /  O'],['Full screen / enlarge a chart','F  /  Z'],['Answer / reset experiment','A  /  R'],['Pin settings / compare','K'],['Laser pointer / draw / clear','L  /  D  /  C'],['Blank the screen / export PDF','B  /  P']].map(([a,b])=>'<div class="between"><span>'+a+'</span><kbd>'+b+'</kbd></div>').join('')+'</div><h3>Teaching with ML Studio</h3><p>Course contains 131 illustrated lessons. Change the values below each visual. Calculate opens a numerical walkthrough where available. Interactive offers extra practice. Each chapter has its own lesson numbers. Lab opens the full experiment. Use Exercise for guided practice. Each studio keeps its settings during the session. Pin settings, change a value and click Compare to see both plots.</p><p>Course and instructor · '+person+' · Euromed Polytechnic School. Course sequence and examples are adapted from <i>Foundations of AI, Machine Learning &amp; Deep Learning · ML Studio</i>. Simulated examples illustrate the methods. A dash in a metric denotes an undefined result.</p>'
+ html+=[['Explanation / glossary','E  /  G'],['Previous or next','←  →   /   PgUp  PgDn'],['Chapters / search lessons','H  /  O'],['Full screen / enlarge a chart','F  /  Z'],['Answer / reset experiment','A  /  R'],['Pin settings / compare','K'],['Laser pointer / draw / clear','L  /  D  /  C'],['Blank the screen / export PDF','B  /  P']].map(([a,b])=>'<div class="between"><span>'+a+'</span><kbd>'+b+'</kbd></div>').join('')+'</div><h3>Teaching with ML Studio</h3><p>Course contains 131 illustrated lessons. Change the values below each visual. Calculate opens a numerical walkthrough where available. Interactive offers extra practice in '+lectureTotal()+' numbered lessons. Lab opens the full experiment. Use Exercise for guided practice. Each studio keeps its settings during the session. Pin settings, change a value and click Compare to see both plots.</p><p>Course and instructor · '+person+' · Euromed Polytechnic School. Course sequence and examples are adapted from <i>Foundations of AI, Machine Learning &amp; Deep Learning · ML Studio</i>. Simulated examples illustrate the methods. A dash in a metric denotes an undefined result.</p>'
  }else if(dialogMode==='workshops'){
  html=studioLibrary(q);
  }else if(isLecture()||dialogMode==='activities'){
- for(let p of pages.slice(1)){let t=p.title,h=topicLabel26(p.ch)+' / '+chapters[p.ch];if(q&&!(t+' '+h+' '+p.lab+' '+p.lead+' '+p.no).toLowerCase().includes(q))continue;section(h);html+='<button data-slide="'+p.index+'" class="'+(idx===p.index?'selected':'')+'"><span class="idx">'+pad(p.no)+'</span>'+t+(p.index===idx?icon('ok'):'')+'</button>'}
+ for(let p of pages.slice(1)){let t=p.title,h=topicLabel26(p.ch)+' · '+chapters[p.ch];if(q&&!(t+' '+h+' '+p.lab+' '+p.lead+' '+p.index).toLowerCase().includes(q))continue;section(h);html+='<button data-slide="'+p.index+'" class="'+(idx===p.index?'selected':'')+'"><span class="idx">'+pad(p.index)+'</span>'+t+(p.index===idx?icon('ok'):'')+'</button>'}
  }else{
  for(let i=1;i<=122;i++){if(i===107)continue;if(i===108)for(let [n,t,active] of window.part6Outline?.()||[]){if(q&&!(106+n+' deep learning '+t).toLowerCase().includes(q))continue;section('Part 6 · Deep learning');html+='<button data-dl="'+n+'" class="'+(active?'selected':'')+'"><span class="idx">'+pad(106+n)+'</span>'+clean(t)+'</button>'}let h=groups.filter(([a])=>a<=i).at(-1)[1],t=pack.labels[i];if(q&&!(!isNaN(q)?+q===no6(i):(t+' '+h+' '+coursePath[i].join(' ')+' '+scenes[i].caption).toLowerCase().includes(q)))continue;section(h);html+='<button data-page="'+i+'" class="'+(orig===i?'selected':'')+'"><span class="idx">'+pad(no6(i))+'</span>'+clean(t)+'</button>'}
  }
@@ -2391,7 +2423,7 @@ function cmd(a){
  case 'prev':turn(-1);break;
  case 'next':turn(1);break;
  case 'originals':go(orig,'originals');break;
- case 'ref':if(networkOpen){if(network.kind==='ann')network.close();else showMenu('workshops');return}if(isLecture())go(returnFrom||s.ref,'originals');else cmd('focus');break;
+ case 'ref':if(networkOpen){showMenu('workshops');return}if(isLecture())go(returnFrom||s.ref,'originals');else cmd('focus');break;
  case 'workshops':case 'outline':case 'settings':showMenu(networkOpen&&a==='outline'?'workshops':a);break;
  case 'close':modal.close();break;
  case 'linked':selectSlide(idx,true);break;
@@ -2509,8 +2541,8 @@ function createNetwork(printOnly=false){
  page.className='network';document.body.classList.add('neural');
  let label=['Choose a dataset','Build the network','Train the model','Evaluate the model','Reproduce the run'][viewIndex];
  page.innerHTML='<div class="nbar"><div class="over">Neural network studio</div><nav>'+names.map((t,i)=>'<button data-nn="tab" data-value="'+i+'" aria-pressed="'+(i===viewIndex)+'">'+t+'</button>').join('')+'</nav><div class="barEnd"><button id="coachBtn" data-go="explain" aria-pressed="false" title="Explain this lab (E)">'+icon('book')+'Explain</button><button data-nn="close">'+icon('x')+'Close lab</button></div></div><div class="nlayout"><div class="nsettings"><h1>'+label+'</h1>'+panel()+'</div><div class="lab nresult"><div class="labhead"><h2>'+labName()+'</h2><div class="flex"><span class="epoch" id="epoch"></span>'+icButton('reset','reset','Reset weights')+'</div></div>'+(viewIndex===4?'<pre class="mlPython" id="nnsource"></pre>':'<div class="viz" id="nnplot"></div><div id="nstats" class="status"></div>')+'<div class="nrun"><button class="primary" data-nn="play" id="nnplay">'+icon('play')+'Play</button><button data-nn="one">Step</button><button data-nn="ten">+10 epochs</button><button data-nn="reset">Start over</button></div></div></div>';
- $('number').parentElement.hidden=true;$('progress').innerHTML=names.map((t,j)=>'<button data-nn="tab" data-value="'+j+'" title="'+t+'" aria-label="'+t+'" style="--fill:'+(j<=viewIndex?'100%':'0%')+'"></button>').join('');
- $('prev').disabled=false;$('next').disabled=false;$('next').innerHTML='<span>'+(names[viewIndex+1]||'Back')+'</span>'+icon('right');$('ref').innerHTML=icon('left')+'<span>Close lab</span>';$('ref').title='Close lab';$('outline').innerHTML=icon('book')+'<span>Outline</span>';
+ labFooter(viewIndex,names.length);$('progress').innerHTML=names.map((t,j)=>'<button data-nn="tab" data-value="'+j+'" title="'+t+'" aria-label="'+t+'" style="--fill:'+(j<=viewIndex?'100%':'0%')+'"></button>').join('');
+ $('prev').disabled=false;$('next').disabled=false;$('next').innerHTML='<span>'+(names[viewIndex+1]||'Back')+'</span>'+icon('right');$('ref').innerHTML=icon('grid')+'<span>All labs</span>';$('ref').title='All labs';$('outline').innerHTML=icon('book')+'<span>Outline</span>';
  if($('nnsource'))$('nnsource').innerHTML=pythonHTML(source());injectTrial('ann');
  draw()
  }
@@ -3659,7 +3691,7 @@ const network=(()=>{
   if(isAnn()){neural.render();return}
   let t=lab.tabs;document.title=title()+' · '+t[tab]+' · ML Studio';page.setAttribute('aria-label',document.title);
   page.className='network work26';page.innerHTML='<div class="nbar"><div class="over">'+clean(title())+'</div><nav>'+t.map((name,i)=>wb('tab',name,i,false,'aria-pressed="'+(i===tab)+'"')).join('')+'</nav><div class="barEnd"><button id="coachBtn" data-go="explain" aria-pressed="false" title="Explain this lab (E)">'+icon('book')+'Explain</button>'+wb('close',icon('x')+'Close lab')+'</div></div><div class="nlayout"><div class="nsettings" id="wSettings"></div><div class="lab nresult"><div class="labhead"><h2 id="wTitle"></h2><div class="flex"><span class="epoch" id="wEpoch"></span>'+icButton('reset','reset','Reset (R)')+'</div></div><div class="viz" id="wPlot"></div><div class="status" id="wStats"></div><div class="nrun" id="wRun"></div></div></div>';
-  $('number').parentElement.hidden=true;$('progress').innerHTML=t.map((name,j)=>wb('tab','',j,false,'title="'+name+'" aria-label="'+name+'" style="--fill:'+(j<=tab?'100%':'0%')+'"')).join('');
+  labFooter(tab,t.length);$('progress').innerHTML=t.map((name,j)=>wb('tab','',j,false,'title="'+name+'" aria-label="'+name+'" style="--fill:'+(j<=tab?'100%':'0%')+'"')).join('');
   $('next').disabled=$('prev').disabled=false;$('next').innerHTML='<span>'+(t[tab+1]||'Back')+'</span>'+icon('right');$('ref').innerHTML=icon('grid')+'<span>All labs</span>';$('ref').title='All labs';$('outline').innerHTML=icon('book')+'<span>Outline</span>';paint()
  }
  function paint(short=false){
@@ -3920,7 +3952,7 @@ function helpActions(back,tweak){
 }
 function fillGuide(s,metrics){
  let c=page.querySelector('.copy'),i=s.index,notes=lessonNotes[i];
- c.classList.add('studySteps');c.innerHTML='<div class="over">'+topicLabel26(s.ch)+' <em>/</em> '+chapters[s.ch]+'</div><h1>'+s.title+'</h1>'+stepBox(1,'Read the visual',notes[1])+stepBox(2,s.controls.length?'With your settings':'Worked example',miniLesson(i,s.values,metrics))+stepBox(3,s.controls.length?'What to try':'What to remember',notes[2])+helpActions('Lesson',guideTry[i]?(s.before?'Restore':'Try example'):null);setPace()
+ c.classList.add('studySteps');c.innerHTML='<div class="over">'+topicLabel26(s.ch)+' · '+chapters[s.ch]+' <em>/</em> '+pad(s.index||idx)+'</div><h1>'+s.title+'</h1>'+stepBox(1,'Read the visual',notes[1])+stepBox(2,s.controls.length?'With your settings':'Worked example',miniLesson(i,s.values,metrics))+stepBox(3,s.controls.length?'What to try':'What to remember',notes[2])+helpActions('Lesson',guideTry[i]?(s.before?'Restore':'Try example'):null);setPace()
 }
 const workshopRead={
  ann:['The background shows what the network predicts throughout the input plane. At epoch zero the weights are random. Compare the predicted regions with the samples after training.','Follow a signal from inputs to the hidden layers and then to the output. Each link has a weight. The bias shifts a unit’s response.','An epoch is one pass through the training set. The optimizer changes weights using mini-batches. Compare the two loss curves at the same epoch.','Validation measures performance on examples excluded from weight updates. Choose a model using this split, then reveal the test score once.'],
@@ -4509,8 +4541,10 @@ function pearson28(i,j){
  return sum(a.map((x,k)=>(x-u)*(b[k]-v)))/Math.sqrt(sum(a.map(x=>sq(x-u)))*sum(b.map(x=>sq(x-v))))
 }
 function code28(n,caption,lines,lab){
- scene(n,caption,({step})=>{let b=rect(28,22,704,311,'#132f38',21)+dot(62,56,5,lime,'none')+tx(82,62,'PYTHON',16,'#b3e6da',680,'start'),gap=min(49,230/lines.length);
- lines.forEach(([l],i)=>{let y=99+i*gap,a=step===i+1;b+=(a?rect(44,y-22,669,33,'#28545b',6):'')+tx(61,y,i+1,16,a?'#84e2c6':'#88a7ad',550,'start')+tx(97,y,l,min(18,945/l.length),a?'#a5efd5':'#f0f6fa',530,'start','font-family="Consolas,monospace"')});
+ const tone=['#246944','#a12c26','#143ac4','#7934ac','#005e88','#006659','','#92337c'],size=min(22,620/(max(...lines.map(([l])=>l.length))*.56));
+ const paintCode=l=>pythonHTML(l,false).replace(/<span class="py(\d)">/g,(_,k)=>'<tspan fill="'+tone[k]+'" stroke="'+tone[k]+'"'+(k==='2'||k==='4'?' font-weight="700"':'')+'>').replaceAll('</span>','</tspan>');
+ scene(n,caption,({step})=>{let b=rect(28,22,704,311,'#cdd9e4',14)+rect(29,23,702,309,'#fbfcfe',13)+rect(29,23,702,40,'#edf2f7',13)+rect(29,50,702,13,'#edf2f7')+rect(28,34,5,287,'#127a76',2)+tx(52,49,'Python',17,'#127a76',680,'start')+'<g class="copySvg" role="button" tabindex="0" aria-label="Copy the code" data-code="'+clean(lines.map(([l])=>l).join('\n')).replaceAll('"','&quot;').replaceAll('\n','&#10;')+'">'+rect(630,29,90,28,'#fff',7,'stroke="#b9ccd6"')+tx(675,48,'Copy',14.5,'#0b655e',650)+'</g>',gap=min(49,250/lines.length);
+ lines.forEach(([l],i)=>{let y=94+i*gap,a=step===i+1;b+=(a?rect(38,y-21,686,32,'#dcefeb',6)+rect(38,y-21,4,32,'#127a76',2):'')+'<g class="codeSvg"><text x="72" y="'+y+'" text-anchor="end" font-size="16" fill="'+(a?'#127a76':'#8496a5')+'">'+(i+1)+'</text><text x="92" y="'+y+'" font-size="'+size.toFixed(1)+'" font-weight="500" fill="#172741" stroke="#172741" xml:space="preserve">'+paintCode(l)+'</text></g>'});
  return s28(b,lines[step-1][1])},[int28('step','Read the code one line at a time',1,lines.length,1)],lab)
 }
 function coursePrep28(){
@@ -5553,7 +5587,7 @@ function vRecap(){
 function printSheet(){
  let w=window.open('','_blank');if(!w){toast('Allow pop-ups to print the formula sheet.');return}
  let css='body{font:12px/1.4 "Segoe UI",Arial,sans-serif;color:#132f38;margin:14mm}h1{font-size:20px;margin:0 0 4px}h2{font-size:14px;margin:0 0 4px;color:#00796f}.g{columns:2;column-gap:10mm}section{break-inside:avoid;border:1px solid #d5e1de;border-radius:6px;padding:8px 10px;margin:0 0 8px}ul{margin:4px 0;padding-left:16px}.f{font-family:Cambria,Georgia,serif;color:#075b58;margin:2px 0}.f b{font:600 10px "Segoe UI",Arial;color:#49626b;display:block}p{margin:0 0 8px;color:#49626b}';
- let html='<!doctype html><html><head><meta charset="utf-8"><title>AI &amp; ML · Formula sheet</title><style>math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.15em}.mxsep{display:inline-block;width:1.7em}.mxw{display:inline-block;padding:.12em 0}'+css+'</style></head><body><h1>Foundations of AI, Machine Learning &amp; Deep Learning · Part 1 formula sheet</h1><p>'+esc(person)+' · Euromed Polytechnic School</p><div class="g">'+STAGES.map((st,i)=>'<section><h2>'+pad(i+1)+' · '+esc(st.title)+'</h2><ul>'+st.ideas.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+st.formulas.map(([k,v])=>'<div class="f"><b>'+esc(k)+'</b>'+mathText.block(v)+'</div>').join('')+'</section>').join('')+'</div></body></html>';
+ let html='<!doctype html><html><head><meta charset="utf-8"><title>AI &amp; ML · Formula sheet</title><style>math{font-family:"Cambria Math","STIX Two Math",math;font-size:1.15em}.mxsep{display:inline-block;width:1.7em}.mxw{display:inline-block;padding:.12em 0}'+css+'</style></head><body><h1>Foundations of AI, Machine Learning &amp; Deep Learning · Part 1 formula sheet</h1><p>'+esc(person)+' · Euromed Polytechnic School</p><div class="g">'+STAGES.map((st,i)=>'<section><h2>'+pad(i+1)+' · '+esc(st.title)+'</h2><ul>'+st.ideas.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul>'+st.formulas.map(([k,v])=>'<div class="f"><b>'+esc(k)+'</b>'+(/^\w+\(.*=/.test(v)?'<code>'+esc(v)+'</code>':mathText.block(v))+'</div>').join('')+'</section>').join('')+'</div></body></html>';
  w.document.open();w.document.write(html);w.document.close();setTimeout(()=>{try{w.focus();w.print()}catch{}},300)
 }
 
@@ -5695,7 +5729,7 @@ function vSources(){
 }
 function vCode(){
  return '<div class="card" style="margin-bottom:1rem"><h2>Code corner</h2><p class="muted" style="margin-top:.3rem;max-width:56rem">The Python code shown in the course, ready to copy into a notebook. Read each snippet and answer the question before revealing it.</p></div><div class="cols" style="grid-template-columns:repeat(auto-fill,minmax(32rem,1fr))">'+
- CODE.map(([t,ref,stg,code,q,a],k)=>'<div class="card codecard"><div class="between"><span class="tag">'+esc(stageOf(stg).short)+'</span><div class="row">'+slideBtn(ref)+'<button class="go" data-h="copy" data-v="'+k+'">Copy</button></div></div><h3 style="margin-top:.3rem">'+esc(t)+'</h3><pre class="mlPython">'+pythonHTML(code)+'</pre><p style="margin-top:.6rem;font-weight:600">'+esc(q)+'</p><div class="why" id="codeA'+k+'" hidden>'+esc(a)+'</div><button class="go" data-h="codeA" data-v="'+k+'">Show the answer</button></div>').join('')+'</div>'
+ CODE.map(([t,ref,stg,code,q,a],k)=>'<div class="card codecard"><div class="between"><span class="tag">'+esc(stageOf(stg).short)+'</span><div class="row">'+slideBtn(ref)+'</div></div><h3 style="margin-top:.3rem">'+esc(t)+'</h3><pre class="mlPython">'+pythonHTML(code)+'</pre><p style="margin-top:.6rem;font-weight:600">'+esc(q)+'</p><div class="why" id="codeA'+k+'" hidden>'+esc(a)+'</div><button class="go" data-h="codeA" data-v="'+k+'">Show the answer</button></div>').join('')+'</div>'
 }
 // worked examples (added to Hands-on)
 const mm=(c)=>{let v=SCALE.rows.map(r=>r[c]),lo=Math.min(...v),hi=Math.max(...v);return [lo,hi]};
@@ -7930,7 +7964,7 @@ window.prepareWorksheet=async function(){
 // ---- outline dialog + settings dialog additions
 {const lm=listMenu;listMenu=function(){
  let r=lm.apply(this,arguments),l=$('list');if(!l)return r;
- if(dialogMode==='outline'&&!isLecture()&&!networkOpen&&!l.querySelector('.v42deckbtn'))l.insertAdjacentHTML('afterbegin','<button class="v42deckbtn" data-v42="deck">'+icon('deck')+'<span>Browse all 122 lessons by topic or progress (V)</span></button>');
+ if(dialogMode==='outline'&&!isLecture()&&!networkOpen&&!l.querySelector('.v42deckbtn'))l.insertAdjacentHTML('afterbegin','<button class="v42deckbtn" data-v42="deck">'+icon('deck')+'<span>Browse lessons by topic or progress (V)</span></button>');
  if(dialogMode==='settings'&&!l.querySelector('.v42app'))l.insertAdjacentHTML('beforeend',appBlock());
  return r}}
 let deferredInstall=null;
@@ -8447,7 +8481,7 @@ function setOpen(code){let l=setParse(code);if(!l.length)return toast('No matchi
 
 
 
-const KB=[['Navigation',[[['←','→'],'Previous or next lesson'],[['H'],'Chapters'],[['V'],'Browse lessons'],[['O'],'Outline'],[['F'],'Full screen'],[['Q'],'Open on phone'] ]],['Learning',[[['E'],'Explain'],[['A'],'Answer'],[['R'],'Restore the example'],[['G'],'Glossary'],[['Z'],'Enlarge the chart'],[['P'],'Export PDF'] ]],['Practice',[[['Enter'],'Check your answer'],[['Esc'],'Close']]]];
+const KB=[['Navigation',[[['←','→'],'Previous or next lesson'],[['H'],'Chapters'],[['V'],'Browse lessons'],[['O'],'Outline'],[['F'],'Full screen'],[['Q'],'Open on phone'] ]],['Learning',[[['E'],'Explain'],[['A'],'Answer'],[['R'],'Restore the example'],[['G'],'Glossary'],[['Z'],'Enlarge the chart'],[['Enter'],'Next animation step (Part 6)'],[['P'],'Export PDF'] ]],['Practice',[[['Enter'],'Check your answer'],[['Esc'],'Close']]]];
 
 
 
@@ -9677,11 +9711,25 @@ function scenes6(g){
  if(scan)grid(284,105,40,rows([-1,0,1],3),'Filter');else text(321,165,pooling?'Max →':'ReLU →',1);
  const values=scan?rows([0,3,3],3):pooling?pool:positive,w=Math.sqrt(values.length),cells=grid(476,165-w*25,50,values,scan?'Feature map':pooling?'Pooled map':'After ReLU');
  const span=(side-w+1)*size,box=el('rect',{width:span,height:span,stroke:orange,'stroke-width':4,fill:'none',rx:6});
+ const msg=text(340,309,'',1);
  return t=>{let a=scan&&!j?0:Math.min(values.length-1,Math.floor(t/dur*values.length));set(box,'x',36+a%w*size);set(box,'y',y-2+Math.floor(a/w)*size);cells.forEach((c,i)=>c(i<=a?1:0));msg.textContent=scan?`Patch ${a+1}    ·    ${a%3?3:0} − 0 = ${values[a]}`:pooling?`Window ${a+1}    ·    max(${a%2?'3, 0, 3, 0':'3, 3, 3, 3'}) = 3`:`max(0, ${raw[a]}) = ${values[a]}`}
  }
 }
  return [[big,ml,dl,llm],[0,1,2,3].map(cost),[mlp,cnn,lstm,transformer,auto,gnn,choose],...newUnits6.map((u,id)=>u.stages.map((_,j)=>lessonScene(id,j)))]
 }
+let enterStep=null;
+function onEnterStep(root,next){
+ if(enterStep)window.removeEventListener('keydown',enterStep,true);
+ enterStep=e=>{
+ if(!root.isConnected){window.removeEventListener('keydown',enterStep,true);enterStep=null;return}
+ if(e.key!=='Enter'||e.repeat||e.isComposing||e.ctrlKey||e.altKey||e.metaKey||networkOpen||document.querySelector('dialog[open]')||document.body.classList.contains('hubOpen'))return;
+ const el=e.target;if(el.closest?.('input,textarea,select,a,summary,[contenteditable]'))return;
+ const b=el.closest?.('button');if(b&&!(b.closest('.bioSteps')&&b.getAttribute('aria-pressed')==='true'))return;
+ if(next()){e.preventDefault();e.stopImmediatePropagation()}
+ };
+ window.addEventListener('keydown',enterStep,true)
+}
+const nextLabel6='Next step <kbd>Enter ↵</kbd>',dropFocus=e=>{if(e?.detail)e.currentTarget.blur()};
 function paintIntro6(n){
  const X=INTRO6[n-1],$$=q=>page.querySelector(q);
  page.className='lesson guidedCourse newCourse integrated6 intro6'+(focus?' focus':'');
@@ -9695,15 +9743,16 @@ function paintIntro6(n){
 <div class="time6"><i></i></div>${n===2?'<div class="pick26"><button data-scale6="log">Log scale</button><button data-scale6="lin">Linear scale</button><span class="scaleNote6" aria-live="polite"></span></div>':''}<button id="reset26" hidden></button><p class="labnote26">${X.note}</p>${n===3||n>=6?'<div class="flex"><button class="primary" data-deep-lab="cnn">Open CNN Studio ↗</button>'+(n===3?'<button class="terms" data-deep-lab="lstm">Open LSTM Studio ↗</button>':'')+'</div>':''}</section>`;
  page.querySelectorAll('[data-deep-lab]').forEach(b=>b.onclick=()=>{returnLesson=part6Index;network.launch(b.dataset.deepLab)});
  const root=$$('#viz6'),g=root.querySelector('g'),make=scenes6(g)[n-1],run=$$('.run6'),bar=$$('.time6 i');
- let playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,k=0,t=0,prev=0,raf,update,scale='log',held=false;
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let playing=!still,k=0,t=0,prev=0,raf,update,scale='log';
  const paint=()=>{update(t,scale);bar.style.transform='scaleX('+Math.min(1,t/X.stages[k][1])+')'};
  const stage=(j,at=0)=>{k=j;t=at;g.replaceChildren();update=make[j]();page.querySelectorAll('[data-stage6]').forEach((b,a)=>b.setAttribute('aria-pressed',String(a===j)));page.querySelectorAll('.remarks6>div').forEach((b,a)=>b.classList.toggle('on',a===j));paint()};
- const tick=now=>{if(!root.isConnected||!playing)return;if(prev)t+=Math.min(now-prev,100)/2000;prev=now;if(t>=X.stages[k][1]){if(held||k===X.stages.length-1){t=X.stages[k][1];playing=false;paint();sync();return}stage(k+1)}else paint();raf=requestAnimationFrame(tick)};
- const sync=()=>{cancelAnimationFrame(raf);prev=0;run.innerHTML=playing?'Ⅱ Pause':icon('play')+(t>=X.stages[k][1]?'Replay':'Play');if(playing)raf=requestAnimationFrame(tick)};
- const end=j=>X.stages[j][1];
- page.querySelectorAll('[data-stage6]').forEach(b=>b.onclick=()=>{held=true;const j=+b.dataset.stage6;stage(j,playing?0:end(j));sync()});
- run.onclick=()=>{playing=!playing;if(playing&&t>=end(k))stage(held?k:0);sync()};
- $$('#reset26').onclick=()=>{held=false;playing=true;stage(0);sync()};
+ const tick=now=>{if(!root.isConnected||!playing)return;if(prev)t+=Math.min(now-prev,100)/2000;prev=now;if(t>=X.stages[k][1]){t=X.stages[k][1];playing=false;paint();sync();return}paint();raf=requestAnimationFrame(tick)};
+ const sync=()=>{cancelAnimationFrame(raf);prev=0;run.innerHTML=playing?'Ⅱ Pause':t<X.stages[k][1]?icon('play')+'Play':k<X.stages.length-1?nextLabel6:icon('play')+'Replay';if(playing)raf=requestAnimationFrame(tick)};
+ const end=j=>X.stages[j][1],next=()=>{if(k>=X.stages.length-1)return false;playing=!still;stage(k+1,still?end(k+1):0);sync();return true};
+ page.querySelectorAll('[data-stage6]').forEach(b=>b.onclick=e=>{const j=+b.dataset.stage6;playing=!still;stage(j,still?end(j):0);sync();dropFocus(e)});
+ run.onclick=e=>{dropFocus(e);if(!playing&&t>=end(k)&&next())return;playing=!playing;if(playing&&t>=end(k))stage(0);sync()};
+ onEnterStep(root,next);
+ $$('#reset26').onclick=()=>{playing=true;stage(0);sync()};
  const setScale=s=>{scale=s;page.querySelectorAll('[data-scale6]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scale6===s)));$$('.scaleNote6').textContent=s==='log'?'Equal lengths mean equal multiplications.':'ML and deep learning are there, but too small to see.';paint()};
  stage(0,playing?0:end(0));if(n===2){setScale('log');page.querySelectorAll('[data-scale6]').forEach(b=>b.onclick=()=>setScale(b.dataset.scale6))}
  sync();
@@ -9742,10 +9791,11 @@ cmd=function(a){
 };
 const baseNumber=$('number').onkeydown;
 $('number').onkeydown=function(e){
+ if((networkOpen||isLecture())&&e.key==='Enter'){const n=Number(this.value),max=networkOpen?$('progress').children.length:lectureTotal();if(Number.isInteger(n)&&n>=1&&n<=max){if(networkOpen)$('progress').children[n-1].click();else selectSlide(n)}else{this.value=pad(networkOpen?$('progress').querySelectorAll('[style*="100%"]').length:idx);toast('Enter a number from 1 to '+max)}return}
  if(!isLecture()&&!networkOpen&&e.key==='Enter'){let n=Number(this.value);if(Number.isInteger(n)&&n>=1&&n<=131){if(n<107)go(n,'originals');else if(n<117)show(n-106);else go(n-9,'originals')}else{this.value=pad(part6Active()?106+part6Index:no6(orig));toast('Enter a number from 1 to 131')}return}
  return baseNumber.call(this,e)
 };
-const blurNumber=$('number').onblur;$('number').onblur=function(e){if(part6Active())this.value=pad(106+part6Index);else if(!isLecture())this.value=pad(no6(orig));else blurNumber.call(this,e)};
+const blurNumber=$('number').onblur;$('number').onblur=function(e){if(part6Active())this.value=pad(106+part6Index);else if(!isLecture())this.value=pad(no6(orig));else this.value=pad(networkOpen?$('progress').querySelectorAll('[style*="100%"]').length:idx)};
 renderCourse28=function(){if(part6Active())return paint6(part6Index);return normalCourse.apply(this,arguments)};
 window.part6Outline=()=>titles6.map((t,j)=>[j+1,t,j+1===part6Index]);
 window.part6Footer=function(){
@@ -9836,15 +9886,16 @@ const stages=[['Receive','Dendrites → inputs','Synapses on dendrites receive s
 const list=root.querySelector('.bioSteps'),copy=root.querySelector('.bioCopy'),run=root.querySelector('.runBio');
 list.innerHTML=stages.map(([name],k)=>`<button>${k+1} · ${name}</button>`).join('');
 const tracks=Array.from(root.querySelectorAll('.nerveTrack'),p=>{let c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('r',18);c.setAttribute('fill','url(#spark)');p.parentNode.append(c);return [p,c,p.getTotalLength(),+p.dataset.segment]});
+const stop=()=>current<3?(Math.max(0,current)+1)*4600-1:18400,nextBio=()=>{if(current>=3)return false;elapsed=(current+1)*4600;playing=!matchMedia('(prefers-reduced-motion: reduce)').matches;paint();sync();return true};
 let elapsed=0,previous=0,current=-1,playing=!matchMedia('(prefers-reduced-motion: reduce)').matches,raf;
 function paint(){
 let k=Math.min(3,Math.floor(elapsed/4600)),t=elapsed/4600-k;
 if(current!==k){current=k;list.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));let [,title,desc,eq]=stages[k];copy.innerHTML=`<h3>${title}</h3><p>${desc}</p><strong>${eq}</strong>`}
 for(let [p,c,len,j] of tracks){c.style.display=j===k?'':'none';if(j===k){let pt=p.getPointAtLength(len*(t===1?1:t*2%1));c.setAttribute('cx',pt.x);c.setAttribute('cy',pt.y)}}
 }
-function tick(now){if(!root.isConnected||!playing)return;if(previous)elapsed+=Math.min(now-previous,100)/2;previous=now;if(elapsed>=18400){elapsed=18400;playing=false;sync();return}paint();raf=requestAnimationFrame(tick)}
-function sync(){cancelAnimationFrame(raf);previous=0;run.textContent=playing?'Ⅱ Pause':elapsed>=18400?'▶ Replay':'▶ Play';paint();if(playing)raf=requestAnimationFrame(tick)}
-list.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>{elapsed=(j+.32)*4600;playing=false;sync()});run.onclick=()=>{if(elapsed>=18400)elapsed=0;playing=!playing;sync()};sync()
+function tick(now){if(!root.isConnected||!playing)return;if(previous)elapsed+=Math.min(now-previous,100)/2;previous=now;if(elapsed>=stop()){elapsed=stop();playing=false;sync();return}paint();raf=requestAnimationFrame(tick)}
+function sync(){cancelAnimationFrame(raf);previous=0;run.innerHTML=playing?'Ⅱ Pause':elapsed<stop()?'▶ Play':current<3?nextLabel6:'▶ Replay';paint();if(playing)raf=requestAnimationFrame(tick)}
+list.querySelectorAll('button').forEach((b,j)=>b.onclick=e=>{elapsed=(j+.32)*4600;playing=false;paint();sync();dropFocus(e)});run.onclick=e=>{dropFocus(e);if(!playing&&elapsed>=stop()&&nextBio())return;if(elapsed>=18400){elapsed=0;paint()}playing=!playing;sync()};paint();sync();onEnterStep(root,nextBio)
 }
 if(i===0){biology();$('#bioText6').append($('.bioText'))}
 function explain26(){

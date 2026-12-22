@@ -1562,7 +1562,7 @@ math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math","Noto Sans M
 math.mxb{math-style:normal}.mxOn{line-height:1.5;color:#123039}.math.mxOn{color:#075b58;font-size:calc(1.4rem * var(--fs));max-width:100%;overflow-x:auto;overflow-y:hidden;padding:.15em 0}
 math.mx:not(.mxb):has(mfrac){font-size:1.32em}
 .mxsep{display:inline-block;width:1.7em}.mxw{display:inline-block;white-space:nowrap;vertical-align:baseline}.mxOn .mxw{padding:.16em 0}.formula.mxOn{overflow-x:auto;overflow-y:hidden}.formula small{display:block}.formula.mxCode,.mxCode{font-family:Consolas,Menlo,monospace;font-size:.95rem;overflow-wrap:anywhere}.remarks6 strong.mxOn,.bioCopy strong.mxOn{display:block;font-size:1.22em;color:#123039;font-weight:400}.eq.mxOn{line-height:1.6}
-.gdEq{font-size:1.24rem;line-height:1.5;margin:.5rem 0;color:#123039}.gdRow{display:flex;gap:.8rem}.gdRow .gdField{flex:1;min-width:0}.gdField{display:block}.gdField input{width:100%;margin-top:.35rem;padding:.42em .6em;border:1px solid #bcd0cc;border-radius:.5rem;background:white;font:inherit;color:inherit}.gdData summary{cursor:pointer;color:var(--teal);padding:.4rem 0}
+.gdEq{font-size:1.24rem;line-height:1.5;margin:.5rem 0;color:#123039}.gdRow{display:flex;gap:.8rem}.gdRow .gdField{flex:1;min-width:0}.gdField{display:block}.gdField input{width:100%;margin-top:.35rem;padding:.42em .6em;border:1px solid #bcd0cc;border-radius:.5rem;background:white;font:inherit;color:inherit}.gdField select{width:100%;margin-top:.35rem;padding:.42em .5em;border:1px solid #bcd0cc;border-radius:.5rem;background:white;font:inherit;color:inherit}.cvKernel{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem;max-width:15rem}.cvKernel b{display:none}.cvKernel input{width:100%;padding:.35em;border:1px solid #bcd0cc;border-radius:.45rem;font:inherit;text-align:center;color:inherit;background:white}.cvCell{cursor:pointer}.cvCell:hover rect{stroke:#df8a2f;stroke-width:2.5}.cvRow{flex-wrap:wrap}.cvRow .gdField{flex:1 1 18%}.cvRow .gdField:first-child{flex-basis:100%}@media(max-width:800px){#page.network .nbar nav{flex-wrap:wrap}}.cvKey{display:flex;flex-wrap:wrap;gap:.3rem 1rem;margin:.5rem 0;font-size:.95rem}.cvKey span:before{content:'';display:inline-block;width:.9em;height:.9em;border-radius:3px;background:var(--c);margin-right:.4em;vertical-align:-.08em}.cvRow{gap:.1rem .6rem}#cvUpload{font-size:.9rem}.gdData summary{cursor:pointer;color:var(--teal);padding:.4rem 0}
 .gdBoard{height:100%;display:grid;grid-template-rows:1fr 1fr;gap:10px;font-size:22px}.gdBoard section{border-left:4px solid var(--teal);background:#f3f8f6;border-radius:0 10px 10px 0;padding:8px 18px;display:flex;flex-direction:column;justify-content:space-evenly;min-width:0}.gdBoard .two{border-color:#df5b35;background:#fcf4f0}.gdBoard h3{font-size:16px;margin:0;color:#0b6c65}.gdBoard .two h3{color:#a8421f}.gdBoard .mxw{max-width:none}.gdBoard .gdEq{white-space:nowrap;margin:0;line-height:1.25}.gdOut strong{font-size:1.15em;color:#0b6c65;background:white;border-radius:7px;padding:.08em .45em}.gdBoard .two strong{color:#a8421f}
 </style>
 </head>
@@ -3382,7 +3382,8 @@ function guidedStudio(s){
  {id:'ann',hash:'ann18-train',title:'07 · Neural network depth',task:'Choose binary circle classification. Train a network with zero hidden layers (A), then one or more hidden layers (B). Keep other settings and epoch count the same.',hint:'Use the same seed, training duration and optimizer.',change:'H',check:(a,b)=>a.cfg.task==='binary'&&a.cfg.dataset==='circle'&&Array.isArray(a.cfg.H)&&Array.isArray(b.cfg.H)&&a.cfg.H.length===0&&b.cfg.H.length>0&&a.epoch===b.epoch,why:'Same binary circle experiment and epochs; zero → hidden layers'},
  {id:'project',hash:'project19-4',title:'08 · Engineering model selection',task:'Train all four models on Building energy (A). Change only tree maximum depth and retrain (B). Compare validation MSE across models.',hint:'Use the same dataset, features and preprocessing.',change:'depth',check:(a,b)=>a.dataset==='Building energy'&&b.dataset==='Building energy'&&a.cfg.depth!==b.cfg.depth&&a.signature===b.signature,why:'Same building data and preparation; different tree depth'}];
 const catalog={
- cnn:['CNN Studio','Image classification · Filters and feature maps',7],
+ conv:['Convolution lab','Filters, padding, stride, pooling and parameters',7],
+ cnn:['CNN Studio','Train a CNN to recognize stripes',7],
  lstm:['LSTM Studio','Sequence classification · Gates and memory',7],
  ann:['Neural networks','Train, evaluate and export a network · Part 6',7],
  kmeans:['K-means clustering','Centroids, inertia and silhouette',4],
@@ -3409,6 +3410,7 @@ function tinyArt(k){
  const q=(x,y,r=3,col=teal)=>dot(x,y,r,col,'none');
  let v='';
  if(k==='cnn')v=seq(16,i=>rect(4+12*(i%4),2+12*Math.floor(i/4),10,10,i%4===2?teal:'#cbe6e0',2)).join('');
+ else if(k==='conv')v=seq(16,i=>rect(2+9*(i%4),6+9*Math.floor(i/4),8,8,i%4<2?'#cbe6e0':teal,1.5)).join('')+rect(1,5,28,28,'none',2,'stroke="'+coral+'" stroke-width="2.6"')+seq(4,i=>rect(41+9*(i%2),15+9*Math.floor(i/2),8,8,i%2?teal:'#cbe6e0',1.5)).join('');
  else if(k==='lstm')v=line(6,25,54,25,teal,3)+seq(3,i=>rect(2+20*i,17,16,16,i===1?coral:teal,4)+path('M'+(6+20*i)+' 17v-9h9v9',teal,2)).join('');
  else if(['ann','forward','keras'].includes(k)){for(let i=0;i<3;i++)for(let j=0;j<4;j++)v+=line(9,10+14*i,30,5+13*j,'#84bcb2',1.4)+line(30,5+13*j,52,16+16*(i%2),'#b8cbc9',1);
  v+=seq(3,i=>q(9,10+14*i,3.6)).join('')+seq(4,i=>q(30,5+i*13,3.5,ink)).join('')+q(52,16,4,coral)+q(52,32,4,coral)}
@@ -3422,7 +3424,7 @@ let browserTab=0;
 function studioLibrary(q){
  const nav='<div class="libnav">'+['Studios','Guided exercises · '+allLabs.length,'Practice & review'].map((a,i)=>'<button data-wx="library" data-value="'+i+'" aria-pressed="'+(browserTab===i)+'">'+a+'</button>').join('')+'</div>';
  let entries=Object.entries(catalog).filter(([id])=>id!=='keras').filter(([id,[a,b]])=>q?(a+' '+b+' '+id).toLowerCase().includes(q):!browserTab?!['study','trials'].includes(id):browserTab===2&&['study','trials'].includes(id));
- const groups=[['Part 1 · Introduction to AI','bandit'],['Part 2 · Data preparation','prep','scale'],['Part 3 · ML fundamentals','kmeans'],['Part 4 · Linear regression','linear','multiple','poly','gdhand','optim'],['Part 5 · Classification','logistic','svm','iris'],['Part 6 · Deep learning','forward','ann','cnn','lstm'],['Practice & review','project','study','trials']];
+ const groups=[['Part 1 · Introduction to AI','bandit'],['Part 2 · Data preparation','prep','scale'],['Part 3 · ML fundamentals','kmeans'],['Part 4 · Linear regression','linear','multiple','poly','gdhand','optim'],['Part 5 · Classification','logistic','svm','iris'],['Part 6 · Deep learning','forward','ann','conv','cnn','lstm'],['Practice & review','project','study','trials']];
  let cards=groups.flatMap(([name,...ids])=>{const items=ids.map(id=>entries.find(([k])=>k===id)).filter(Boolean);return items.length?['<h3 style="grid-column:1/-1;margin:12px 0 0">'+name+'</h3>',...items.map(([k,[a,b]])=>'<button data-studio="'+k+'">'+tinyArt(k)+'<span><strong>'+a+'</strong><small>'+b+'</small></span>'+icon('right')+'</button>')]:[]});
  let previous=-1;
  let guided=(!q&&browserTab!==1)?'':allLabs.map(p=>{let a=p.activity;if(q&&!(a.title+' '+a.lab+' '+chapters[p.ch]).toLowerCase().includes(q))return '';let group=p.no>=116?'Review':p.no>=108?'Exercises':p.no===107?'Part 6 · Deep learning':topicLabel26(p.ch)+' / '+chapters[p.ch];let head=previous!==group?'<h3>'+group+'</h3>':'';previous=group;return head+'<button data-lab="'+p.index+'"><span class="idx">'+pad(no6(p.no))+'</span><span>'+a.title+'<small>'+a.lab+'</small></span>'+icon('right')+'</button>'}).join('');
@@ -3787,7 +3789,240 @@ print(f'Prediction for x = ${cfg.ask}: {theta0 + theta1 * new:.2f}')
  reset();
  return {tabs,view,files,handle,reset,step,delay:650}
 }
+// Convolution lab: filters on a photo, one patch at a time, pooling, and the size of a small CNN.
+const cnnFilters=[
+ ['Sobel vertical',[-1,0,1,-2,0,2,-1,0,1],'Finds vertical edges: the left and right sides differ.'],
+ ['Sobel horizontal',[-1,-2,-1,0,0,0,1,2,1],'Finds horizontal edges: the top and bottom sides differ.'],
+ ['Laplacian',[0,-1,0,-1,4,-1,0,-1,0],'Finds edges in every direction.'],
+ ['Mean (blur)',Array(9).fill(1/9),'Replaces each pixel by the average of its neighbours.'],
+ ['Sharpen',[0,-1,0,-1,5,-1,0,-1,0],'Makes the details stronger.']];
+const cnnPhoto=(()=>{
+ const W=320,H=220,cache=new Map();let src,own=false;
+ const canvas=()=>Object.assign(document.createElement('canvas'),{width:W,height:H});
+ function house(c){
+  const g=c.createLinearGradient(0,0,0,H);[[0,'#76b6e4'],[.65,'#e5f1fa'],[.66,'#709c59'],[1,'#456e39']].forEach(a=>g.addColorStop(...a));c.fillStyle=g;c.fillRect(0,0,W,H);
+  const box=(x,y,w,h,f)=>{c.fillStyle=f;c.fillRect(x,y,w,h)};box(100,95,120,85,'#e6d0a9');c.fillStyle='#a34d38';c.beginPath();c.moveTo(85,95);c.lineTo(160,35);c.lineTo(235,95);c.fill();
+  box(115,112,28,30,'#35536b');box(180,112,28,30,'#35536b');box(150,135,25,45,'#67462f');
+  for(const x of [40,270]){box(x-5,115,10,60,'#73543b');c.fillStyle='#28724b';c.beginPath();c.arc(x,100,34,0,7);c.fill()}
+ }
+ function use(img){const c=canvas().getContext('2d',{willReadFrequently:true});if(img){c.fillStyle='#fff';c.fillRect(0,0,W,H);const s=Math.min(W/img.width,H/img.height);c.drawImage(img,(W-img.width*s)/2,(H-img.height*s)/2,img.width*s,img.height*s)}else house(c);src=c.getImageData(0,0,W,H);own=!!img;cache.clear()}
+ const edge=k=>Math.abs(sum(k))<1e-6;
+ // Edge filters read the grey level and show |response|. Other filters keep the three colour channels.
+ function filtered(k){
+  const id=k.join();if(cache.has(id))return cache.get(id);if(cache.size>12)cache.clear();
+  const d=src.data,o=new Float32Array(W*H*3),e=edge(k),lum=e&&Float32Array.from({length:W*H},(_,i)=>.299*d[4*i]+.587*d[4*i+1]+.114*d[4*i+2]);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)for(let ch=0;ch<(e?1:3);ch++){
+   let v=0;for(let j=0;j<9;j++){const q=clamp(y+(j/3|0)-1,0,H-1)*W+clamp(x+j%3-1,0,W-1);v+=k[j]*(e?lum[q]:d[4*q+ch])}
+   const p=3*(y*W+x);if(e)o[p]=o[p+1]=o[p+2]=Math.abs(v);else o[p+ch]=v}
+  cache.set(id,o);return o
+ }
+ function url(k,strength=1){
+  if(!src)use();const c=canvas(),g=c.getContext('2d'),out=g.createImageData(W,H),d=src.data,o=k&&filtered(k);
+  for(let i=0;i<W*H;i++){for(let ch=0;ch<3;ch++)out.data[4*i+ch]=o?(1-strength)*d[4*i+ch]+strength*o[3*i+ch]:d[4*i+ch];out.data[4*i+3]=255}
+  g.putImageData(out,0,0);return c.toDataURL('image/jpeg',.9)
+ }
+ return {url,use,edge,get own(){return own}}
+})();
+// Output size, written as a real fraction inside floor brackets. top = numerator, s = stride.
+const cnnSize=(top,s,res)=>{const m=t=>String(t).match(/\d+|[A-Za-z]+|\S/g).map(c=>/\d/.test(c)?`<mn>${c}</mn>`:/[A-Za-z]/.test(c)?`<mi>${c}</mi>`:`<mo>${c}</mo>`).join('').replace(/<mn>2<\/mn><mi>p<\/mi>/,'<mn>2</mn><mi>p</mi>');return `<math class="mx mxb"><msub><mi>N</mi><mtext>out</mtext></msub><mo>=</mo><mrow><mo stretchy="true">⌊</mo><mfrac displaystyle="true"><mrow>${m(top)}</mrow><mrow>${m(s)}</mrow></mfrac><mo stretchy="true">⌋</mo></mrow><mo>+</mo><mn>1</mn>${res==null?'':`<mo>=</mo><mn>${res}</mn>`}</math>`};
+// Size and parameter count of a small CNN, layer by layer.
+function cnnShape(o){
+ const L=[['Input',[o.size,o.size,o.channels],0,'']];let s=o.size,c=o.channels;const num=v=>v.toLocaleString('en-US');
+ for(let b=0;b<o.blocks;b++){
+  const nf=o.filters*2**b;s=o.padding==='same'?s:s-o.kernel+1;
+  L.push(['Conv + ReLU',[s,s,nf],(o.kernel**2*c+1)*nf,`(${o.kernel} × ${o.kernel} × ${c} + 1) × ${nf}`]);c=nf;
+  if(o.pool){s=Math.floor(s/2);L.push(['Max pooling',[s,s,c],0,''])}
+ }
+ const flat=s*s*c;L.push(['Flatten',[flat],0,`${s} × ${s} × ${c}`]);
+ L.push(['Dense',[o.dense],(flat+1)*o.dense,`(${num(flat)} + 1) × ${o.dense}`],['Softmax',[10],(o.dense+1)*10,`(${o.dense} + 1) × 10`]);
+ return {layers:L,total:sum(L.map(l=>l[2])),num}
+}
+function convStudio(){
+ const tabs=['Filters','Padding','Stride','Combine','Convolution','Pooling','Architecture','Python'];
+ const experiments=[
+  ['Vertical edge','The right half is bright. Which filter reacts to this edge?',x=>x>=4,0,['Sobel horizontal',{f:1}]],
+  ['Horizontal edge','The lower half is bright. Compare the two Sobel filters.',(x,y)=>y>=4,1,['Sobel vertical',{f:0}]],
+  ['Square','The Laplacian reacts on the border only. The mean filter blurs the square.',(x,y)=>x>=2&&x<=5&&y>=2&&y<=5,2,['Mean filter',{f:3}]],
+  ['Stride','With a stride of 2, the filter jumps two pixels each time. The feature map is smaller.',x=>x>=4,0,['Stride 2',{stride:2}]],
+  ['Padding','A border of zeros keeps the 8 × 8 size. The border also creates responses of its own.',x=>x>=4,0,['Padding 1',{padding:1}]],
+  ['ReLU','Here the left half is bright, so the responses are negative. ReLU sets them to zero.',x=>x<4,0,['ReLU',{relu:1}]]];
+ const example=[1,3,2,4,5,6,1,2,2,4,7,3,1,2,5,8];
+ let cfg,px,k,pos,tab=0;
+ const n=v=>Math.abs(v-1/9)<1e-9?'1/9':String(+v.toFixed(2)).replace('-','−'),p=v=>n(v).startsWith('−')?'('+n(v)+')':n(v);
+ const same=()=>cnnFilters.findIndex(a=>a[1].every((v,i)=>v===k[i]));
+ function choose(i){const e=experiments[i];cfg.ex=i;cfg.alt=0;cfg.stride=1;cfg.padding=0;cfg.relu=0;px=seq(64,j=>e[2](j%8,j>>3)?9:0);k=[...cnnFilters[e[3]][1]];first()}
+ const first=()=>{pos=Math.max(0,conv().raw.findIndex(v=>v))};
+ function reset(){cfg={strength:100,delay:650,src:'example',win:1,size:28,channels:1,filters:16,kernel:3,padding2:'same',pool:1,blocks:1,dense:64,open:0,pad:1,show:'values',st:0,N:7,K:3,P:1,S:2,at:0};choose(0)}
+ function conv(o={}){
+  const s=o.stride??cfg.stride,q=o.padding??cfg.padding,K=o.k??k,X=o.px??px,N=Math.floor((8+2*q-3)/s)+1,at=(r,c)=>r<0||c<0||r>7||c>7?0:X[r*8+c];
+  const raw=seq(N*N,i=>{const y=Math.floor(i/N)*s-q,x=i%N*s-q;return K.reduce((a,v,j)=>a+v*at(y+(j/3|0),x+j%3),0)}).map(v=>Math.abs(v)<1e-9?0:v);
+  return {N,raw,out:(o.relu??cfg.relu)?raw.map(v=>Math.max(0,v)):raw,at}
+ }
+ const pooled=()=>{const a=cfg.src==='example'?example:conv().out,w=Math.sqrt(a.length),m=Math.floor(w/2),win=i=>{const y=Math.floor(i/m)*2,x=i%m*2;return [a[y*w+x],a[y*w+x+1],a[(y+1)*w+x],a[(y+1)*w+x+1]]};return {a,w,m,win,max:seq(m*m,i=>Math.max(...win(i))),avg:seq(m*m,i=>sum(win(i))/4)}};
+ const field=(key,label,list,value)=>'<label class="nfield gdField"><b>'+label+'<output hidden></output></b><select data-wrange="'+key+'" aria-label="'+label+'">'+list.map(([v,t])=>'<option value="'+v+'" '+(String(v)===String(value)?'selected':'')+'>'+t+'</option>').join('')+'</select></label>';
+ const filterField=()=>field('f','Filter',[...cnnFilters.map((a,i)=>[i,a[0]]),...(same()<0?[[-1,'My filter']]:[])],same());
+ const editor=()=>'<details class="gdData cvEdit" '+(cfg.open?'open':'')+'><summary>Write your own filter</summary><div class="cvKernel">'+k.map((v,i)=>'<label><b><output hidden></output></b><input type="number" step="any" data-wrange="k'+i+'" value="'+(+v.toFixed(4))+'" aria-label="Weight row '+((i/3|0)+1)+', column '+(i%3+1)+'"></label>').join('')+'</div></details>';
+ // One table of numbers. Bright input pixels are light; positive responses are green, negative ones are orange.
+ function cells(a,w,x,y,s,o={}){
+  const top=Math.max(1e-9,...a.map(v=>Math.abs(v)));
+  return a.map((v,i)=>{const c=i%w,r=Math.floor(i/w),t=String(o.fmt?o.fmt(v):n(v)),z=Math.abs(v)/top,bg=o.input?(v?'#f3f7f5':'#1f3d46'):v>0?`rgb(${Math.round(226-226*z)},${Math.round(242-121*z)},${Math.round(238-127*z)})`:v<0?`rgb(${Math.round(253-31*z)},${Math.round(234-138*z)},${Math.round(224-162*z)})`:'#eef2f1',fg=o.input?(v?ink:'#d5e4e1'):z>.62?'white':ink;
+   return `<g ${o.act?`data-cv="${o.act}" data-i="${i}" class="cvCell"`:''}>${rect(x+c*s,y+r*s,s-2,s-2,bg,4,o.input?'stroke="#aebfbc"':'')}${tx(x+c*s+s/2-1,y+r*s+s/2+5,t,Math.min(17,s*.5,(s-2)/Math.max(1,t.length)*1.72),fg,600)}</g>`}).join('')
+ }
+ const frame=(x,y,w,h=w)=>rect(x-3,y-3,w+4,h+4,'none',6,'stroke="#df8a2f" stroke-width="4" pointer-events="none"');
+ const title=(x,t)=>tx(x,22,t,18,ink,650);
+ function view(i){
+  tab=i;const f=same(),name=f<0?'My filter':cnnFilters[f][0];let heading,ttl,panel='',run='',fig='',metrics=[],code='',epoch='';
+  if(i===0){
+   heading='See what a filter does';ttl=name;const pic=(x,u)=>`<image x="${x}" y="58" width="290" height="199" preserveAspectRatio="none" href="${u}"/>${rect(x,58,290,199,'none',4,'stroke="#b9cbc7" stroke-width="1.5"')}`;
+   fig=title(151,'Original')+pic(6,cnnPhoto.url())+tx(380,95,'Filter',18,ink,650)+seq(9,j=>rect(327+j%3*36,108+(j/3|0)*36,33,33,k[j]>0?'#dcf1eb':k[j]<0?'#fce8de':'#eef2f1',4)+tx(343.5+j%3*36,130+(j/3|0)*36,n(k[j]),n(k[j]).length>3?12:16,ink,620)).join('')+arrow(332,238,428,238)+title(609,'After the filter')+pic(464,cnnPhoto.url(k,cfg.strength/100))+tx(380,301,f<0?'Your own nine weights.':cnnFilters[f][2],19,ink,600)+tx(380,331,cnnPhoto.edge(k)?'The sum of the weights is 0: a uniform area becomes black.':'The sum of the weights is '+n(sum(k))+(Math.abs(sum(k)-1)<1e-6?': the brightness is kept.':'.'),17,muted);
+   panel=wxText('The same nine weights visit every pixel. Change the filter and compare the two pictures.')+wChoice('f','Filter',cnnFilters.map((a,j)=>[j,a[0]]),f)+wRange('strength','Strength (%)',cfg.strength,0,100,5)+editor()+'<label class="nfield gdField"><b>Use your own picture</b><input type="file" id="cvUpload" accept="image/*"></label>'+wxText('<small>The picture stays on this device.</small>');
+   run=wb('tab','Padding',1,true)+(cnnPhoto.own?wb('house','Course picture'):'');
+  }else if(i===1){
+   const q=cfg.pad,t=5+2*q,o=t-2,z=Math.min(34,232/t),cy=158,reads=cfg.show==='reads',times=(r,c)=>[r,c].reduce((m,v)=>m*(Math.min(v,o-1)-Math.max(0,v-2)+1),1),val=(r,c)=>reads?times(r+q,c+q):(r+c)%5+1;
+   const grid=(x,n,f)=>seq(n*n,j=>{const [v,kind]=f(Math.floor(j/n),j%n);return box(x-n*z/2+j%n*z,cy-n*z/2+Math.floor(j/n)*z,z,v,kind)}).join('');
+   heading='Padding: add a border';ttl='Padding P = '+q;epoch='3 × 3 filter, stride 1';
+   fig=title(104,'Image 5 × 5')+grid(104,5,(r,c)=>[(r+c)%5+1,'in'])+title(376,'With padding '+t+' × '+t)+grid(376,t,(r,c)=>{const out=r<q||c<q||r>=5+q||c>=5+q;return [reads?times(r,c):out?0:val(r-q,c-q),out?'zero':'in']})+title(645,'Output '+o+' × '+o)+grid(645,o,()=>['','out'])
+    +arrow(190,cy,250,cy)+arrow(502,cy,Math.max(520,636-o*z/2),cy)+rect(8,284,744,68,'#f1f6f4',10)+tx(380,311,'Output = 5 + 2 × '+q+' − 3 + 1 = '+o+(o===5?': the size is kept':o<5?': the image shrinks':': the output is larger than the image'),19,'#075b58',680)+tx(380,338,'The filter reads the corner pixel '+many(times(q,q))+' and the centre pixel '+many(times(q+2,q+2))+'.',17,ink,560);
+   panel=wxText('Padding adds zeros around the image. The filter can then use the border pixels more often, and you control the output size.')+wRange('pad','Padding P',q,0,3)+wChoice('show','Numbers in the middle table',[['values','Pixel values'],['reads','Times each cell is read']],cfg.show)+'<div class="cvKey"><span style="--c:#bfe3da">Image</span><span style="--c:#fbdcc2">Added zeros</span><span style="--c:#00796f">Output</span></div>'+wxGuide('<b>In Keras</b><code>padding="valid"</code> adds no zeros. <code>padding="same"</code> adds the zeros for you: here P = 1.');
+   run=wb('tab','Stride',2,true);metrics=[['Padding',q],['Output',o+' × '+o],['Zeros added',t*t-25]]
+  }else if(i===2){
+   heading='Stride: the step of the filter';ttl='Three strides on a 7 × 7 image';epoch='Step '+(cfg.st+1)+' / 25';const z=32,y0=44;
+   fig=[1,2,3].map((s,a)=>{const m=Math.floor(4/s)+1,q=Math.min(cfg.st,m*m-1),x=8+a*260,end=q===m*m-1;
+    return tx(x+112,26,'Stride '+s,19,ink,680)+seq(49,j=>rect(x+j%7*z,y0+(j/7|0)*z,z-2,z-2,'#dcebe7',4)).join('')+rect(x+q%m*s*z-1,y0+Math.floor(q/m)*s*z-1,3*z,3*z,'#fdebc8',6,'stroke="#df8a2f" stroke-width="4" fill-opacity=".75"')+seq(q+1,j=>dot(x+(j%m*s+1.5)*z-1,y0+(Math.floor(j/m)*s+1.5)*z-1,j===q?8:5.5,j===q?coral:teal)).join('')
+     +tx(x+112,296,'Output '+m+' × '+m,18,'#075b58',700)+tx(x+112,320,'Position '+(q+1)+' / '+m*m+(end?' · finished':''),16,muted)+tx(x+112,344,m*m+' × 9 = '+9*m*m+' multiplications',16,ink,600)}).join('');
+   panel=wxText('The stride is the number of pixels between two stops of the filter. Each dot marks a stop: it becomes one number of the output.')+field('delay','Speed',speeds,cfg.delay)+wxGuide('<b>Compare</b>With stride 2 the filter stops 9 times, not 25. The calculation is shorter and the output is smaller, but the position of the pattern is less precise.');
+   run=wb('play',icon('play')+'Play','',true,'id="wxplay"')+wb('prev',icon('left')+'Back')+wb('one','Next')+wb('again','Start over')+wb('tab','Combine',3)
+  }else if(i===3){
+   const c=combine(),{t,o,w}=c,q=cfg.at,r=Math.floor(q/o),l=q%o,z=232/t,zo=Math.min(58,232/o),x0=16,y0=38,xo=630-o*zo/2,yo=y0+116-o*zo/2,lost=(t-cfg.K)%cfg.S,used=t-lost,V=c.values(r,l),list=cfg.K<5?'('+V.join(' + ')+') / '+cfg.K**2+' = '+n(c.out[q]):'Sums of the 5 rows: ('+seq(5,a=>sum(V.slice(5*a,5*a+5))).join(' + ')+') / 25 = '+n(c.out[q]);
+   heading='Combine padding and stride';ttl='Output '+o+' × '+o;epoch='Position '+(q+1)+' / '+o*o;
+   fig=title(x0+116,'Input '+cfg.N+' × '+cfg.N+(cfg.P?' + zeros':''))+seq(t*t,j=>{const a=Math.floor(j/t),b=j%t,zero=a<cfg.P||b<cfg.P||a>=cfg.N+cfg.P||b>=cfg.N+cfg.P;return `<g ${a>=used||b>=used?'opacity=".35"':''}>${box(x0+b*z,y0+a*z,z,z<14?'':c.at(a,b),zero?'zero':'in')}</g>`}).join('')+frame(x0+l*cfg.S*z,y0+r*cfg.S*z,cfg.K*z-1)
+    +tx(375,88,'Mean filter',17,ink,650)+tx(375,112,cfg.K+' × '+cfg.K,17,muted)+arrow(312,150,438,150)+tx(375,184,'Stride '+cfg.S,16,muted)+tx(375,208,'Padding '+cfg.P,16,muted)
+    +title(630,'Feature map '+o+' × '+o)+c.out.map((v,j)=>{const a=n(v);return `<g data-cv="stop" data-i="${j}" class="cvCell">${rect(xo+j%o*zo,yo+Math.floor(j/o)*zo,zo-2,zo-2,j===q?coral:j<q?teal:'#e4ebe9',4)}${zo>20&&j<=q?tx(xo+j%o*zo+zo/2-1,yo+Math.floor(j/o)*zo+zo/2+5,a,Math.min(16,(zo-2)/a.length*1.7),'white',620):''}</g>`}).join('')
+    +rect(8,282,744,70,'#f1f6f4',10)+tx(380,311,list,Math.min(19,1330/list.length),ink,600)+tx(380,339,o*o+' positions × '+cfg.K**2+' weights = '+num(o*o*cfg.K**2)+' multiplications',18,'#075b58',680);
+   panel=wRange('N','Image size N',cfg.N,5,12)+field('K','Filter size K',[2,3,5].map(v=>[v,v+' × '+v]),cfg.K)+wxPair(wRange('P','Padding P',cfg.P,0,3),wRange('S','Stride S',cfg.S,1,4))+'<div class="gdEq">'+cnnSize(cfg.N+' + 2 × '+cfg.P+' − '+cfg.K,cfg.S,o)+'</div>'+wRange('at','Position',q+1,1,o*o)+wxGuide('<b>In Keras</b>For this image, <code>"valid"</code> gives '+c.valid+'\u00a0×\u00a0'+c.valid+' and <code>"same"</code> gives '+c.same+'\u00a0×\u00a0'+c.same+'.'+(lost?' The pale cells on the right and at the bottom are never read.':''));
+   run=wb('play',icon('play')+'Play','',true,'id="wxplay"')+wb('prev',icon('left')+'Back')+wb('one','Next')+wb('tab','Convolution',4);metrics=[['Output',o+' × '+o],['Positions',o*o],['Multiplications',num(o*o*cfg.K**2)]]
+  }else if(i===4){
+   const r=conv(),s=cfg.stride,q=cfg.padding,y=Math.floor(pos/r.N)*s-q,x=pos%r.N*s-q,z=q?23:28,x0=q?12:16,X=x0+q*z,Y=36+q*z,K=seq(9,j=>[k[j],r.at(y+(j/3|0),x+j%3)]),rows=seq(3,a=>K.slice(3*a,3*a+3)),part=rows.map(a=>sum(a.map(([u,v])=>u*v))),os=28,ox=506;
+   heading='One response at a time';ttl='Feature map '+r.N+' × '+r.N;epoch='Position '+(pos+1)+' / '+r.N**2;
+   fig=title(x0+116,'Image 8 × 8'+(q?' + zeros':''))+(q?seq(100,j=>{const c=j%10,b=j/10|0;return c&&b&&c<9&&b<9?'':rect(x0+c*z,36+b*z,z-2,z-2,'#fdf3ea',4,'stroke="#e6c9ad" stroke-dasharray="3 3"')+tx(x0+c*z+z/2-1,36+b*z+z/2+5,0,12,'#a66100')}).join(''):'')+cells(px,8,X,Y,z,{input:1,act:'pixel'})+frame(X+x*z,Y+y*z,3*z-2)
+    +title(375,'Filter')+cells(k,3,321,88,36)+tx(375,72,name,16,muted)+arrow(330,214,420,214)+tx(375,240,'Click a pixel to change it,',13.5,muted)+tx(375,258,'or a response to check it.',13.5,muted)
+    +title(ox+r.N*os/2,cfg.relu?'After ReLU':'Feature map')+cells(r.out,r.N,ox,36,os,{act:'response'})+frame(ox+pos%r.N*os,36+Math.floor(pos/r.N)*os,os-2)
+    +rows.map((a,j)=>{const t=a.map(([u,v])=>n(v)+' × '+p(u)).join(' + ');return rect(8+j*249,278,243,34,'#f1f6f4',7)+tx(129.5+j*249,300,t,Math.min(17,430/t.length),ink,560)}).join('')
+    +tx(380,346,part.map((v,j)=>j?p(v):n(v)).join(' + ')+' = '+n(r.raw[pos])+(cfg.relu?'   →   max(0, '+n(r.raw[pos])+') = '+n(r.out[pos]):''),21,'#075b58',700);
+   const e=experiments[cfg.ex];
+   panel=wChoice('ex','Experiment',experiments.map((a,j)=>[j,a[0]]),cfg.ex)+wxText(e[1])+'<div class="gdRow cvRow">'+filterField()+field('stride','Stride',[[1,1],[2,2],[3,3]],s)+field('padding','Padding',[[0,0],[1,1]],q)+field('relu','ReLU',[[0,'Off'],[1,'On']],cfg.relu)+field('delay','Speed',speeds,cfg.delay)+'</div>'+'<div class="gdEq">'+cnnSize('8 + 2 × '+q+' − 3',s,r.N)+'</div>'+editor();
+   run=wb('play',icon('play')+'Play','',true,'id="wxplay"')+wb('prev',icon('left')+'Back')+wb('one','Next')+wb('compare',cfg.alt?'Undo the change':'Try: '+e[4][0])+wb('clear','Clear image');
+   metrics=[['Response',n(r.out[pos])],['Non-zero',r.out.filter(v=>v).length+' / '+r.N**2],['Weights','9']]
+  }else if(i===5){
+   const g=pooled();cfg.win=Math.min(cfg.win,g.m*g.m);const w=cfg.win-1,v=g.win(w),s=Math.min(58,232/g.w),os=Math.min(58,174/g.m),cx=w%g.m,cy=Math.floor(w/g.m),yo=152-g.m*os/2,yi=152-g.w*s/2;
+   heading='Keep less, keep what matters';ttl='2 × 2 window, stride 2';epoch='Window '+cfg.win+' / '+g.m**2;
+   fig=title(130,'Input '+g.w+' × '+g.w)+cells(g.a,g.w,130-g.w*s/2,yi,s)+frame(130-g.w*s/2+cx*2*s,yi+cy*2*s,2*s-2)+[['Max pooling',g.max,396],['Average pooling',g.avg,634]].map(([t,a,x])=>title(x,t)+cells(a,g.m,x-g.m*os/2,yo,os)+frame(x-g.m*os/2+cx*os,yo+cy*os,os-2)).join('')
+    +rect(8,282,744,70,'#f1f6f4',10)+tx(380,310,'max('+v.map(n).join(', ')+') = '+n(g.max[w]),20,'#075b58',680)+tx(380,338,'('+v.map((a,j)=>j?p(a):n(a)).join(' + ')+') / 4 = '+n(g.avg[w]),20,'#075b58',680);
+   panel=wxText('Pooling reads small windows and keeps one number for each. It has no weight to learn.')+wChoice('src','Input',[['example','Example 4 × 4'],['map','Your feature map']],cfg.src)+wRange('win','Window',cfg.win,1,g.m**2)+'<div class="gdEq">'+cnnSize(g.w+' − 2',2,g.m)+'</div>'+wxGuide('<b>Difference</b>Max keeps the strongest response of the window. Average keeps the general level.'+(g.w%2?' The last row and column do not fill a window, so they are ignored.':''));
+   run=wb('play',icon('play')+'Play','',true,'id="wxplay"')+wb('one','Next window')+wb('tab','Architecture',6);metrics=[['Numbers in',g.w**2],['Numbers out',g.m**2],['Parameters','0']]
+  }else if(i===6){
+   const a=shape(),L=a.layers,w=752/L.length,col={Input:'#8fa5a5','Conv + ReLU':teal,'Max pooling':'#5fb7a4',Flatten:'#c5932f',Dense:blue,Softmax:coral};
+   heading='Build a small CNN';ttl='From '+cfg.size+' × '+cfg.size+' pixels to 10 classes';
+   const P=L.filter(l=>l[2]),big=Math.max(...P.map(l=>l[2])),bh=Math.min(30,104/P.length);
+   fig=L.map(([t,d,c],j)=>{const x=4+w*j+w/2,flat=d.length<2,s=flat?0:20+42*d[0]/cfg.size,m=flat?0:Math.min(5,1+Math.floor(Math.log2(d[2]))),o=m*2;let b='';
+     if(flat)b=rect(x-8,62,16,t==='Softmax'?60:t==='Dense'?82:104,col[t],4);else for(let q=m-1;q>=0;q--)b+=rect(x-s/2-o+q*4,94-s/2+o-q*4,s,s,col[t],3,'stroke="white" stroke-width="1.5"');
+     const u=flat?a.num(d[0]):d.join(' × '),fs=Math.min(16,w/u.length*1.75);
+     return b+tx(x,188,t,Math.min(16,w/t.length*1.75),ink,660)+tx(x,210,u,fs,muted,600)+(j<L.length-1?arrow(x+w/2-6,94,x+w/2+6,94,'#8fa5a5'):'')}).join('')
+    +line(8,226,752,226)+P.map(([t,d,c,e],j)=>{const y=236+j*bh;return tx(112,y+bh*.62,t,15,ink,620,'end')+rect(122,y+3,Math.max(3,c/big*225),bh-7,col[t],3)+tx(362,y+bh*.62,e+' = '+a.num(c),15.5,ink,560,'start')}).join('')+tx(380,355,'Trainable parameters: '+a.num(a.total),18,'#075b58',700);
+   panel='<div class="gdRow">'+field('size','Image',[28,32,64].map(v=>[v,v+' × '+v]),cfg.size)+field('channels','Channels',[[1,'1 · grey'],[3,'3 · colour']],cfg.channels)+'</div><div class="gdRow">'+field('kernel','Filter size',[3,5,7].map(v=>[v,v+' × '+v]),cfg.kernel)+field('padding2','Padding',[['same','same'],['valid','valid']],cfg.padding2)+'</div>'+wRange('filters','Filters',cfg.filters,1,128)+wRange('dense','Dense units',cfg.dense,1,512)+wxPair(wChoice('blocks','Conv blocks',[[1,'1'],[2,'2']],cfg.blocks),wChoice('pool','Max pooling',[[1,'On'],[0,'Off']],cfg.pool))+wxGuide('<b>Reading</b>Filters are shared by the whole picture, so they need few weights. Look at the first dense layer.');
+   run=wb('tab','Python',7,true)+'<button data-studio="cnn">Train a CNN</button>';metrics=[['Parameters',a.num(a.total)],['Convolution',a.num(sum(L.filter(l=>l[0][0]==='C').map(l=>l[2])))],['Dense layers',a.num(sum(L.slice(-2).map(l=>l[2])))]]
+  }else{heading='Check with Keras';ttl='convolution_lab.py';panel=wxCode()+wxGuide('<b>Name</b>CNN libraries slide the filter without turning it. Its exact mathematical name is cross-correlation.');code=files().py}
+  return {heading,title:ttl,panel,run,fig,metrics,code,epoch,question:'Why does a filter need so few weights?',answer:'The same small group of weights is used at every position of the image.'}
+ }
+ const speeds=[[1300,'Slow'],[650,'Normal'],[250,'Fast']],num=v=>v.toLocaleString('en-US'),many=v=>v===1?'once':v+' times';
+ const box=(x,y,z,v,kind)=>{const [bg,fg,ex]={in:['#dcf1eb',ink,'stroke="#9fcfc4"'],zero:['#fdeadb','#a66100','stroke="#e6b98f" stroke-dasharray="3 3"'],out:[teal,'white','']}[kind];return rect(x,y,z-2,z-2,bg,Math.min(4,z/5),ex)+(v===''?'':tx(x+z/2-1,y+z/2+Math.min(5,z*.18),v,Math.min(16,z*.5),fg,600))};
+ // Padding P and stride S on an N × N image read by a K × K mean filter.
+ function combine(o={}){
+  const {N,K,P,S}={...cfg,...o},t=N+2*P,m=Math.floor((t-K)/S)+1,at=(r,c)=>r<P||c<P||r>=N+P||c>=N+P?0:(r+c-2*P)%5+1,values=(r,c)=>seq(K*K,j=>at(r*S+Math.floor(j/K),c*S+j%K));
+  return {t,o:m,at,values,out:seq(m*m,j=>sum(values(Math.floor(j/m),j%m))/K**2),valid:Math.floor((N-K)/S)+1,same:Math.ceil(N/S)}
+ }
+ const shape=(o={})=>cnnShape({size:cfg.size,channels:cfg.channels,filters:cfg.filters,kernel:cfg.kernel,padding:cfg.padding2,pool:cfg.pool,blocks:cfg.blocks,dense:cfg.dense,...o});
+ function live(key,v){if(!['strength','win','filters','dense','pad','N','P','S','at'].includes(key))return false;handle('change',v,key);return true}
+ function handle(act,value,key){
+  if(act==='pixel'){px[+value]=px[+value]?0:9;return}
+  if(act==='response'){pos=+value;return}
+  if(act==='one'){step();return}
+  if(act==='again'){cfg.st=0;return}
+  if(act==='stop'){cfg.at=+value;return}
+  if(act==='prev'&&tab===2){cfg.st=Math.max(0,cfg.st-1);return}
+  if(act==='prev'&&tab===3){const m=combine().o**2;cfg.at=(cfg.at+m-1)%m;return}
+  if(act==='prev'){const N=conv().N**2;pos=(pos+N-1)%N;return}
+  if(act==='clear'){px.fill(0);return}
+  if(act==='house'){cnnPhoto.use();return}
+  if(act==='picture')return;
+  if(act==='compare'){const e=experiments[cfg.ex],p=e[4][1];cfg.alt=cfg.alt?0:1;if('f' in p)k=[...cnnFilters[cfg.alt?p.f:e[3]][1]];else for(const q in p)cfg[q]=cfg.alt?p[q]:q==='stride'?1:0;first();return}
+  if(act!=='change')return false;
+  if(key==='ex'){choose(+value);return}
+  if(key==='f'){if(+value>=0)k=[...cnnFilters[+value][1]];return}
+  if(/^k\d$/.test(key)){const v=Number(value);if(String(value).trim()===''||!Number.isFinite(v)||Math.abs(v)>100){toast('Enter a number between −100 and 100.');return}k[+key[1]]=v;cfg.open=1;return}
+  if(key==='at'){cfg.at=Math.min(combine().o**2,Math.max(1,+value))-1;return}
+  if(['N','K','P','S'].includes(key))cfg.at=0;
+  if(['src','padding2','show'].includes(key)){cfg[key]=value;return}
+  cfg[key]=+value;if(['stride','padding'].includes(key))first()
+ }
+ function step(){if(tab===2){cfg.st=cfg.st>=24?0:cfg.st+1;return cfg.st<24}if(tab===3){const m=combine().o**2;cfg.at=cfg.at>=m-1?0:cfg.at+1;return cfg.at<m-1}if(tab===5){const m=pooled().m**2;cfg.win=cfg.win>=m?1:cfg.win+1;return cfg.win<m}const N=conv().N**2;pos=pos>=N-1?0:pos+1;return pos<N-1}
+ function files(){
+  const row=a=>'['+a.map(v=>Math.abs(v-1/9)<1e-9?'1/9':+v.toFixed(4)).join(', ')+']',q=cfg.padding,b=cfg.blocks;
+  const layer=j=>`    tf.keras.layers.Conv2D(${cfg.filters*2**j}, kernel_size=${cfg.kernel}, padding='${cfg.padding2}', activation='relu'),\n${cfg.pool?'    tf.keras.layers.MaxPooling2D(pool_size=2),\n':''}`;
+  const py=`import numpy as np
+import pandas as pd
+import tensorflow as tf
+
+# 1. The convolution of the lab
+image = pd.read_csv('image.csv', header=None).to_numpy(dtype='float32')
+kernel = np.array([${row(k.slice(0,3))},
+                   ${row(k.slice(3,6))},
+                   ${row(k.slice(6,9))}], dtype='float32')
+stride, padding = ${cfg.stride}, ${q}
+padded = np.pad(image, padding)
+
+conv = tf.keras.layers.Conv2D(1, kernel_size=3, strides=stride, use_bias=False)
+conv.build((None, *padded.shape, 1))
+conv.set_weights([kernel[:, :, None, None]])
+feature_map = conv(padded[None, :, :, None])
+${cfg.relu?'feature_map = tf.nn.relu(feature_map)\n':''}print('Feature map')
+print(np.round(feature_map.numpy()[0, :, :, 0], 3))
+
+# 2. Output size with the two Keras settings
+for name in ('valid', 'same'):
+    layer = tf.keras.layers.Conv2D(1, kernel_size=${cfg.K}, strides=${cfg.S}, padding=name)
+    print(name, layer(tf.zeros((1, ${cfg.N}, ${cfg.N}, 1))).shape[1:3])
+
+# 3. Pooling: 2 x 2 window, stride 2
+print('Max pooling')
+print(np.round(tf.keras.layers.MaxPooling2D(2)(feature_map).numpy()[0, :, :, 0], 3))
+print('Average pooling')
+print(np.round(tf.keras.layers.AveragePooling2D(2)(feature_map).numpy()[0, :, :, 0], 3))
+
+# 4. The small CNN of the Architecture tab
+model = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(${cfg.size}, ${cfg.size}, ${cfg.channels})),
+${seq(b,layer).join('')}    tf.keras.layers.Flatten(),
+    tf.keras.layers.Dense(${cfg.dense}, activation='relu'),
+    tf.keras.layers.Dense(10, activation='softmax')
+])
+model.summary()
+print('Trainable parameters:', model.count_params())
+`;
+  return {py,csv:seq(8,r=>px.slice(8*r,8*r+8).join(',')).join('\n')+'\n',pyName:'convolution_lab.py',csvName:'image.csv'}
+ }
+ reset();
+ return {tabs,view,files,handle,reset,step,live,get delay(){return tab===5?900:cfg.delay},experiments,combine,trial:o=>conv({...o,px:seq(64,j=>o.image(j%8,j>>3)?9:0)}),shape,state:()=>({px,k,...cfg,...conv(),pooled:pooled()})}
+}
+page.addEventListener('click',e=>{const c=e.target.closest?.('[data-cv]');if(c&&networkOpen)network.action({wx:c.dataset.cv,value:c.dataset.i})});
+page.addEventListener('change',e=>{
+ const i=e.target;if(i.id!=='cvUpload'||!i.files[0])return;
+ const url=URL.createObjectURL(i.files[0]),img=new Image;
+ img.onload=()=>{cnnPhoto.use(img);URL.revokeObjectURL(url);if(networkOpen&&network.kind==='conv')network.action({wx:'picture'})};
+ img.onerror=()=>{URL.revokeObjectURL(url);toast('This file is not a picture that the browser can read.')};img.src=url
+});
 function makeWorkshop(key){
+ if(key==='conv')return convStudio();
  if(key==='gdhand')return gdHandStudio();
  if(key==='cnn'||key==='lstm')return deepStudio(key);
  if(coreKeys.includes(key))return coreStudio(key);
@@ -3807,7 +4042,7 @@ const network=(()=>{
  function launch(k,preset){
   if(!catalog[k]&&!(/^p\d+$/.test(k)&&pages[+k.slice(1)]?.activity))return;
   stop();if(modal.open)modal.close();focus=false;networkOpen=true;
-  key=k;tab=0;
+  key=k;tab=k==='conv'&&preset?+preset:0;
   if(isAnn()){lab=null;if(preset)neural.lessonPreset(preset);neural.open(0);return}
   if(k==='forward'&&preset){lab=forwardStudio(preset);tab=preset.stage}else{if(!cache.has(k))cache.set(k,makeWorkshop(k));lab=cache.get(k)}
   window.render();try{history.replaceState(null,'',/^p\d+$/.test(k)?'#lab-'+(pages[+k.slice(1)].ch+1)+'-'+pages[+k.slice(1)].no:'#studio-'+k)}catch{}
@@ -4088,6 +4323,7 @@ const workshopRead={
  kmeans:['Each observation has two coordinates. Nearby points are candidates for the same group. A cluster has a center, called its centroid.','Choose k, the number of centers. Each point joins its nearest center. The next center is the mean of the assigned points.','Inertia adds squared distances from points to their assigned centers. When updates stop lowering it, the partition has stabilized.','Look for a bend where another cluster adds little improvement. Silhouette compares distance within a group with distance to its nearest rival group.'],
  multiple:['Each row pairs several measurements with one numerical outcome. Compare observed values with predictions to see how far the model misses.','A coefficient is the change in predicted outcome for a one-unit change in one input, holding the rest fixed. Ridge discourages very large coefficients.','Mean squared error averages squared prediction gaps. A falling training curve shows that the line fits the training records more closely.','A residual is the gap between observation and prediction. A good fit has small residuals without a systematic pattern. In a prediction plot, look for the diagonal.'],
  poly:['A polynomial can follow a curved relationship. Noise moves individual observations away from the underlying trend.','Degree controls flexibility. Degree 1 is a straight line. Degree 2 allows one bend. Higher degrees can fit smaller fluctuations in the sample.','Each point on an error curve comes from a separate fit. Compare validation errors at the same noise level to select the degree.','Look for residuals with a consistent curve or a widening spread. A few very large errors can dominate mean squared error.'],
+ conv:['A filter is a small table of weights. Edge filters show the size of the change between neighbouring pixels: bright lines mean strong edges. The mean filter smooths and the sharpen filter adds contrast.','The green cells are the image and the orange cells are the added zeros. Without zeros, the filter reads a corner pixel only once, so the border counts less than the centre.','The three filters start together. Each dot is one stop, and each stop gives one number of the output. A larger stride makes fewer stops.','Read the formula from the inside: add the zeros, subtract the filter size, divide by the stride, round down, then add one. The two counts below show the cost of the layer.','The orange square covers nine pixels. Multiply each pixel by the weight at the same place, then add the nine products. The result goes to the orange cell of the feature map.','Each 2 × 2 window becomes one number. The map is smaller, so the next layers have less work. Max pooling keeps the strongest response and average pooling keeps the mean.','Read the blocks from left to right. The first two numbers are the height and the width. The third is the number of feature maps. The bars show where the parameters are.'],
  gdhand:['Each row gives one prediction, one error and one product. The two sums at the bottom are all that the update needs.','Divide each sum by the number of rows. The first average is the gradient for the intercept. The second is the gradient for the slope.','Multiply each gradient by the learning rate and subtract it from the old parameter. Update both parameters together.','Compare the cost before and after each update. If it rises, the learning rate is too large for the units of x.','The script repeats the same table and the same two updates. Compare its output with your own calculation.'],
  optim:['The axes represent adjustable parameters. An optimizer takes successive steps to find values with a lower loss.','The learning rate scales each step. Momentum carries information from earlier steps. Adaptive methods rescale updates for each parameter.','Compare all six loss curves at the same update. A steep fall means quick initial improvement. Repeated spikes can indicate that the step is too large.','Read the final loss alongside the parameter estimates. Similar losses may come from different paths to the same low region.'],
  logistic:['Each point has a known class. The model converts a weighted sum of its features into a probability, then uses a cutoff to assign a class.','A coefficient changes the score along its feature. The intercept shifts the boundary. The cutoff changes the decision for the same probability.','Cross-entropy penalizes a low probability for the true class. A confident wrong prediction is much more costly than an uncertain one.','In the matrix, diagonal cells are correct. The ROC curve plots the true positive rate against the false positive rate as the cutoff varies.'],
@@ -4104,6 +4340,7 @@ const workshopTry={
  kmeans:'Repeat with one extra center. A decrease in inertia alone does not establish that the extra group is useful.',
  multiple:'Change one feature or the ridge penalty. Compare validation error on exactly the same records.',
  poly:'Compare a low and a high degree. A widening gap between training and validation errors is a warning sign.',
+ conv:'Calculate one response on paper before you read it. Then change one setting only: the filter, the stride or the padding.',
  gdhand:'Fill the table on paper first, then use the lab to check each row and both sums.',
  optim:'Halve the learning rate while keeping the same start. Check which method is most sensitive to this change.',
  logistic:'Raise the classification threshold. Count which false alarms disappear and which real positives are now missed.',
@@ -4119,7 +4356,7 @@ function paintGuide(){
  let el=$('labGuide');if(!el||!networkOpen)return;
  let key=network.kind,s=network.current,btn=page.querySelector('.nbar nav [aria-pressed=true]'),tab=Array.from(page.querySelectorAll('.nbar nav button')).indexOf(btn),title=btn?.textContent||'Lab',read,work,interpret;
  const stats=Array.from(page.querySelectorAll('.nresult .status .stat'),a=>a.firstElementChild.textContent+' '+a.lastElementChild.textContent);
- let code=tab===4;
+ let code=tab===(key==='conv'?7:4);
  if(s?.readSettings){
   let e=s.sourcePage.activity,v=s.readSettings(),i=activityIndex(e),r=e.render(v).metrics;
   read=e.id===37?'Use the errors among the ten true versicolor flowers. Each missed versicolor here is counted as a prediction of virginica.':lessonNotes[i][1];
@@ -7130,6 +7367,13 @@ const GLN=[
  ['Early stopping','arrêt précoce','Stopping training near the epoch with the lowest validation loss. See lesson 108.',[]],
  ['Cross-validation','validation croisée','Splitting the data into parts and using each part once for checking. The mean score is more reliable than a single split. See lesson 109.',[]],
  ['Hyperparameter','hyperparamètre','A setting chosen before training, such as k, the depth of a tree or the learning rate. Choose it on validation data. See lesson 109.',[]],
+ ['Convolutional neural network (CNN)','réseau de neurones convolutif','A network that looks for the same small patterns everywhere in an image. See lesson 118.',[]],
+ ['Filter (kernel)','filtre (noyau de convolution)','A small table of weights, often 3 × 3, that slides over the image. Training chooses the weights. See lesson 118.',[]],
+ ['Feature map','carte de caractéristiques','The table of responses of one filter. Large values show where the pattern was found. See lesson 118.',[]],
+ ['Stride','pas de convolution (stride)','The number of pixels between two positions of the filter. A larger stride gives a smaller feature map. See lesson 118.',[]],
+ ['Padding','remplissage (padding)','A border of zeros added around the image, so that the feature map keeps its size. See lesson 118.',[]],
+ ['Pooling','sous-échantillonnage (pooling)','Replacing each small window by one number, its maximum or its average. It has no parameter. See lesson 119.',[]],
+ ['Flatten','aplatissement (flatten)','Writing all the feature maps as one long list of numbers, ready for a dense layer. See lesson 120.',[]],
  ['Epoch','époque','One complete pass through the training data. It contains one weight update per batch.',[]]
 ];
 
@@ -9659,14 +9903,14 @@ const newUnits6=[
 ['Sigmoid and tanh','Two ways to bound a score','Compare the same input on two smooth curves. A sigmoid can express a binary class probability. Tanh can also represent negative signals.',
 [['Sigmoid',6,'A binary output','At zero the two classes are equally likely under this model. A score of 2 gives about 0.88 for the positive class.','σ(z) = 1 / (1 + exp(−z))'],['Tanh',6,'A centred activation','At zero the output is zero. Near either end of the curve, a large change in score produces only a small change in output.','tanh(z) = 2σ(2z) − 1']],
 'Which function returns 0.5 at zero?',['Tanh','Sigmoid','ReLU'],1,'The sigmoid crosses the vertical axis at 0.5.'],
-['CNNs and convolution','A filter scans an image','A convolutional neural network (CNN) looks for local patterns. Each row of this image changes from dark pixels (0) to bright pixels (1).',
-[['Filter',4,'Read one patch','Multiply each pixel by the matching filter weight and add the nine products. On a uniform patch the left and right columns cancel.','Response = right sum − left sum'],['Scan',7,'Reuse the weights','Slide one pixel at a time without padding. A positive response marks a rise in brightness from left to right.','5 × 5 input → 3 × 3 feature map']],
+['CNNs and convolution','A filter scans an image','A convolutional neural network (CNN) looks for local patterns. A small filter visits the whole image and writes one number at each stop.',
+[['See',7,'Look before you calculate','The same picture passes through five filters. Two of them find edges in one direction. The Laplacian finds all edges. The others blur or sharpen.','One filter = one small table of 9 weights'],['Patch',4,'Read one patch','Multiply each pixel by the matching filter weight and add the nine products. On a uniform patch the left and right columns cancel.','Response = right sum − left sum'],['Scan',7,'Reuse the weights','Slide one pixel at a time. A positive response marks a rise in brightness from left to right.','5 × 5 input → 3 × 3 feature map'],['Padding',9,'Keep the size','Add a border of zeros around the image. The filter can now stop on every pixel. The border also creates responses at the right side.',cnnSize('n + 2 × p − f','s')],['Stride',6,'Jump two pixels','The stride s is the step of the filter. With s = 2 the feature map is smaller and the calculation is faster, but the position is less precise.','s = 2, p = 0: 5 × 5 → 2 × 2']],
 'How many weights does this single-channel filter reuse?',['3','9','25'],1,'The same nine weights are used at all nine locations.'],
 ['ReLU and max pooling','From responses to a pooled feature','Reverse the contrast on one side of a bright stripe. The filter now produces both positive and negative responses. Follow the strongest positive edge.',
-[['ReLU',5,'Select one edge direction','ReLU keeps positive responses. A second filter with reversed signs could detect the opposite edge.','max(0, −3) = 0'],['Pool',5,'Keep the strongest signal','Take the maximum in each 2 × 2 window. A stride of one gives four overlapping windows on this small map.','3 × 3 → 2 × 2']],
+[['ReLU',5,'Select one edge direction','ReLU keeps positive responses. A second filter with reversed signs could detect the opposite edge.','max(0, −3) = 0'],['Max pooling',5,'Keep the strongest signal','Take the maximum in each 2 × 2 window. A stride of one gives four overlapping windows on this small map.','3 × 3 → 2 × 2'],['Max or average',7,'Two ways to summarize','With a stride of 2 the windows do not overlap. This is the usual setting. Max keeps the strongest response. Average keeps the general level.','4 × 4 → 2 × 2, no parameter to learn']],
 'What survives pooling over [3, 0, 3, 0]?',['1.5','3','6'],1,'Max pooling keeps the largest value in each window.'],
-['From pixels to a prediction','A small CNN classifier','Follow one image through a small CNN. The example uses a fixed filter and illustrative classifier weights. Training would normally learn both.',
-[['Features',5,'Collect evidence','The filter detects a rising edge. ReLU and pooling preserve the strong responses. Average the four pooled values to obtain one feature.','m = (3 + 3 + 3 + 3) / 4 = 3'],['Prediction',5,'Turn evidence into a score','The classifier weights the feature and adds a bias. The sigmoid converts the resulting score into the model’s estimated probability of an edge.','z = 2m − 4 = 2    ·    σ(2) ≈ 0.881']],
+['From pixels to a prediction','A small CNN classifier','Follow one image through a small CNN. The weights are chosen by hand here. Training normally learns them.',
+[['Features',5,'Collect evidence','The filter detects a rising edge. ReLU and pooling preserve the strong responses. Average the four pooled values to obtain one feature.','m = (3 + 3 + 3 + 3) / 4 = 3'],['Prediction',5,'Turn evidence into a score','The classifier weights the feature and adds a bias. The sigmoid converts the resulting score into the model’s estimated probability of an edge.','z = 2m − 4 = 2    ·    σ(2) ≈ 0.881'],['Real size',8,'Count the parameters','A small CNN for 28 × 28 images and 10 classes. The convolution needs 160 parameters. The first dense layer needs more than 200,000.','Conv: (3 × 3 × 1 + 1) × 16 = 160']],
 'What would m = 2 give with the same classifier?',['0','0.5','1'],1,'The score becomes zero, so the sigmoid returns 0.5.'],
 ['Underfitting, best fit and overfitting','Learning the rule or the noise?','A good model works on new data. Train three polynomials on the same 12 points, then test them on 10 hidden points.',
 [['Compare',8,'Three models, one dataset','Read the two errors under each curve. The best fit is the model with the lowest validation error, not the lowest training error.','Best fit: lowest validation error'],['Underfit',5,'The model is too simple','A straight line cannot follow the bend. The training and validation errors are both high.','Errors: training high, validation high'],['Best fit',5,'The model finds the trend','A cubic curve follows the shape and leaves the small random gaps. Both errors are low and close.','Errors: training low, validation low'],['Overfit',5,'The model learns the noise','Degree 10 passes close to every training point. Between the points it swings, so it fails on hidden data.','Errors: training near 0, validation high'],['Diagnose',6,'Read the two curves together','Left: underfitting, both errors are high. Right: overfitting, the gap grows. The best fit is at the lowest validation error.','Gap: validation error − training error']],
@@ -9942,11 +10186,43 @@ function scenes6(g){
  return t=>C.forEach((r,k)=>r.forEach(e=>set(e,'opacity',ease((t-.3-k*1.4)/.6))))
  }
  }
+ // CNN lessons: filters on a picture, padding and stride, pooling with stride 2, layer sizes.
+ const cnnCells=(a,w,x,y,s,input)=>a.map((v,i)=>{const X=x+i%w*s,Y=y+Math.floor(i/w)*s,r=shape('rect',v>0?'teal':v<0?'coral':'gray',{x:X,y:Y,width:s-3,height:s-3,rx:5,'stroke-width':1.5}),l=text(X+s/2-1,Y+s/2-1,String(v).replace('-','−'),1);if(input==='zero'){set(r,'stroke-dasharray','4 3')}return o=>{set(r,'opacity',o);set(l,'opacity',o)}});
+ function cnnScene(id,j){return ()=>{
+  const D=newUnits6[id].stages[j][1],or='#c98512';
+  if(id===2&&!j){
+   const A=[['Original',null],...cnnFilters.map(f=>[f[0],f[1]])].map(([t,k],i)=>{const x=12+i%3*224,y=26+Math.floor(i/3)*166;return [text(x+104,y-12,t,1),el('image',{x,y,width:208,height:138,preserveAspectRatio:'none',href:cnnPhoto.url(k)}),el('rect',{x,y,width:208,height:138,fill:'none',stroke:i?'#00796f':'#8fa5a5','stroke-width':1.6,rx:3})]});
+   return t=>A.forEach((a,i)=>a.forEach(e=>set(e,'opacity',i?ease((t-.3-i*.9)/.6):1)))
+  }
+  if(id===2){
+   const pad=j===3?1:0,st=j===3?1:2,N=Math.floor((5+2*pad-3)/st)+1,W=5+2*pad,s=pad?34:44,y0=(pad?155:158)-W*s/2,x0=36,I=Array.from({length:25},(_,i)=>i%5>1?1:0),at=(r,c)=>r<0||c<0||r>4||c>4?0:I[r*5+c],K=[-1,0,1];
+   const out=Array.from({length:N*N},(_,i)=>{let v=0;for(let a=0;a<3;a++)for(let b=0;b<3;b++)v+=K[b]*at(Math.floor(i/N)*st-pad+a,i%N*st-pad+b);return v});
+   text(x0+W*s/2,y0-16,pad?'5 × 5 image + a border of zeros':'5 × 5 image',1);
+   if(pad)for(let i=0;i<49;i++){const c=i%7,r=Math.floor(i/7);if(!c||!r||c>5||r>5)cnnCells([0],1,x0+c*s,y0+r*s,s,'zero')}
+   cnnCells(I,5,x0+pad*s,y0+pad*s,s);text(343,102,'Filter',1);cnnCells([-1,0,1,-1,0,1,-1,0,1],3,293,118,34);
+   const os=pad?38:56,ox=545-N*os/2,oy=158-N*os/2;text(545,oy-20,N+' × '+N+' feature map',1);const O=cnnCells(out,N,ox,oy,os),win=el('rect',{width:3*s-1,height:3*s-1,fill:'#fdebc8','fill-opacity':.3,stroke:or,'stroke-width':4,rx:5}),dot=el('rect',{width:os-1,height:os-1,fill:'none',stroke:or,'stroke-width':4,rx:6});
+   el('foreignObject',{x:20,y:293,width:640,height:52}).innerHTML='<div xmlns="http://www.w3.org/1999/xhtml" class="mxfo" style="font-size:17px;justify-content:center">'+(pad?cnnSize('5 + 2 × 1 − 3',1,5):cnnSize('5 + 2 × 0 − 3',2,2))+'</div>';
+   return t=>{const n=Math.min(N*N-1,Math.floor(cl(t/(D-.6))*N*N)),r=Math.floor(n/N),c=n%N;set(win,'x',x0+c*st*s-1);set(win,'y',y0+r*st*s-1);set(dot,'x',ox+c*os-1);set(dot,'y',oy+r*os-1);O.forEach((f,i)=>f(i<=n?1:0))}
+  }
+  if(id===3){
+   const A=[1,3,2,4,5,6,1,2,2,4,7,3,1,2,5,8],w=i=>{const y=Math.floor(i/2)*2,x=i%2*2;return [A[4*y+x],A[4*y+x+1],A[4*y+x+4],A[4*y+x+5]]},M=[0,1,2,3].map(i=>Math.max(...w(i))),V=[0,1,2,3].map(i=>w(i).reduce((a,b)=>a+b)/4),s=54,y0=52;
+   text(38+2*s,28,'Input 4 × 4',1);cnnCells(A,4,38,y0,s);text(392,88,'Max pooling',1);text(577,88,'Average pooling',1);const m=cnnCells(M,2,392-62,106,62),v=cnnCells(V,2,577-62,106,62);
+   const win=el('rect',{width:2*s-1,height:2*s-1,fill:'none',stroke:or,'stroke-width':4,rx:6}),a=text(340,296,'',1),b=text(340,322,'',1);
+   return t=>{const n=Math.min(3,Math.floor(cl(t/(D-.4))*4)),q=w(n);set(win,'x',37+n%2*2*s);set(win,'y',y0-1+Math.floor(n/2)*2*s);[m,v].forEach(g=>g.forEach((f,i)=>f(i<=n?1:0)));a.textContent='max('+q.join(', ')+') = '+M[n];b.textContent='('+q.join(' + ')+') / 4 = '+V[n]}
+  }
+  const S=cnnShape({size:28,channels:1,filters:16,kernel:3,padding:'same',pool:1,blocks:1,dense:64}),C=['#8fa5a5','#00796f','#5fb7a4','#c5932f','#5a67b8','#df603e'],w=680/6;
+  const B=S.layers.map(([t,d],i)=>{const x=w*i+w/2,o=[];if(d.length>1){const q=30+34*d[0]/28,n=i?5:1;for(let e=n-1;e>=0;e--)o.push(el('rect',{x:x-q/2-n*2+e*4,y:78-q/2+n*2-e*4,width:q,height:q,rx:3,fill:C[i],stroke:'white','stroke-width':1.5}))}else o.push(el('rect',{x:x-8,y:[,,,28,42,54][i],width:16,height:[,,,100,72,48][i],rx:4,fill:C[i]}));o.push(text(x,152,t,1),text(x,174,d.length>1?d.join(' × '):S.num(d[0])));return o});
+  line6(20,200,660,200);const top=Math.max(...S.layers.map(l=>l[2])),R=S.layers.filter(l=>l[2]).map(([t,d,c,e],i)=>{const y=212+i*30;return [text(100,y+12,t,1,'end'),el('rect',{x:112,y,width:Math.max(3,c/top*200),height:22,rx:3,fill:[C[1],C[4],C[5]][i]}),text(326,y+12,e+' = '+S.num(c),0,'start')]}),T=text(340,324,'Trainable parameters: '+S.num(S.total),1);
+  return t=>{B.forEach((o,i)=>o.forEach(e=>set(e,'opacity',ease((t-i*.6)/.5))));R.forEach((o,i)=>o.forEach(e=>set(e,'opacity',ease((t-4-i*.8)/.5))));set(T,'opacity',ease((t-6.6)/.5))}
+ }}
+ const line6=(x1,y1,x2,y2)=>el('line',{x1,y1,x2,y2,stroke:'#d8e5e3','stroke-width':1.5});
  function lessonScene(id,j){
+ if(id===2&&(!j||j>2)||(id===3||id===4)&&j===2)return cnnScene(id,j);
+ if(id===2)j--;
  if(id>6)return trustScene(id-7,j);
  if(id>4)return fitScene(id===5,j);
  return ()=>{
- const dur=newUnits6[id].stages[j][1],green=P.teal[1],orange=P.coral[1];
+ const dur=newUnits6[id].stages[id===2?j+1:j][1],green=P.teal[1],orange=P.coral[1];
  const line=(x1,y1,x2,y2,stroke=mute)=>el('line',{x1,y1,x2,y2,stroke,'stroke-width':1.5});
  if(id<2){
  const f=[x=>x,x=>Math.max(0,x),x=>1/(1+Math.exp(-x)),Math.tanh][2*id+j],X=x=>330+x*67,Y=y=>165-y*(id?108:27);
@@ -9962,7 +10238,7 @@ function scenes6(g){
  const grid=(x,y,size,a,label)=>{
  const w=Math.sqrt(a.length);text(x+w*size/2,y-26,label,1);
  return a.map((v,i)=>{let u=x+i%w*size,b=y+Math.floor(i/w)*size;
- let r=shape('rect',v>0?'teal':v<0?'coral':'gray',{x:u,y:b,width:size-3,height:size-3,rx:5}),l=text(u+size/2-1,b+size/2-1,v,1);return o=>{set(r,'opacity',o);set(l,'opacity',o)}})};
+ let r=shape('rect',v>0?'teal':v<0?'coral':'gray',{x:u,y:b,width:size-3,height:size-3,rx:5}),l=text(u+size/2-1,b+size/2-1,String(v).replace('-','−'),1);return o=>{set(r,'opacity',o);set(l,'opacity',o)}})};
  const rows=(a,n)=>Array(n).fill(a).flat(),raw=rows([3,3,-3],3),positive=raw.map(x=>Math.max(0,x)),pool=[3,3,3,3];
  if(id===4){
  const msg=el('foreignObject',{x:20,y:283,width:640,height:60});msg.innerHTML='<div xmlns="http://www.w3.org/1999/xhtml" class="mxfo" style="font-size:21px;justify-content:center">'+(j?mathText.block('2 × 3 − 4 = 2')+' → '+mathText.block('1 / (1 + exp(−2)) ≈ 0.881'):mathText.block('(3 + 3 + 3 + 3) / 4 = 3'))+'</div>';grid(30,105,42,positive,'ReLU');grid(227,125,42,pool,'Max pool');
@@ -10005,8 +10281,8 @@ function paintIntro6(n){
 <div class="flex"><button class="link answer6">Reveal answer ${icon('down')}</button><button class="terms" data-go="terms">Glossary</button></div><p class="answerText6" hidden>${X.options[X.answer]} · ${X.feedback}</p></div></div>
 <section id="dl85" class="panel28 part6panel"><div class="labhead"><h2>${X.panel}</h2><div class="flex"><button class="lablink run6"></button>${icButton('reset','reset','Restart the animation (R)')+icButton('focus','full','Enlarge visual (Z)')}</div></div>
 <div id="viz6"><svg viewBox="0 0 760 392" role="img" aria-label="${X.panel}. The remarks beside the animation describe each step."><g transform="scale(1.1176)"></g></svg></div>
-<div class="time6"><i></i></div>${n===2?'<div class="pick26"><button data-scale6="log">Log scale</button><button data-scale6="lin">Linear scale</button><span class="scaleNote6" aria-live="polite"></span></div>':''}<button id="reset26" hidden></button><p class="labnote26">${X.note}</p>${n>11?'<div class="flex"><button class="primary" data-deep-lab="project">Engineering projects ↗</button></div>':n>8?'<div class="flex"><button class="primary" data-deep-lab="poly">Try it: polynomial lab ↗</button><button class="terms" data-deep-lab="ann">Neural network studio ↗</button></div>':n===3||n>=6?'<div class="flex"><button class="primary" data-deep-lab="cnn">Open CNN Studio ↗</button>'+(n===3?'<button class="terms" data-deep-lab="lstm">Open LSTM Studio ↗</button>':'')+'</div>':''}</section>`;
- page.querySelectorAll('[data-deep-lab]').forEach(b=>b.onclick=()=>{returnLesson=part6Index;network.launch(b.dataset.deepLab)});
+<div class="time6"><i></i></div>${n===2?'<div class="pick26"><button data-scale6="log">Log scale</button><button data-scale6="lin">Linear scale</button><span class="scaleNote6" aria-live="polite"></span></div>':''}<button id="reset26" hidden></button><p class="labnote26">${X.note}</p>${n>11?'<div class="flex"><button class="primary" data-deep-lab="project">Engineering projects ↗</button></div>':n>8?'<div class="flex"><button class="primary" data-deep-lab="poly">Try it: polynomial lab ↗</button><button class="terms" data-deep-lab="ann">Neural network studio ↗</button></div>':n>=6?'<div class="flex"><button class="primary" data-deep-lab="conv" data-deep-tab="'+[0,5,6][n-6]+'">Try it: convolution lab ↗</button><button class="terms" data-deep-lab="cnn">Train a CNN ↗</button></div>':n===3?'<div class="flex"><button class="primary" data-deep-lab="cnn">Open CNN Studio ↗</button>'+(n===3?'<button class="terms" data-deep-lab="lstm">Open LSTM Studio ↗</button>':'')+'</div>':''}</section>`;
+ page.querySelectorAll('[data-deep-lab]').forEach(b=>b.onclick=()=>{returnLesson=part6Index;network.launch(b.dataset.deepLab,b.dataset.deepTab&&n===6?String([0,4,4,1,2][k]):b.dataset.deepTab)});
  const root=$$('#viz6'),g=root.querySelector('g'),make=scenes6(g)[n-1],run=$$('.run6'),bar=$$('.time6 i');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let playing=!still,k=0,t=0,prev=0,raf,update,scale='log';
  const paint=()=>{update(t,scale);bar.style.transform='scaleX('+Math.min(1,t/X.stages[k][1])+')'};
@@ -10078,7 +10354,7 @@ window.part6Footer=function(){
 window.openSix=show;
 window.part6Print=()=>titles6.map((t,k)=>k+1).filter(n=>n!==4).map(n=>{
  const part=part56(n),top=part+' &nbsp; / &nbsp; '+num6(n)+' of 135',m=n>=5?n-2:n-1,X=n===1?null:INTRO6[m-1];
- const g=document.createElementNS('http://www.w3.org/2000/svg','g'),pick=n===1?[2,0]:[m-1,{1:3,3:6,9:0,10:0,11:2,12:1}[m]??X.stages.length-1];
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g'),pick=n===1?[2,0]:[m-1,{1:3,3:6,6:0,9:0,10:0,11:2,12:1}[m]??X.stages.length-1];
  g.setAttribute('transform','scale(1.1176)');scenes6(g)[pick[0]][pick[1]]()(X?X.stages[pick[1]][1]:9,'log');
  let fig='<svg viewBox="0 0 760 392">'+g.outerHTML+'</svg>';for(const c of ['clip6','clipFit0','clipFit1','clipFit2'])fig=fig.replaceAll(c,c+'_p'+n);
  const L=lessons[0],q=X?X.q:L[5],opts=X?X.options:L[6],a=X?X.answer:L[7],why=X?X.feedback:L[8],body=X?X.stages.map(s=>'<p class="p6"><b>'+s[2]+'.</b> '+(X.stages.length>3?s[3].split(/(?<=[.?]) (?=[A-Z])/).slice(0,X.stages.length>4?1:2).join(' '):s[3])+'</p>').join(''):'<p class="p6">'+L[4]+'</p>';
@@ -10349,6 +10625,37 @@ const deduction=(()=>{
   run:once('l2',()=>{const H=[0,60,100].map(n=>[n,deep('lstm',{noise:n})]);return {cols:['Noise','Correct, epoch 5','Correct, epoch 20','Loss, epoch 20'],rows:H.map(([n,h])=>[n+'%',h[5].correct+' / 20',h[20].correct+' / 20',T(h[20].val)]),x:'Epoch',y:'Validation loss',lines:H.map(([n,h],i)=>line('Noise '+n+'%',h.map((r,k)=>[k,r.val]),C[i]))}}),
   d:'What allows the network to ignore the later values?',p:['The gates learn to keep the first value in memory','The network reads only the first step','The noise has a zero mean'],b:0,
   w:'The input gate can block the later values and the forget gate can keep the memory. Open Architecture after training and follow the cell state step by step.'}],
+ conv:[
+ {t:'Direction of an edge',s:'An 8 × 8 image with a vertical edge. Only the filter changes. No padding, stride 1.',
+  q:'What does the horizontal Sobel filter answer on a vertical edge?',o:['The same as the vertical one','Zero everywhere','The largest value'],a:1,
+  run:once('v1',()=>{const l=convStudio(),e=l.experiments[0][2],R=cnnFilters.slice(0,4).map(([n,k])=>{const o=l.trial({image:e,k,stride:1,padding:0,relu:0}).out;return [n,Math.max(...o.map(Math.abs)),o.filter(v=>v).length+' / 36']});return {cols:['Filter','Strongest response','Non-zero responses'],rows:R.map(r=>[r[0],+r[1].toFixed(2),r[2]])}}),
+  d:'Why does it give zero?',p:['The pixels above and below are equal, so they cancel','The image is too small','A filter needs color'],b:0,
+  w:'The horizontal Sobel filter subtracts the top row from the bottom row. On a vertical edge the two rows are equal. A CNN learns many filters because each one reacts to a different pattern.',six:8},
+ {t:'Stride and padding',s:'8 × 8 image, 3 × 3 filter. Only the stride and the padding change.',
+  q:'With no padding, the stride goes from 1 to 2. The 6 × 6 feature map becomes…',o:['5 × 5','3 × 3','12 × 12'],a:1,
+  run:once('v2',()=>{const l=convStudio(),e=l.experiments[0][2];return {cols:['Padding','Stride 1','Stride 2','Stride 3'],rows:[0,1].map(p=>[p,...[1,2,3].map(s=>{const n=l.trial({image:e,stride:s,padding:p,relu:0}).N;return n+' × '+n})])}}),
+  d:'You want to keep the 8 × 8 size with a 3 × 3 filter. What do you choose?',p:['Stride 1 and padding 1','Stride 2 and padding 1','Stride 1 and no padding'],b:0,
+  w:'The size is N = ⌊(8 + 2 × padding − 3) / stride⌋ + 1. With padding 1 and stride 1 it stays 8. Keras calls this setting padding="same".',six:8},
+ {t:'Which padding keeps the size?',s:'12 × 12 image, stride 1. The filter size and the padding change.',
+  q:'A 5 × 5 filter has replaced the 3 × 3 filter. Which padding keeps the 12 × 12 size?',o:['1','2','5'],a:1,
+  run:once('v5',()=>{const l=convStudio();return {cols:['Filter','P = 0','P = 1','P = 2','P = 3'],rows:[3,5,7].map(K=>[K+' × '+K,...[0,1,2,3].map(P=>{const m=l.combine({N:12,K,P,S:1}).o;return m+' × '+m})])}}),
+  d:'What is the rule for an odd filter size K and stride 1?',p:['P = K','P = (K − 1) / 2','P = 1 in every case'],b:1,
+  w:'A filter of size K loses K − 1 rows and columns. Half of them are added on each side: P = 1 for K = 3, P = 2 for K = 5, P = 3 for K = 7.',six:8},
+ {t:'What a larger stride saves',s:'7 × 7 image, 3 × 3 filter, no padding. Only the stride changes.',
+  q:'The stride goes from 1 to 2. The number of multiplications is divided by about…',o:['2','3','9'],a:1,
+  run:once('v6',()=>{const l=convStudio();return {cols:['Stride','Output','Positions','Multiplications'],rows:[1,2,3].map(S=>{const m=l.combine({N:7,K:3,P:0,S}).o;return [S,m+' × '+m,m*m,m*m*9]})}}),
+  d:'What do you lose with a large stride?',p:['The exact position of the pattern','The weights of the filter','The colors of the image'],b:0,
+  w:'The stride acts on the rows and on the columns, so the number of positions falls quickly: 25, 9, then 4. Each output number then covers a wider step, and small details can be missed.',six:8},
+ {t:'ReLU and the sign',s:'Vertical Sobel filter. The bright side of the image changes.',
+  q:'The bright side moves from right to left. After ReLU, what remains?',o:['The same edge','Nothing','A stronger edge'],a:1,
+  run:once('v3',()=>{const l=convStudio(),R=[['Bright on the right',0],['Bright on the left',5]].map(([n,i])=>{const g=r=>l.trial({image:l.experiments[i][2],k:cnnFilters[0][1],stride:1,padding:0,relu:r}).out,a=g(0),b=g(1),top=a.reduce((m,v)=>Math.abs(v)>Math.abs(m)?v:m,0);return [n,String(top).replace('-','−'),Math.max(...b)]});return {cols:['Image','Strongest response','After ReLU'],rows:R}}),
+  d:'How can a CNN also find the second edge?',p:['With another filter that has opposite signs','With a larger stride','By removing the padding'],b:0,
+  w:'ReLU keeps positive responses only. A filter with reversed signs gives a positive response on the other edge. During training, the network can learn both.',six:9},
+ {t:'Where are the parameters?',s:'28 × 28 grey image, 16 filters of 3 × 3, Dense 64, 10 classes. Only pooling changes.',
+  q:'Max pooling has no parameter. Does it change the size of the model?',o:['No, nothing changes','Yes, the dense layer becomes much smaller','Yes, the filters become smaller'],a:1,
+  run:once('v4',()=>{const l=convStudio(),R=[['No pooling',0],['Max pooling 2 × 2',1]].map(([n,p])=>{const s=l.shape({pool:p}),L=s.layers;return [n,s.num(L[1][2]),s.num(L.at(-3)[1][0]),s.num(L.at(-2)[2]),s.num(s.total)]});return {cols:['Model','Convolution','Flatten','Dense 64','Total'],rows:R}}),
+  d:'Why does the convolution have only 160 parameters?',p:['The same nine weights and one bias are used at every position','It reads only a part of the image','Its weights are fixed'],b:0,
+  w:'Each filter has 3 × 3 weights and one bias, so 16 filters need 160 parameters. Pooling divides the flattened values by four, and the dense layer follows.',six:10}],
  gdhand:[
  {t:'Learning rate α',s:'The eight houses of the course, start at θ₀ = 1 and θ₁ = 3. Only α changes.',
   q:'Which rate makes the cost increase?',o:['0.002','0.0001','0.00005'],a:0,

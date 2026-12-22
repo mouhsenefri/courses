@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ML Studio · V1.0 · Foundations of AI, Machine Learning &amp; Deep Learning</title>
-<meta name="description" content="Explore 138 lessons in AI, machine learning and deep learning, interactive labs and exercises at Euromed Polytechnic School.">
+<meta name="description" content="Explore 136 lessons in AI, machine learning and deep learning, interactive labs and exercises at Euromed Polytechnic School.">
 <meta name="theme-color" content="#f8f9f6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2429,15 +2429,16 @@ function setPace(){document.documentElement.style.setProperty('--fs',zoom);if(ne
 }
 
 let idx=0,mode='lecture',orig=1,playback=null,focus=false,zoom=1,dialogMode='',presenting=false,resume=1,inLab=false,networkOpen=false,activeChapter=0;
-// Displayed lesson numbers. Part 6 takes 107-118, course lesson 107 is its fourth lesson Part 7 takes 119-122 and the exercises start at 123.
-const no6=n=>{n=+n;return n<107?n:n===107?110:n+15};
-const range6=(a,b)=>a<107&&b>=107?a+'–106, '+(b===107?'110':no6(b)):no6(a)+'–'+no6(b);
+// Displayed lesson numbers. Animated lessons 11-14 close Part 5 (107-110), lessons 1-10 are Part 6 (111-120), exercises start at 121.
+const num6=n=>+n>10?96+ +n:110+ +n,part56=n=>+n>10?'Part 5 · Classification':'Part 6 · Deep learning';
+const no6=n=>{n=+n;return n<107?n:n===107?114:n+13};
+const range6=(a,b)=>a<107&&b>=106?a+'–'+(b>107?no6(b):'110'+(b===107?', 114':'')):no6(a)+'–'+no6(b);
 const lectureTotal=()=>pages.length-1;
 function progressLecture(){return units.filter(u=>u.items.length).map(u=>{const a=u.items[0].index,c=u.items.length,t=topicLabel26(chapters.indexOf(u.title))+' · '+u.title;return '<button data-slide="'+a+'" title="'+t+'" aria-label="Jump to '+t+'" style="flex:'+c+';--fill:'+clamp((idx+1-a)/c*100,0,100)+'%"></button>'}).join('')}
 function labFooter(k,n){$('number').parentElement.hidden=false;$('number').value=pad(k+1);$('total').textContent=pad(n)}
 function progress6(at){
- const seg=groups.map(([a,t])=>[no6(a),t,'data-page="'+a+'"']);seg.push([107,'Part 6 · Deep learning','data-dl="1"'],[119,'Part 7 · Model selection and ethics','data-dl="13"']);seg.sort((x,y)=>x[0]-y[0]);
- return seg.map(([a,t,d],i)=>{const count=(seg[i+1]?.[0]||138)-a;return '<button '+d+' title="'+t+'" aria-label="Jump to '+t+'" style="flex:'+count+';--fill:'+clamp((at+1-a)/count*100,0,100)+'%"></button>'}).join('')
+ const seg=groups.map(([a,t])=>[no6(a),t,'data-page="'+a+'"']);seg.push([111,'Part 6 · Deep learning','data-dl="1"']);seg.sort((x,y)=>x[0]-y[0]);
+ return seg.map(([a,t,d],i)=>{const count=(seg[i+1]?.[0]||136)-a;return '<button '+d+' title="'+t+'" aria-label="Jump to '+t+'" style="flex:'+count+';--fill:'+clamp((at+1-a)/count*100,0,100)+'%"></button>'}).join('')
 }
 const isLecture=()=>mode==='lecture',baseSlide=()=>pages[idx],current=()=>inLab?baseSlide().activity:baseSlide(),position=()=>isLecture()?current().no||1:orig,total=()=>isLecture()?current().count||1:122;
 const logos=()=>'<div class="marks"><img alt="Euromed University of Fes" src="'+pack.logos[0]+'"><i></i><img alt="Euromed Polytechnic School" src="'+pack.logos[1]+'"></div>';
@@ -2461,7 +2462,7 @@ function go(n,m=mode){
 }
 function turn(delta){
  if(networkOpen){network.move(delta);return}
- if(!isLecture()){if(orig===106&&delta===1)return window.openSix(1);if(orig===107&&abs(delta)===1)return window.openSix(4+delta);if(orig===108&&delta===-1)return window.openSix(16);if(orig===122&&delta>0)selectSlide(0);else go(clamp(orig+delta,1,122));return}
+ if(!isLecture()){if(orig===106&&delta===1)return window.openSix(11);if(orig===107&&abs(delta)===1)return window.openSix(4+delta);if(orig===108&&delta===-1)return window.openSix(10);if(orig===122&&delta>0)selectSlide(0);else go(clamp(orig+delta,1,122));return}
  if(!idx){if(delta>0)go(orig,'originals');return}
  if(inLab){if(delta<0)selectSlide(idx);else selectSlide(idx===pages.length-1?0:idx+1);return}
  selectSlide(idx+delta<pages.length?idx+delta:0)
@@ -2503,7 +2504,7 @@ function render(){
  if(!isLecture())renderCourse28();
  else if(!idx)renderHome();else renderLesson(s);
  if(window.part6Footer?.())return;
- $('number').value=pad(isLecture()?idx:no6(orig));$('total').textContent=pad(isLecture()?lectureTotal():137);$('prev').disabled=isLecture()?!idx:orig===1;
+ $('number').value=pad(isLecture()?idx:no6(orig));$('total').textContent=pad(isLecture()?lectureTotal():135);$('prev').disabled=isLecture()?!idx:orig===1;
  let end=isLecture()?idx===pages.length-1:orig===122;
  $('next').innerHTML='<span>'+(end?'Chapters':'Next')+'</span>'+icon('right');$('next').disabled=false;
  $('progress').innerHTML=isLecture()?progressLecture():progress6(no6(orig));
@@ -2534,13 +2535,13 @@ function listMenu(){
  function section(t){if(t!==group){group=t;html+='<h3>'+t+'</h3>'}}
  if(dialogMode==='terms'){html=termList(q)}else if(dialogMode==='settings'){
  html='<div class="settings"><div class="between"><b>Lecture text</b><div class="seg">'+[.92,1,1.14].map((v,i)=>'<button data-zoom="'+v+'" aria-pressed="'+(zoom===v)+'">'+['Compact','Standard','Large'][i]+'</button>').join('')+'</div></div><div class="between"><b>High contrast</b><button data-go="contrast" aria-pressed="'+document.body.classList.contains('contrast')+'">'+(document.body.classList.contains('contrast')?'High':'Standard')+'</button></div>';
- html+=[['Explanation / glossary','E  /  G'],['Previous or next','←  →   /   PgUp  PgDn'],['Chapters / search lessons','H  /  O'],['Full screen / enlarge a chart','F  /  Z'],['Answer / reset experiment','A  /  R'],['Pin settings / compare','K'],['Laser pointer / draw / clear','L  /  D  /  C'],['Blank the screen / export PDF','B  /  P']].map(([a,b])=>'<div class="between"><span>'+a+'</span><kbd>'+b+'</kbd></div>').join('')+'</div><h3>Teaching with ML Studio</h3><p>Course contains 137 illustrated lessons. Change the values below each visual. Calculate opens a numerical walkthrough where available. Interactive offers extra practice in '+lectureTotal()+' numbered lessons. Lab opens the full experiment. Use Exercise for guided practice. Each studio keeps its settings during the session. Pin settings, change a value and click Compare to see both plots.</p><p>Course and instructor · '+person+' · Euromed Polytechnic School. Course sequence and examples are adapted from <i>Foundations of AI, Machine Learning &amp; Deep Learning · ML Studio</i>. Simulated examples illustrate the methods. A dash in a metric denotes an undefined result.</p>'
+ html+=[['Explanation / glossary','E  /  G'],['Previous or next','←  →   /   PgUp  PgDn'],['Chapters / search lessons','H  /  O'],['Full screen / enlarge a chart','F  /  Z'],['Answer / reset experiment','A  /  R'],['Pin settings / compare','K'],['Laser pointer / draw / clear','L  /  D  /  C'],['Blank the screen / export PDF','B  /  P']].map(([a,b])=>'<div class="between"><span>'+a+'</span><kbd>'+b+'</kbd></div>').join('')+'</div><h3>Teaching with ML Studio</h3><p>Course contains 135 illustrated lessons. Change the values below each visual. Calculate opens a numerical walkthrough where available. Interactive offers extra practice in '+lectureTotal()+' numbered lessons. Lab opens the full experiment. Use Exercise for guided practice. Each studio keeps its settings during the session. Pin settings, change a value and click Compare to see both plots.</p><p>Course and instructor · '+person+' · Euromed Polytechnic School. Course sequence and examples are adapted from <i>Foundations of AI, Machine Learning &amp; Deep Learning · ML Studio</i>. Simulated examples illustrate the methods. A dash in a metric denotes an undefined result.</p>'
  }else if(dialogMode==='workshops'){
  html=studioLibrary(q);
  }else if(isLecture()||dialogMode==='activities'){
  for(let p of pages.slice(1)){let t=p.title,h=topicLabel26(p.ch)+' · '+chapters[p.ch];if(q&&!(t+' '+h+' '+p.lab+' '+p.lead+' '+p.index).toLowerCase().includes(q))continue;section(h);html+='<button data-slide="'+p.index+'" class="'+(idx===p.index?'selected':'')+'"><span class="idx">'+pad(p.index)+'</span>'+t+(p.index===idx?icon('ok'):'')+'</button>'}
  }else{
- for(let i=1;i<=122;i++){if(i===107)continue;if(i===108)for(let [n,t,active] of window.part6Outline?.()||[]){if(q&&!(106+n+' deep learning '+t).toLowerCase().includes(q))continue;section(n>12?'Part 7 · Model selection and ethics':'Part 6 · Deep learning');html+='<button data-dl="'+n+'" class="'+(active?'selected':'')+'"><span class="idx">'+pad(106+n)+'</span>'+clean(t)+'</button>'}let h=groups.filter(([a])=>a<=i).at(-1)[1],t=pack.labels[i];if(q&&!(!isNaN(q)?+q===no6(i):(t+' '+h+' '+coursePath[i].join(' ')+' '+scenes[i].caption).toLowerCase().includes(q)))continue;section(h);html+='<button data-page="'+i+'" class="'+(orig===i?'selected':'')+'"><span class="idx">'+pad(no6(i))+'</span>'+clean(t)+'</button>'}
+ for(let i=1;i<=122;i++){if(i===107)continue;if(i===108)for(let [n,t,active] of window.part6Outline?.()||[]){if(q&&!(num6(n)+(n>10?' classification ':' deep learning ')+t).toLowerCase().includes(q))continue;section(n>10?groups.filter(([a])=>a<=106).at(-1)[1]:'Part 6 · Deep learning');html+='<button data-dl="'+n+'" class="'+(active?'selected':'')+'"><span class="idx">'+pad(num6(n))+'</span>'+clean(t)+'</button>'}let h=groups.filter(([a])=>a<=i).at(-1)[1],t=pack.labels[i];if(q&&!(!isNaN(q)?+q===no6(i):(t+' '+h+' '+coursePath[i].join(' ')+' '+scenes[i].caption).toLowerCase().includes(q)))continue;section(h);html+='<button data-page="'+i+'" class="'+(orig===i?'selected':'')+'"><span class="idx">'+pad(no6(i))+'</span>'+clean(t)+'</button>'}
  }
  $('list').innerHTML=html||'<p>No matches. Try a shorter search.</p>';$('list').scrollTop=0
 }
@@ -3368,7 +3369,7 @@ function guidedStudio(s){
  ['Neurons, deep learning & practice',[
  ['What does an artificial neuron compute?',['An activation applied to a weighted sum of its inputs plus a bias','The average of its inputs','A random choice among its inputs'],0,'Weights scale the inputs, the bias shifts the sum and the activation shapes the response (lesson 5).'],
  ['For three mutually exclusive classes, choose…',['One linear output','Three softmax outputs','Three independent MSE targets'],1,'Softmax gives probabilities summing to one.'],
- ['What does a deep network add to a conventional pipeline?',['A manual list of features','Several stages of features learned from the training objective','A guarantee of better accuracy'],1,'A deep network learns its own representations, at the cost of more data and computation. Compare both on the same held-out task (lesson 110).'],
+ ['What does a deep network add to a conventional pipeline?',['A manual list of features','Several stages of features learned from the training objective','A guarantee of better accuracy'],1,'A deep network learns its own representations, at the cost of more data and computation. Compare both on the same held-out task (lesson 114).'],
  ['Two runs differ in both the model and the train–test split. What can you conclude from their scores?',['Which model is better','Which split is better','Little: change one thing at a time on the same split'],2,'Comparable runs share the data, the split and the metric, and change only the method under study (lesson 56).'],
  ['Which split is used for model selection?',['Final test','Validation','All rows pooled'],1,'Use validation for selection and reserve the test set for final evaluation.']]]];
  const challenges=[
@@ -5046,11 +5047,11 @@ function visualPage28(i,j,live=false){
  let originalPhoto=window.lessonPrint81?.(i);
  if(originalPhoto&&(!live||document.querySelector('#page .viewpic81')))fig=originalPhoto;
 
- return printUnit(j,tag27(i)+' &nbsp; / &nbsp; '+pad(no6(i))+' of 137','<div class="pBody">'+copy+fig+'</div><div class="pAnswer"><b>Answer</b><span>'+a+'</span></div>','frame'+i)
+ return printUnit(j,tag27(i)+' &nbsp; / &nbsp; '+pad(no6(i))+' of 135','<div class="pBody">'+copy+fig+'</div><div class="pAnswer"><b>Answer</b><span>'+a+'</span></div>','frame'+i)
 }
 function courseFront(){
  let s=printFront('Course guide','','all');
- return s.replace(/<nav>.*?<\/nav>/,'<nav>'+segments.filter(([n])=>n!==23&&n!==34).map(([n,t],i)=>'<a href="#frame'+n+'"><b>'+pad(no6(n))+'</b>'+(n===17?'Part 2 · Data preparation':t)+'</a>'+(n===92?'<a href="#lesson107"><b>107</b>Part 6 · Deep learning</a><a href="#lesson119"><b>119</b>Part 7 · Model selection</a>':'')).join('')+'</nav>').replace('Course guide','Course guide · 137 illustrated lessons')
+ return s.replace(/<nav>.*?<\/nav>/,'<nav>'+segments.filter(([n])=>n!==23&&n!==34).map(([n,t],i)=>'<a href="#frame'+n+'"><b>'+pad(no6(n))+'</b>'+(n===17?'Part 2 · Data preparation':t)+'</a>'+(n===92?'<a href="#lesson111"><b>111</b>Part 6 · Deep learning</a>':'')).join('')+'</nav>').replace('Course guide','Course guide · 135 illustrated lessons')
 }
 
 
@@ -5060,7 +5061,7 @@ function download(n,content,type='application/octet-stream'){
  let url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.download=n;a.href=url;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),15000)
 }
 function pdfMenu(){
- let rows=[['main','Illustrated course','137 lessons with visualizations, calculations and answers.'],['all','Interactive lessons & labs','Nine additional chapters with worked examples and experiments.'],['labs','Applications and solutions','A separate workbook with the practical exercises and answers.']];
+ let rows=[['main','Illustrated course','135 lessons with visualizations, calculations and answers.'],['all','Interactive lessons & labs','Nine additional chapters with worked examples and experiments.'],['labs','Applications and solutions','A separate workbook with the practical exercises and answers.']];
  if((idx&&isLecture())||networkOpen)rows.splice(2,0,[String(networkOpen?network.chapter():activeChapter),topicLabel26(networkOpen?network.chapter():activeChapter)+' · '+chapters[networkOpen?network.chapter():activeChapter],'This chapter with its exercises and solutions.']);
  if(idx||!isLecture()||networkOpen)rows.push(['this','Current lesson','Print the figures and values on this lesson, or save them as a PDF.']);
  const homeExtras=!idx&&isLecture()&&!networkOpen?'<h3>Interactive sections</h3><div class="chapPDF">'+units.map((u,i)=>'<button data-pdf="'+i+'"><b>'+topicLabel26(i)+'</b>'+u.title+icon('save')+'</button>').join('')+'</div>':'<p>Choose the full course for all 122 lessons or the interactive lessons for additional practice. For a live experiment, choose the current lesson and select Save as PDF in the print dialog.</p>';
@@ -5105,7 +5106,7 @@ async function preparePrint(k){
  const six=k==='this'&&!networkOpen&&location.hash.match(/^#deep-learning(?:-([0-9]+))?$/);
  if(six&&six[1]!=='4'){const n=+(six[1]||1),p=window.part6Print()[n<4?n-1:n-2];rows.push(printUnit(1,p[0],p[1],p[2]))}
  else if(k==='main'||k==='this'&&!networkOpen&&!isLecture()){
- if(k==='main'){content('Euromed Polytechnic School',courseFront());{const P=window.part6Print();for(let i=1;i<=122;i++){if(i===107)for(const p of P.slice(0,3))rows.push(printUnit(++j,p[0],p[1],p[2]));rows.push(visualPage28(i,++j));if(i===107)for(const p of P.slice(3))rows.push(printUnit(++j,p[0],p[1],p[2]))}}}
+ if(k==='main'){content('Euromed Polytechnic School',courseFront());{const P=window.part6Print();for(let i=1;i<=122;i++){if(i===107)for(const p of [...P.slice(9),...P.slice(0,3)])rows.push(printUnit(++j,p[0],p[1],p[2]));rows.push(visualPage28(i,++j));if(i===107)for(const p of P.slice(3,9))rows.push(printUnit(++j,p[0],p[1],p[2]))}}}
  else rows.push(walk27?paperWalk27(orig,1):visualPage28(orig,1,true))
  }else if(k==='this'&&networkOpen){
  let n=network.print(),s={title:n.title,kind:'lab',lead:n.lead,lab:'Current experiment',math:'',ch:7,no:1,q:'How does validation performance compare with the training score?',a:'Evaluate on the held-out test data after fixing the final model. Read the actual scores above.',render:()=>view(n.fig,...n.metrics),controls:[],values:{}};
@@ -5313,7 +5314,7 @@ s7:[['s7a','Exercise 1: how many rows remain after cleaning?',['3','4','5'],1,'O
  ['s7d','With h(x) = 5 + 2x, what is the prediction for x = 6?',['17','16','12'],0,'5 + 2 × 6 = 17.',113],
  ['s7e','TP = 85, FP = 15 and FN = 5. What is the F1-score?',['89.5%','91.4%','85.0%'],0,'F1 = 2TP ÷ (2TP + FP + FN) = 170 ÷ 190 ≈ 89.5%. It lies between precision (85%) and recall (94.4%), closer to the lower one.',115],
  ['s7f','Iris pipeline: where do you fit the StandardScaler?',['On X_train, then transform X_train and X_test','On all 150 flowers','On X_test only'],0,'Fitting on the training part only prevents leakage.',121],
- ['s7g','A city wants to group 5,000 customers by usage, with no labels. Which setup and method fit?',['Unsupervised learning, for example K-means','Supervised regression, for example linear regression','Reinforcement learning, for example Q-learning'],0,'Without labels or rewards, group the observations by similarity. Scale the features first (lessons 119 and 120).',111]]
+ ['s7g','A city wants to group 5,000 customers by usage, with no labels. Which setup and method fit?',['Unsupervised learning, for example K-means','Supervised regression, for example linear regression','Reinforcement learning, for example Q-learning'],0,'Without labels or rewards, group the observations by similarity. Scale the features first (lessons 123 and 124).',111]]
 };
 
 // Decision lab: flowcharts built from the course’s decision slides
@@ -5449,7 +5450,7 @@ const KAGGLE=[
 ];
 const MINI=[
  ['Income example','Lessons 40–54','Country, Gender, Age, Favorite color → Income. Used for cleaning, encoding, scaling, correlation and the 7-step pipeline.',40],
- ['Exercise 1 table','Lesson 117','Name, Age, Gender, Country, Salary with five hidden problems (missing values, duplicate, errors).',108],
+ ['Exercise 1 table','Lesson 121','Name, Age, Gender, Country, Salary with five hidden problems (missing values, duplicate, errors).',108],
  ['Fraud example','Lesson 51','990 normal cases and 10 fraud cases: an imbalanced dataset handled with class_weight="balanced".',51],
  ['Life satisfaction vs GDP','Lessons 73–76','GDP per capita → life satisfaction. Model: life_satisfaction = 4.85 + 4.91×10⁻⁵ × GDP.',74],
  ['Disease risk','Lessons 99–102','Age, Smoking status, BMI → disease risk, then a 6-point example stepped through gradient descent.',99],
@@ -5706,7 +5707,7 @@ function vPractice(){
  let line='<div class="seqline">'+(H.line.length?H.line.map((v,k)=>'<button data-h="seqDel" data-v="'+k+'" class="'+(full?(v===k?'ok':'no'):'')+'">'+pad(k+1)+' · '+esc(PIPE[v][0])+(full&&v===k?'<span class="muted small"> — '+esc(PIPE[v][1])+'</span>':'')+'</button>').join(''):'<span class="muted small">Tap the steps in the order you would run them.</span>')+'</div>';
  let pfeed=full?(allOk?'<div class="why"><b>Correct order.</b> One caution from lesson 53: in code, call train_test_split before fitting imputers and scalers, and fit them on the training part only. The seven steps describe the tasks; the split protects the test set.</div><pre class="mlPython">'+pythonHTML(PIPE.map((p,i)=>'# '+pad(i+1)+' '+p[0]+'\n'+p[2]).join('\n'))+'</pre>':'<div class="why bad"><b>'+H.line.filter((v,i)=>v===i).length+' of 7 in the right place.</b> Tap a red step to send it back, then try again.</div>'):'';
  return '<div class="cols" style="grid-template-columns:repeat(auto-fill,minmax(30rem,1fr))">'+
-  '<div class="card"><div class="between"><div><div class="tag">Exercise 1 · lesson 123</div><h2 style="margin-top:.3rem">Data detective</h2></div><span class="pill gold">'+found.size+' / 5 problems</span></div><p class="muted" style="margin-top:.4rem">Tap every value that needs fixing. The dataset hides five problems.</p><table class="dirty">'+head+rows+'</table><div class="row" style="margin-top:.6rem"><button class="go" data-h="hint">'+(H.hint?'Hide hints':'Show hints')+'</button><button class="go" data-h="detReset">Start again</button>'+slideBtn(109,'Correction lesson 118')+'</div>'+hint+'<div class="found">'+fl+'</div>'+clean+'</div>'+
+  '<div class="card"><div class="between"><div><div class="tag">Exercise 1 · lesson 121</div><h2 style="margin-top:.3rem">Data detective</h2></div><span class="pill gold">'+found.size+' / 5 problems</span></div><p class="muted" style="margin-top:.4rem">Tap every value that needs fixing. The dataset hides five problems.</p><table class="dirty">'+head+rows+'</table><div class="row" style="margin-top:.6rem"><button class="go" data-h="hint">'+(H.hint?'Hide hints':'Show hints')+'</button><button class="go" data-h="detReset">Start again</button>'+slideBtn(109,'Correction lesson 122')+'</div>'+hint+'<div class="found">'+fl+'</div>'+clean+'</div>'+
   '<div class="card"><div class="between"><div><div class="tag">Lesson 54</div><h2 style="margin-top:.3rem">Order the pipeline</h2></div><button class="go" data-h="seqReset">Shuffle again</button></div><p class="muted" style="margin-top:.4rem">Seven tasks take raw income data to a model-ready dataset. Put them in order.</p><div style="margin-top:.7rem">'+pool+'</div><div style="margin-top:.7rem">'+line+'</div>'+pfeed+'</div>'+
  '</div>'
 }
@@ -6295,10 +6296,10 @@ const TRY={
  108:{s:'Clean the dirty table',open:1,q:'Rows: Alice (29, USA, 50000) · Bob (NaN, uk, 60000) · Charlie (35, Male, −500) · Alice (29, USA, 50000) · Diana (42, U.S.A., 72000).',
   f:[['Problems to fix',5,0],['Rows after cleaning',4,0]],
   h:'Look for a missing value, a duplicate row, a wrong category, an impossible value and inconsistent country formats.',
-  sol:'Bob’s missing age, the duplicate Alice row, “Male” in Charlie’s country, the negative salary −500, and the uk / U.S.A. formats: 5 problems. Removing the duplicate leaves 4 rows (correction on lesson 118).'},
+  sol:'Bob’s missing age, the duplicate Alice row, “Male” in Charlie’s country, the negative salary −500, and the uk / U.S.A. formats: 5 problems. Removing the duplicate leaves 4 rows (correction on lesson 122).'},
  112:{s:'Predict, then compute the MSE',open:1,q:'θ₀ = 5 and θ₁ = 2, so h(x) = 5 + 2x. Data: (1, 8), (2, 9), (3, 12), (4, 13).',
   f:[['MSE',0.5,0.005],['h(6)',17,0]],h:'The predictions are 7, 9, 11 and 13. Square each error, then average.',
-  sol:'h = 7, 9, 11, 13 and the errors are −1, 0, −1, 0. Squares 1, 0, 1, 0, so MSE = 2 / 4 = 0.5. h(6) = 5 + 2 × 6 = 17 (correction on lesson 122).'},
+  sol:'h = 7, 9, 11, 13 and the errors are −1, 0, −1, 0. Squares 1, 0, 1, 0, so MSE = 2 / 4 = 0.5. h(6) = 5 + 2 × 6 = 17 (correction on lesson 126).'},
  35:{s:'Mean or median?',q:'Five ages were recorded: 22, 25, 27, 30 and 96. A sixth age is missing. Compute both candidate replacements, then choose.',
   f:[['Mean',40,0.05],['Median',27,0],['Better choice here',['Mean','Median'],1]],
   h:'Mean = sum / 5. Median = the middle value once sorted. Lesson 35: skewed data or outliers → median.',
@@ -6342,7 +6343,7 @@ const TRY={
  110:{s:'Choose the type of ML · Exercise 2',open:1,q:'For each scenario of the lesson, choose the best type of machine learning. The algorithms are in the solution.',
   f:[['1 · Predict the price of a new house from 10,000 listings',ML4,0],['2 · Group 50,000 customers that have NO labels',ML4,2],['3 · Filter new emails from 5,000 emails labeled spam / not spam',ML4,1],['4 · A robot learns a maze: +1 at the exit, −1 for a wall',ML4,3],['5 · Does a photo show a cat, a dog or a bird?',ML4,1]],
   h:'Do you have labels? Yes → supervised: a number → regression, a category → classification. No labels → unsupervised. Rewards → reinforcement.',
-  sol:'1 Supervised regression (Linear Regression, Random Forest Regressor). 2 Unsupervised clustering (K-Means, DBSCAN). 3 Supervised classification (Logistic Regression, SVM, Naive Bayes). 4 Reinforcement learning (Q-Learning, DQN). 5 Supervised multiclass classification (Softmax Regression, CNN). See lesson 120.'},
+  sol:'1 Supervised regression (Linear Regression, Random Forest Regressor). 2 Unsupervised clustering (K-Means, DBSCAN). 3 Supervised classification (Logistic Regression, SVM, Naive Bayes). 4 Reinforcement learning (Q-Learning, DQN). 5 Supervised multiclass classification (Softmax Regression, CNN). See lesson 124.'},
  117:{s:'Mini-quiz · Part 1',q:'The two questions of the recap lesson.',
   f:[['Which type of ML uses labeled data (input X, output Y)?',['Unsupervised','Supervised','Reinforcement'],1],['Which one is a computer-vision application?',['Predicting house prices','Face recognition','Grouping customers'],1]],
   h:'Labels are the correct answers given during training. Computer vision works on images.',
@@ -6366,9 +6367,9 @@ const TRY={
  114:{s:'Compute the four metrics',open:1,q:'A hospital model on 1,000 patients: TP = 85, FN = 5, FP = 15, TN = 895.',
   f:[['Accuracy (%)',98,0.15,1],['Precision (%)',85,0.15,1],['Recall (%)',94.44,0.15,1],['F1 (%)',89.47,0.1,1]],
   h:'Precision divides by everyone predicted sick (TP + FP). Recall divides by everyone actually sick (TP + FN).',
-  sol:'Accuracy = 980 / 1,000 = 98.0%. Precision = 85 / 100 = 85.0%. Recall = 85 / 90 = 94.4%. F1 = 170 / 190 ≈ 89.5%. Recall matters most here: a missed patient is the costly error (lesson 124).'}
+  sol:'Accuracy = 980 / 1,000 = 98.0%. Precision = 85 / 100 = 85.0%. Recall = 85 / 90 = 94.4%. F1 = 170 / 190 ≈ 89.5%. Recall matters most here: a missed patient is the costly error (lesson 128).'}
 };
-const photos81={"tree7":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMjAgMTQwIj48cmVjdCB3aWR0aD0iMjIwIiBoZWlnaHQ9IjE0MCIgZmlsbD0iIzExMjkzMiIvPjxnIHN0cm9rZT0iIzdmYzliZCIgc3Ryb2tlLXdpZHRoPSIyLjUiIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xMTAgMjhMNjIgNzBNMTEwIDI4TDE1OCA3ME02MiA3MEwzNiAxMTJNNjIgNzBMODggMTEyTTE1OCA3MEwxMzIgMTEyTTE1OCA3MEwxODQgMTEyIi8+PC9nPjxnIGZpbGw9IiNmMGI0MjkiPjxjaXJjbGUgY3g9IjExMCIgY3k9IjI4IiByPSIxMiIvPjwvZz48ZyBmaWxsPSIjNWZkMGJkIj48Y2lyY2xlIGN4PSI2MiIgY3k9IjcwIiByPSIxMSIvPjxjaXJjbGUgY3g9IjE1OCIgY3k9IjcwIiByPSIxMSIvPjxjaXJjbGUgY3g9IjM2IiBjeT0iMTEyIiByPSIxMCIvPjxjaXJjbGUgY3g9IjEzMiIgY3k9IjExMiIgcj0iMTAiLz48L2c+PGcgZmlsbD0iI2ZmOGI2NiI+PHJlY3QgeD0iNzgiIHk9IjEwMiIgd2lkdGg9IjIwIiBoZWlnaHQ9IjIwIiByeD0iMyIvPjxyZWN0IHg9IjE3NCIgeT0iMTAyIiB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHJ4PSIzIi8+PC9nPjwvc3ZnPg==","12": "assets/figures/12.png", "13": "assets/figures/13.png", "14": "assets/figures/14.png", "15": "assets/figures/15.png", "22": "assets/figures/22.png", "34": "assets/figures/34.png", "47": "assets/figures/47.png", "48": "assets/figures/48.gif", "49": "assets/figures/49.png", "50": "assets/figures/50.png", "51": "assets/figures/51.png", "53": "assets/figures/53.png", "55": "assets/figures/55.png", "56": "assets/figures/56.png", "60": "assets/figures/60.png", "79": "assets/figures/79.png", "80": "assets/figures/80.png", "81": "assets/figures/81.png", "83": "assets/figures/83.png"};
+const photos81={"12": "assets/figures/12.png", "13": "assets/figures/13.png", "14": "assets/figures/14.png", "15": "assets/figures/15.png", "22": "assets/figures/22.png", "34": "assets/figures/34.png", "47": "assets/figures/47.png", "48": "assets/figures/48.gif", "49": "assets/figures/49.png", "50": "assets/figures/50.png", "51": "assets/figures/51.png", "53": "assets/figures/53.png", "55": "assets/figures/55.png", "56": "assets/figures/56.png", "60": "assets/figures/60.png", "79": "assets/figures/79.png", "80": "assets/figures/80.png", "81": "assets/figures/81.png", "83": "assets/figures/83.png"};
 // Only stand-alone illustrations accompany the course. The interactive model is kept in the same panel.
 const gallery81={
  12:[12,'Three kinds of feedback','Compare the branches. A known target, a group of similar objects and a reward each give the learner different information.','Which branch would you use to estimate a selling price?','Use supervised regression when earlier sales have known prices.'],
@@ -6448,7 +6449,7 @@ function openPicture81(n){
  dialog.showModal();
 }
 function addStudy81(n){
- if([2,91,106,122].includes(n)&&!focus&&!walk27)page.querySelector('.copy')?.insertAdjacentHTML('beforeend','<button class="to85" data-dl="resume">Part 6 · Deep learning →</button>');
+ if([2,91,122].includes(n)&&!focus&&!walk27)page.querySelector('.copy')?.insertAdjacentHTML('beforeend','<button class="to85" data-dl="resume">Part 6 · Deep learning →</button>');
  if(walk27||focus)return;
  let col=page.querySelector('.copy');if(!col)return;
  let a=coursePath[n],note=S.note?.[n]||'';
@@ -7122,13 +7123,13 @@ const GLN=[
  ['K-nearest neighbors (KNN)','k plus proches voisins','Predicts from the k most similar training examples. It relies on distances, so the features must be scaled first.',[24,32,42,121]],
  ['Virtual sensor','capteur virtuel','A model that estimates a quantity that is slow or costly to measure, such as a laboratory result, from measurements available continuously.',[27,28]],
  ['Predictive maintenance','maintenance prédictive','Using sensor data to estimate the risk of failure, so that a machine is inspected before it breaks down.',[24,25,33]],
- ['Regularization','régularisation','Limiting what a model can memorize so that it works better on new data. Examples: L1 and L2 penalties, dropout, early stopping. See lesson 118.',[]],
- ['Underfitting','sous-apprentissage','The model is too simple: training and validation errors are both high. See lesson 117.',[]],
- ['L1 and L2 penalties','pénalités L1 et L2 (Lasso et Ridge)','Terms added to the loss to discourage large weights. L2 shrinks all weights. L1 can set some of them to zero. See lesson 118.',[]],
- ['Dropout','dropout (abandon aléatoire)','Ignoring random hidden units at each training step, so that the network does not depend on a single one. All units work for predictions. See lesson 118.',[]],
- ['Early stopping','arrêt précoce','Stopping training near the epoch with the lowest validation loss. See lesson 118.',[]],
- ['Cross-validation','validation croisée','Splitting the data into parts and using each part once for checking. The mean score is more reliable than a single split. See lesson 121.',[]],
- ['Hyperparameter','hyperparamètre','A setting chosen before training, such as k, the depth of a tree or the learning rate. Choose it on validation data. See lesson 121.',[]],
+ ['Regularization','régularisation','Limiting what a model can memorize so that it works better on new data. Examples: L1 and L2 penalties, dropout, early stopping. See lesson 108.',[]],
+ ['Underfitting','sous-apprentissage','The model is too simple: training and validation errors are both high. See lesson 107.',[]],
+ ['L1 and L2 penalties','pénalités L1 et L2 (Lasso et Ridge)','Terms added to the loss to discourage large weights. L2 shrinks all weights. L1 can set some of them to zero. See lesson 108.',[]],
+ ['Dropout','dropout (abandon aléatoire)','Ignoring random hidden units at each training step, so that the network does not depend on a single one. All units work for predictions. See lesson 108.',[]],
+ ['Early stopping','arrêt précoce','Stopping training near the epoch with the lowest validation loss. See lesson 108.',[]],
+ ['Cross-validation','validation croisée','Splitting the data into parts and using each part once for checking. The mean score is more reliable than a single split. See lesson 109.',[]],
+ ['Hyperparameter','hyperparamètre','A setting chosen before training, such as k, the depth of a tree or the learning rate. Choose it on validation data. See lesson 109.',[]],
  ['Epoch','époque','One complete pass through the training data. It contains one weight update per batch.',[]]
 ];
 
@@ -7307,8 +7308,8 @@ const names81=["Introduction to AI","Working with data","AI in industry","Prepar
 const concepts81=['Labels, groups and rewards','Data types and collection','Sensors and forecasts','Cleaning, scaling and splits','Learning from feedback','Fitting and measuring error','Probabilities and decisions','Four worked problems','Review Parts 1–5'];
 const image81=k=>photos81[k]||'assets/video/'+k+'.jpg';
 function chapterCards81(){
- let parts=[['Introduction to AI','Tasks, examples and feedback',1,16,'13'],['Data preparation','Industry cases and features',17,54,'pipeline'],['ML fundamentals','Labels, groups and rewards',55,64,'kmeans'],['Linear regression','Fit a line and measure error',65,91,'linreg'],['Classification','Scores, thresholds and errors',92,106,'logistic'],['Deep learning','Neurons, layers and architectures',0,0,'nn'],['Model selection and ethics','Trees, validation and fairness',0,0,'tree7']];
- return parts.map(([h,t,a,b,k],i)=>'<button class="topic81" '+(a?'data-src="'+a+'"':i===6?'data-dl="13"':'data-dl="resume"')+'><span class="thumb81"><img alt="" src="'+image81(k)+'"></span><span class="desc81"><small>Part '+(i+1)+' <i></i> '+(a?'Lessons '+range6(a,b):i===6?'Lessons 119–122':'Lessons 107–118')+'</small><b>'+h+'</b><span>'+t+'</span>'+(a?'<span class="track81"><i style="width:'+100*seenCount(a,b)/(b-a+1)+'%"></i></span>':'<span class="track81"><i id="'+(i===6?'dlMeter7':'dlMeter')+'"></i></span>')+'</span></button>').join('')+'<div class="more85"><button data-src="23">Industry cases · 23–33</button><button data-src="34">Features · 34–54</button><button data-src="108">Exercises · 123–130</button><button data-src="116">Review · 131–137</button></div>'
+ let parts=[['Introduction to AI','Tasks, examples and feedback',1,16,'13'],['Data preparation','Industry cases and features',17,54,'pipeline'],['ML fundamentals','Labels, groups and rewards',55,64,'kmeans'],['Linear regression','Fit a line and measure error',65,91,'linreg'],['Classification','Scores, errors and validation',92,106,'logistic'],['Deep learning','Neurons, layers and architectures',0,0,'nn']];
+ return parts.map(([h,t,a,b,k],i)=>'<button class="topic81" '+(a?'data-src="'+a+'"':'data-dl="resume"')+'><span class="thumb81"><img alt="" src="'+image81(k)+'"></span><span class="desc81"><small>Part '+(i+1)+' <i></i> '+(a?'Lessons '+range6(a,b):'Lessons 111–120')+'</small><b>'+h+'</b><span>'+t+'</span>'+(a?'<span class="track81"><i '+(a===92?'id="dlMeter5" data-n="'+seenCount(a,b)+'" ':'')+'style="width:'+100*seenCount(a,b)/(b-a+(a===92?5:1))+'%"></i></span>':'<span class="track81"><i id="dlMeter"></i></span>')+'</span></button>').join('')+'<div class="more85"><button data-src="23">Industry cases · 23–33</button><button data-src="34">Features · 34–54</button><button data-src="108">Exercises · 121–128</button><button data-src="116">Review · 129–135</button></div>'
 }
 
 
@@ -9549,7 +9550,7 @@ const css=document.createElement('style');css.textContent=`
 let i=0,done={},back='',last=1;
 try{let d=JSON.parse(profile26.store.getItem('dl85'))||{};done=d.done||{};last=d.last||1}catch{}
 const slot6=l=>l>1&&l<6?5:l;
-function progress85(){let n=Object.keys(done).filter(k=>+k>=10&&+k<=19&&done[k]).length;let m=document.getElementById('dlMeter');if(m)m.style.width=n*100/10+'%';const q=Object.keys(done).filter(k=>+k>=20&&+k<=23&&done[k]).length,m7=document.getElementById('dlMeter7');if(m7)m7.style.width=q*25+'%';return n}
+function progress85(){const has=(a,b)=>Object.keys(done).filter(k=>+k>=a&&+k<=b&&done[k]).length,n=has(10,17),m=document.getElementById('dlMeter'),m5=document.getElementById('dlMeter5');if(m)m.style.width=n*100/8+'%';if(m5)m5.style.width=(+m5.dataset.n+has(18,19)+has(22,23))*100/19+'%';return n}
 function save(at=i+1){try{profile26.store.setItem('dl85',JSON.stringify({last:at,done}))}catch{}last=at;progress85()}
 function draw(){
 const out=page.querySelector('#viz26'),sig=x=>1/(1+Math.exp(-x)),fmt=(x,d=3)=>Number(x.toFixed(d)),card=(a,b)=>`<div class="read26"><small>${a}</small><strong>${b}</strong></div>`,svg=x=>`<svg viewBox="0 0 500 245" style="background:#fff" role="img" aria-label="${lessons[i][0]}">${x}</svg>`,line=(x,y,a,b,c='#8fa9a5')=>`<line x1="${x}" y1="${y}" x2="${a}" y2="${b}" stroke="${c}" stroke-width="1.6"/>`,label=(x,y,t,c='#132f38',f=16)=>`<text x="${x}" y="${y}" text-anchor="middle" fill="${c}" font-size="${f}">${t}</text>`,dot=(x,y,r,c='#00796f')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`,colors=['#00796f','#c9522f','#5a67b8'],curve=(fn,c,min,max,low,high)=>{
@@ -9640,25 +9641,16 @@ const polyLab6=(()=>{
  const f=x=>1+.9*x-1.8*x*x+1.6*x*x*x-1.6,make=(n,o)=>Array.from({length:n},(_,i)=>{const x=-.97+1.94*(i+o)/(n-1+2*o);return [x,f(x)+.28*g()]}),tr=make(12,0),va=make(10,.45);
  // Legendre basis and QR on the ridge-augmented system
  const basis=(x,d)=>{const p=[1,x];for(let k=2;k<=d;k++)p.push(((2*k-1)*x*p[k-1]-(k-1)*p[k-2])/k);return p.slice(0,d+1)},ip=(u,v)=>u.reduce((s,x,i)=>s+x*v[i],0),at=(w,x)=>ip(w,basis(x,w.length-1));
- const fit=(d,L=0)=>{const M=tr.map(p=>basis(p[0],d)),Y=tr.map(p=>p[1]),n=d+1;for(let j=1;j<n;j++){const q=Array(n).fill(0);q[j]=Math.sqrt(L*tr.length);M.push(q);Y.push(0)}const Q=[],R=[];for(let j=0;j<n;j++){let c=M.map(m=>m[j]);R[j]=[];for(let i=0;i<j;i++){R[i][j]=ip(Q[i],c);c=c.map((v,k)=>v-R[i][j]*Q[i][k])}R[j][j]=Math.sqrt(ip(c,c));Q.push(c.map(v=>v/R[j][j]))}const b=Q.map(q=>ip(q,Y));for(let i=n-1;i>=0;i--){for(let j=i+1;j<n;j++)b[i]-=R[i][j]*b[j];b[i]/=R[i][i]}return b};
- let cache;return {tr,va,fit,at,mse:(S,w)=>S.reduce((s,p)=>s+(at(w,p[0])-p[1])**2,0)/S.length,run:()=>cache??=createNetwork().trial({dataset:'circle',n:90,noise:.3,H:[16,16],lr:.03,epochs:200,seed:7}).hist}
+ const fit=(d,L=0,S=tr)=>{const M=S.map(p=>basis(p[0],d)),Y=S.map(p=>p[1]),n=d+1;for(let j=1;j<n;j++){const q=Array(n).fill(0);q[j]=Math.sqrt(L*S.length);M.push(q);Y.push(0)}const Q=[],R=[];for(let j=0;j<n;j++){let c=M.map(m=>m[j]);R[j]=[];for(let i=0;i<j;i++){R[i][j]=ip(Q[i],c);c=c.map((v,k)=>v-R[i][j]*Q[i][k])}R[j][j]=Math.sqrt(ip(c,c));Q.push(c.map(v=>v/R[j][j]))}const b=Q.map(q=>ip(q,Y));for(let i=n-1;i>=0;i--){for(let j=i+1;j<n;j++)b[i]-=R[i][j]*b[j];b[i]/=R[i][i]}return b};
+ let cache;return {f,tr,va,fit,at,mse:(S,w)=>S.reduce((s,p)=>s+(at(w,p[0])-p[1])**2,0)/S.length,run:()=>cache??=createNetwork().trial({dataset:'circle',n:90,noise:.3,H:[16,16],lr:.03,epochs:200,seed:7}).hist}
 })();
-// Shared simulated data for Part 7: nearest neighbors, trees, forests and cross-validation, all computed here.
-const trustLab6=(()=>{
- let s=92;const r=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
- const truth=(x,y)=>+(y>.5+.24*Math.sin(6.3*x)),make=n=>Array.from({length:n},()=>{const x=r(),y=r(),c=truth(x,y);return [x,y,r()<.15?1-c:c]});
- const all=make(100),tr=all.slice(0,60),va=all.slice(60),te=make(100);
- const near=(S,x,y)=>S.map((p,i)=>[Math.hypot(p[0]-x,p[1]-y),p[2],i]).sort((a,b)=>a[0]-b[0]);
- const knn=(S,k)=>(x,y)=>+(near(S,x,y).slice(0,k).reduce((a,p)=>a+p[1],0)*2>k),acc=(f,S)=>S.reduce((a,p)=>a+(f(p[0],p[1])===p[2]),0)/S.length;
- const gini=S=>{if(!S.length)return 0;const p=S.reduce((a,v)=>a+v[2],0)/S.length;return 2*p*(1-p)},cost=(S,f,v)=>{const A=S.filter(p=>p[f]<v),B=S.filter(p=>p[f]>=v);return (A.length*gini(A)+B.length*gini(B))/S.length};
- const best=(S,F)=>{let b=null;for(const f of F){const V=S.map(p=>p[f]).sort((a,b)=>a-b);for(let i=1;i<V.length;i++){if(V[i]===V[i-1])continue;const v=(V[i]+V[i-1])/2,c=cost(S,f,v);if(!b||c<b.c-1e-12)b={f,v,c}}}return b};
- const grow=(S,d,pick)=>{const m=+(S.reduce((a,p)=>a+p[2],0)*2>S.length);if(!d||gini(S)===0)return m;const b=best(S,pick?pick():[0,1]);if(!b)return m;return {...b,l:grow(S.filter(p=>p[b.f]<b.v),d-1,pick),r:grow(S.filter(p=>p[b.f]>=b.v),d-1,pick)}};
- const run=(t,p)=>{while(typeof t==='object')t=p[t.f]<t.v?t.l:t.r;return t},tree=(S,d)=>{const t=grow(S,d);return (x,y)=>run(t,[x,y])};
- let F;const forest=()=>F??=Array.from({length:25},()=>{const B=tr.map(()=>tr[Math.floor(r()*tr.length)]);return grow(B,12,()=>[Math.floor(r()*2)])});
- const vote=n=>(x,y)=>forest().slice(0,n).reduce((a,t)=>a+run(t,[x,y]),0)/n,wood=n=>{const v=vote(n);return (x,y)=>+(v(x,y)>.5)};
- const folds=(k,K=5)=>Array.from({length:K},(_,i)=>{const n=all.length/K;return acc(knn(all.filter((_,j)=>j<i*n||j>=(i+1)*n),k),all.slice(i*n,(i+1)*n))}),mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(v=>(v-m)**2)))};
- const splits=k=>{const P=all.map((_,i)=>i);return Array.from({length:8},()=>{for(let i=P.length-1;i;i--){const j=Math.floor(r()*(i+1));[P[i],P[j]]=[P[j],P[i]]}return acc(knn(P.slice(0,80).map(i=>all[i]),k),P.slice(80).map(i=>all[i]))})};
- return {all,tr,va,te,near,knn,acc,gini,cost,best,tree,vote,wood,folds,mean,sd,splits,ks:[1,3,5,7,9,11,15,21,31,41,51,61]}
+// Cross-validation data: 40 simulated points and 100 test points, polynomial fits of degree 1 to 8.
+const cvLab6=(()=>{
+ let s=47;const r=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},g=()=>Math.sqrt(-2*Math.log(Math.max(1e-12,r())))*Math.cos(2*Math.PI*r());
+ const make=n=>Array.from({length:n},()=>{const x=-.97+1.94*r();return [x,polyLab6.f(x)+.28*g()]}),all=make(40),te=make(100),{fit,mse}=polyLab6,mean=a=>a.reduce((x,y)=>x+y,0)/a.length,sd=a=>{const m=mean(a);return Math.sqrt(mean(a.map(v=>(v-m)**2)))};
+ const folds=d=>Array.from({length:5},(_,i)=>mse(all.filter((_,j)=>j%5===i),fit(d,0,all.filter((_,j)=>j%5!==i)))),train=d=>mean(Array.from({length:5},(_,i)=>{const S=all.filter((_,j)=>j%5!==i);return mse(S,fit(d,0,S))}));
+ let cache;const splits=()=>cache??=Array.from({length:8},()=>{const P=[...all];for(let i=P.length-1;i;i--){const j=Math.floor(r()*(i+1));[P[i],P[j]]=[P[j],P[i]]}return mse(P.slice(32),fit(3,0,P.slice(0,32)))});
+ return {all,te,fit,mse,mean,sd,folds,train,splits,degrees:[1,2,3,4,5,6,7,8]}
 })();
 const newUnits6=[
 ['Activation functions and ReLU','How a neuron gates a signal','A neuron computes z = wx + b. Without a nonlinear step, stacking affine layers still gives one affine map. Follow the same score through two rules.',
@@ -9676,25 +9668,19 @@ const newUnits6=[
 ['From pixels to a prediction','A small CNN classifier','Follow one image through a small CNN. The example uses a fixed filter and illustrative classifier weights. Training would normally learn both.',
 [['Features',5,'Collect evidence','The filter detects a rising edge. ReLU and pooling preserve the strong responses. Average the four pooled values to obtain one feature.','m = (3 + 3 + 3 + 3) / 4 = 3'],['Prediction',5,'Turn evidence into a score','The classifier weights the feature and adds a bias. The sigmoid converts the resulting score into the model’s estimated probability of an edge.','z = 2m − 4 = 2    ·    σ(2) ≈ 0.881']],
 'What would m = 2 give with the same classifier?',['0','0.5','1'],1,'The score becomes zero, so the sigmoid returns 0.5.'],
-['Overfitting','Learning the rule or the noise?','A good model works on new data. Train three polynomials on the same 12 points, then test them on 10 hidden points.',
-[['Underfit',5,'The model is too simple','A straight line cannot follow the bend. The training and validation errors are both high.','Errors: training high, validation high'],['Good fit',5,'The model finds the trend','A cubic curve follows the shape and leaves the small random gaps. Both errors are low and close.','Errors: training low, validation low'],['Overfit',5,'The model learns the noise','Degree 10 passes close to every training point. Between the points it swings, so it fails on hidden data.','Errors: training near 0, validation high'],['Diagnose',6,'Read the two curves together','The training error keeps falling as the degree grows. The validation error falls, then rises. Choose the lowest validation error.','Gap: validation error − training error']],
-'Training accuracy is 99% and validation accuracy is 71%. What is the diagnosis?',['Underfitting','Overfitting','A good fit'],1,'The gap is large: the model remembers its examples better than it learns the rule.'],
-['Regularization','Keep the model simple enough','Regularization limits what the model can memorize. The training error may rise a little, so that the error on new data falls.',
-[['L2 penalty',9,'Make large weights costly','Start from the degree-10 curve and increase λ. The curve becomes smoother. If λ is too large, the model underfits.','Loss = error + λ Σ w²'],['L1 or L2',7,'Shrink or remove','L2 reduces every weight in proportion. L1 subtracts the same amount from each one, so small weights reach zero and their features disappear.','L2 = λ Σ w²    ·    L1 = λ Σ |w|'],['Dropout',9.5,'Switch units off at random','At each training step, some hidden units are ignored. The network cannot depend on a single unit. For predictions, all units work.','Training: random units off · Prediction: all on'],['Early stopping',7,'Stop at the right epoch','The training loss still falls, but the validation loss has started to rise. Keep the weights of the best validation epoch.','Best epoch: lowest validation loss']],
+['Underfitting, best fit and overfitting','Learning the rule or the noise?','A good model works on new data. Train three polynomials on the same 12 points, then test them on 10 hidden points.',
+[['Compare',8,'Three models, one dataset','Read the two errors under each curve. The best fit is the model with the lowest validation error, not the lowest training error.','Best fit: lowest validation error'],['Underfit',5,'The model is too simple','A straight line cannot follow the bend. The training and validation errors are both high.','Errors: training high, validation high'],['Best fit',5,'The model finds the trend','A cubic curve follows the shape and leaves the small random gaps. Both errors are low and close.','Errors: training low, validation low'],['Overfit',5,'The model learns the noise','Degree 10 passes close to every training point. Between the points it swings, so it fails on hidden data.','Errors: training near 0, validation high'],['Diagnose',6,'Read the two curves together','Left: underfitting, both errors are high. Right: overfitting, the gap grows. The best fit is at the lowest validation error.','Gap: validation error − training error']],
+'Training accuracy is 99% and validation accuracy is 71%. What is the diagnosis?',['Underfitting','Best fit','Overfitting'],2,'The gap is large: the model remembers its examples better than it learns the rule.'],
+['Regularization','Keep the model simple enough','Regularization limits what the model can memorize, so that it works better on new data.',
+[['Compare',8,'From overfitting to underfitting','The three curves have degree 10. Only the penalty λ changes. Without it the curve swings. With too much, it becomes almost flat.','Choose λ with the validation error'],['L2 penalty',9,'Make large weights costly','Start from the degree-10 curve and increase λ. The curve becomes smoother. If λ is too large, the model underfits.','Loss = error + λ Σ w²'],['L1 or L2',7,'Shrink or remove','L2 reduces every weight in proportion. L1 subtracts the same amount from each one, so small weights reach zero and their features disappear.','L2 = λ Σ w²    ·    L1 = λ Σ |w|'],['Dropout',9.5,'Switch units off at random','This method is for neural networks (Part 6). At each training step, some hidden units are ignored. For predictions, all units work.','Training: random units off · Prediction: all on'],['Early stopping',7,'Stop at the right epoch','The training loss still falls, but the validation loss has started to rise. Keep the weights of the best validation epoch.','Best epoch: lowest validation loss']],
 'Training and validation errors are both high. Should you increase the regularization?',['Yes','No'],1,'The model underfits. A stronger penalty would make it even simpler. Reduce λ, add capacity or train longer.'],
-['K-nearest neighbors','Ask the closest examples','To classify a new point, look at the known points around it. This method has no training step: it stores the examples.',
-[['Distance',6.5,'Find the nearest points','Measure the distance to every training point. Scale the features first, or the one with the largest unit decides alone.','d = √((x₁ − a₁)² + (x₂ − a₂)²)'],['Vote',4,'Count the classes','The k nearest points vote. The majority gives the class. For regression, take their average.','Class: majority of the k neighbors'],['Choose k',9,'Compare on hidden points','With k = 1, each training point is its own neighbor, so training accuracy is 100%. A very large k ignores the shape of the groups.','Best k: highest validation accuracy']],
-'Why is training accuracy 100% with k = 1?',['Perfect model','Each point is its own neighbor','No noise'],1,'The training score cannot help to choose k. Use the validation score.'],
-['Decision trees and forests','Ask questions, then vote','A tree asks simple questions one after another. A random forest builds many different trees and lets them vote.',
-[['Question',6.5,'Find the best cut','Try every threshold. Keep the one that best separates the classes. Gini impurity is 0 when a group has only one class.','Gini = 1 − Σ p²'],['Depth',8,'Too many questions memorize','Each level cuts the space again. A deep tree reaches 100% on the training points but follows their noise.','Deep tree: training 100%, validation lower'],['Forest',9,'Many trees vote','Each tree sees a random sample of the rows and random features. Their individual mistakes partly cancel.','Forest: majority vote of the trees']],
-'A tree has 100% training accuracy and 68% validation accuracy. What do you try first?',['Deeper tree','Smaller depth or a forest','More epochs'],1,'The tree overfits. Limit its depth, or average many trees.'],
 ['Cross-validation','Choose settings fairly','A single train and validation split can be lucky or unlucky. Cross-validation repeats the check and averages the scores.',
-[['Problem',7,'The score depends on the split','The model and the data do not change. Only the random split changes, and the score moves a lot.','One split: one uncertain score'],['Five folds',7.5,'Check on every part','Cut the data into five parts. Train on four, check on the fifth, then rotate. Report the mean and the spread.','Score: mean of the 5 rounds'],['Tune',8,'Compare the settings','Repeat the five rounds for each value of k. Keep the best mean, train again on all the data, then use the test set once.','Tune with folds, then test once']],
-'When do you use the test set?',['At each round','To choose k','Once, after all choices'],2,'If the test set helps to choose, its score becomes too optimistic.'],
+[['Problem',7,'The score depends on the split','The model and the data do not change. Only the random split changes, and the score moves a lot.','One split: one uncertain score'],['Five folds',7.5,'Check on every part','Cut the data into five parts. Train on four, check on the fifth, then rotate. Report the mean and the spread.','Score: mean of the 5 rounds'],['Tune',8,'Find the best fit','Repeat the five rounds for each degree. A low degree underfits, a high degree tends to overfit. Keep the best mean, train again on all the data, then test once.','Tune with folds, then test once']],
+'When do you use the test set?',['At each round','To choose the degree','Once, after all choices'],2,'If the test set helps to choose, its score becomes too optimistic.'],
 ['Bias and responsible AI','Who does the model fail?','A good average can hide a group for which the model works badly. Check this before using a model for decisions about people.',
 [['Data',6,'Who is missing?','A model learns best what it sees most. If a group is rare in the data, its errors have little weight during training.','Few examples: weak learning'],['Errors',6,'Look at each group','Here the total accuracy is 90%. Group B receives six times more errors than group A.','30% errors against 5%'],['Act',6.5,'Four habits','Removing the sensitive column is not enough: a postcode or a job can replace it. Measure the errors, then decide with people.','Measure, correct, supervise, explain']],
 'You delete the column “sex”. Is the model now fair?',['Yes','No, other columns can carry the same information'],1,'These columns are called proxy variables. Compare the errors for each group.']
-].map(([title,panel,lead,stages,q,options,answer,feedback],j)=>({title,panel,lead,stages,q,options,answer,feedback,note:j===10?'Illustrative numbers for two imaginary groups.':j>6?'Real computations on simulated points, chosen as a clear example. With other points the scores change.':j===5?'Real least-squares fits on 12 training points and 10 hidden points. The points are simulated: a cubic trend plus noise.':j===6?'L2 and early stopping use real computations. The L1 and L2 bars assume independent, standardized features. The dropout network is an illustration.':j<2?'Follow the dot from left to right. The dashed guides connect each input to its output.':'Illustrative pixel values. Select a step to inspect it or replay the sequence.'}));
+].map(([title,panel,lead,stages,q,options,answer,feedback],j)=>({title,panel,lead,stages,q,options,answer,feedback,note:j===8?'Illustrative numbers for two imaginary groups.':j>6?'Real computations on simulated points, chosen as a clear example. With other points the scores change.':j===5?'Real least-squares fits on 12 training points and 10 hidden points. The points are simulated: a cubic trend plus noise.':j===6?'L2 and early stopping use real computations. The L1 and L2 bars assume independent, standardized features. The dropout network is an illustration.':j<2?'Follow the dot from left to right. The dashed guides connect each input to its output.':'Illustrative pixel values. Select a step to inspect it or replay the sequence.'}));
 INTRO6.push(...newUnits6);
 const titles6=[lessons[0][0],INTRO6[0].title,INTRO6[1].title,title42(107),INTRO6[2].title,...newUnits6.map(x=>x.title)];
 function scenes6(g){
@@ -9889,20 +9875,29 @@ function scenes6(g){
   const A=tr.map(p=>el('circle',{cx:X(p[0]),cy:Y(p[1]),r:7.5,fill:teal})),B=va.map(p=>el('circle',{cx:X(p[0]),cy:Y(p[1]),r:7,fill:'#fff',stroke:coral,'stroke-width':3}));
   return {A,B,curve:w=>set(path,'d',Array.from({length:161},(_,i)=>{const x=-1+i/80;return (i?'L':'M')+X(x).toFixed(1)+' '+Math.max(-900,Math.min(1200,Y(polyLab6.at(w,x)))).toFixed(1)}).join(''))}};
  const legend=()=>{el('circle',{cx:70,cy:14,r:7,fill:teal});text(84,14,'Training points',0,'start');el('circle',{cx:225,cy:14,r:6.5,fill:'#fff',stroke:coral,'stroke-width':3});text(239,14,'Hidden validation points',0,'start')};
- if(over&&j<3){
-  const d=[1,3,10][j],w=fit(d),flat=fit(0),s=plane(),out=text(340,336,'',1);legend();while(flat.length<w.length)flat.push(0);
+ if(!j){
+  const C=over?[['Underfitting',fit(1),'Degree 1'],['Best fit',fit(3),'Degree 3'],['Overfitting',fit(10),'Degree 10']]:[['Overfitting',fit(10),'No penalty'],['Best fit',fit(10,10**-1.5),'λ = 0.03'],['Underfitting',fit(10,1),'λ = 1']];legend();
+  const P=C.map(([name,w,d],k)=>{const x0=18+k*220,x=v=>x0+10+(v+1)*92,y=v=>138-(v+1.1)*27,ok=name==='Best fit',cp=el('clipPath',{id:'clipFit'+k});el('rect',{x:x0,y:58,width:204,height:190},null,cp);
+   el('rect',{x:x0,y:58,width:204,height:190,rx:8,fill:ok?'#e9f5f2':'#fff',stroke:ok?teal:'#b9cbc7','stroke-width':ok?3:1.4});text(x0+102,42,name,1);
+   const path=el('path',{fill:'none',stroke:'#132f38','stroke-width':3,'clip-path':'url(#clipFit'+k+')',d:Array.from({length:161},(_,i)=>{const v=-1+i/80;return (i?'L':'M')+x(v).toFixed(1)+' '+Math.max(-900,Math.min(1200,y(polyLab6.at(w,v)))).toFixed(1)}).join('')});
+   tr.forEach(p=>el('circle',{cx:x(p[0]),cy:y(p[1]),r:5,fill:teal}));const hid=va.map(p=>el('circle',{cx:x(p[0]),cy:y(p[1]),r:4.5,fill:'#fff',stroke:coral,'stroke-width':2.4}));
+   return [[path],[...hid,text(x0+102,268,d),text(x0+102,293,'Training error '+mse(tr,w).toFixed(3)),text(x0+102,318,'Validation error '+mse(va,w).toFixed(3),1)]]});
+  return t=>P.forEach((g,k)=>g.forEach((e,q)=>e.forEach(n=>set(n,'opacity',ease((t-.3-k*1.6-q*.8)/.7)))))
+ }
+ if(over&&j<4){
+  const d=[1,3,10][j-1],w=fit(d),flat=fit(0),s=plane(),out=text(340,336,'',1);legend();while(flat.length<w.length)flat.push(0);
   return t=>{const p=ease((t-.6)/2.2),q=ease((t-3.2)/.8);s.curve(w.map((v,i)=>flat[i]+(v-flat[i])*p));s.B.forEach(e=>set(e,'opacity',q));out.textContent='Degree '+d+' · Training error '+mse(tr,w).toFixed(3)+(q>.5?' · Validation error '+mse(va,w).toFixed(3):'')}
  }
  if(over){const N=[1,2,3,4,5,6,7,8,9,10],W=N.map(d=>fit(d));return curves([tr,va].map(S=>N.map((d,i)=>[d,mse(S,W[i])])),1,10,.6,'Polynomial degree',N)}
- if(j===0){
+ if(j===1){
   const s=plane(),out=text(340,336,'',1);legend();
   return t=>{const p=cl((t-.8)/(D-2)),L=t<.8?0:10**(-6+6*p),w=fit(10,L);s.curve(w);out.textContent='λ = '+(L?L.toPrecision(1):'0')+' · Training '+mse(tr,w).toFixed(3)+' · Validation '+mse(va,w).toFixed(3)}
  }
- if(j===1){
+ if(j===2){
   const W=[1.5,-1.1,.8,-.45,.25,.12],names=['L2 · shrink all','L1 · remove some'],bars=names.map((n,k)=>{const x0=40+k*325;text(x0+135,28,n,1);line(x0,170,x0+280,170,'#9fb6b2',1.6);return W.map((v,i)=>{el('rect',{x:x0+12+i*45,y:170-Math.max(0,v*75),width:32,height:Math.abs(v*75),fill:'none',stroke:'#b9cbc7','stroke-dasharray':'4 3'});text(x0+28+i*45,300,'w'+'₁₂₃₄₅₆'[i]);return [el('rect',{x:x0+12+i*45,width:32,rx:3,fill:k?coral:teal}),text(x0+28+i*45,278,'')]})}),out=text(340,337,'',1);
   return t=>{const L=.6*ease((t-.8)/(D-2.5));let zero=0;bars.forEach((B,k)=>B.forEach(([b,l],i)=>{const v=W[i],n=k?Math.sign(v)*Math.max(0,Math.abs(v)-L):v/(1+L);if(k&&!n)zero++;set(b,'y',170-Math.max(0,n*75));set(b,'height',Math.max(.01,Math.abs(n*75)));l.textContent=n?n.toFixed(2).replace('-','−'):'0';set(l,'fill',n?'#49626b':'#b3401d')}));out.textContent='Penalty λ = '+L.toFixed(2)+' · Weights set to zero by L1: '+zero}
  }
- if(j===2){
+ if(j===3){
   const sizes=[3,6,6,1],pos=sizes.map((n,l)=>Array.from({length:n},(_,i)=>[90+l*165,165+(i-(n-1)/2)*48])),E=[];
   for(let l=0;l<3;l++)pos[l].forEach((a,i)=>pos[l+1].forEach((b,k)=>E.push([l,i,k,el('line',{x1:a[0],y1:a[1],x2:b[0],y2:b[1],stroke:'#5aa69d','stroke-width':1.5})])));
   const N=pos.map((c,l)=>c.map(p=>shape('circle',l===0?'gray':l===3?'coral':'teal',{cx:p[0],cy:p[1],r:17,'stroke-width':2.5})));['Inputs','Hidden','Hidden','Output'].forEach((n,l)=>text(90+l*165,18,n,1));
@@ -9912,50 +9907,28 @@ function scenes6(g){
  const h=polyLab6.run();return curves([h.map(r=>[r.e,r.tl]),h.map(r=>[r.e,r.vl])],0,200,1.2,'Epoch',[0,50,100,150,200],'loss')
  }
  }
- // Part 7: every score is computed on the simulated points of trustLab6.
+ // Cross-validation on cvLab6 and error analysis by group.
  function trustScene(id,j){
  return ()=>{
- const T=trustLab6,D=newUnits6[7+id].stages[j][1],teal='#00796f',coral='#df603e',pct=v=>(100*v).toFixed(0)+'%';
- const line=(x1,y1,x2,y2,stroke='#d8e5e3',w=1.2,dash)=>el('line',{x1,y1,x2,y2,stroke,'stroke-width':w,'stroke-dasharray':dash||'none'});
- const X=v=>30+v*330,Y=v=>302-v*280;
- const cells=()=>{const N=30,M=26,C=[];for(let a=0;a<N;a++)for(let b=0;b<M;b++)C.push([(a+.5)/N,(b+.5)/M,el('rect',{x:30+a*11,y:302-(b+1)*280/M,width:11.3,height:280/M+.3,opacity:.28})]);return f=>C.forEach(([x,y,e])=>{const p=f(x,y);set(e,'fill',p>.5?teal:coral);set(e,'opacity',.08+.3*Math.abs(2*p-1))})};
- const points=S=>S.map(p=>p[2]?el('circle',{cx:X(p[0]),cy:Y(p[1]),r:5.5,fill:teal,stroke:'#fff','stroke-width':1.2}):el('rect',{x:X(p[0])-5,y:Y(p[1])-5,width:10,height:10,fill:coral,stroke:'#fff','stroke-width':1.2}));
- const frame=()=>el('rect',{x:30,y:22,width:330,height:280,fill:'none',stroke:'#9fb6b2','stroke-width':1.4});
- const meter=(y,name,c)=>{text(400,y,name,1,'start');el('rect',{x:400,y:y+16,width:200,height:20,rx:4,fill:'#e9efed'});const b=el('rect',{x:400,y:y+16,width:1,height:20,rx:4,fill:c}),v=text(610,y+26,'',1,'start');return x=>{set(b,'width',Math.max(1,200*x));v.textContent=pct(x)}};
- const steps=(t,n,a=.4)=>Math.max(0,Math.min(n-1,Math.floor(Math.max(0,t-a)/((D-a-.8)/n))));
- if(id===0&&j<2){
-  const q=[.52,.62],N=T.near(T.tr,...q).slice(0,5);frame();const L=N.map(n=>{const p=T.tr[n[2]];return line(X(q[0]),Y(q[1]),X(p[0]),Y(p[1]),'#132f38',2)}),P=points(T.tr);
-  const Q=el('path',{d:`M${X(q[0])} ${Y(q[1])-11}l10 18h-20z`,fill:'#f0b429',stroke:'#132f38','stroke-width':2});
-  if(!j){text(400,40,'Five nearest neighbors',1,'start');const R=N.map((n,k)=>[text(400,80+k*36,(k+1)+' · distance '+n[0].toFixed(3),0,'start'),n[1]?el('circle',{cx:600,cy:80+k*36,r:8,fill:teal}):el('rect',{x:592,y:72+k*36,width:16,height:16,fill:coral})]);text(400,280,'Triangle: the new point',0,'start');return t=>N.forEach((_,k)=>{const o=ease((t-.8-k*.9)/.5);set(L[k],'opacity',o);R[k].forEach(e=>set(e,'opacity',o))})}
-  const a=N.filter(n=>n[1]).length,m1=meter(70,'Circles',teal),m0=meter(140,'Squares',coral),out=text(400,230,'',1,'start');
-  return t=>{const p=ease((t-.8)/1.6);m1(p*a/5);m0(p*(5-a)/5);P.forEach((e,i)=>set(e,'opacity',N.some(n=>n[2]===i)?1:1-.75*p));out.textContent=p>.95?a+' votes against '+(5-a)+': class '+(a>2?'circle':'square'):''}
+ const T=cvLab6,D=newUnits6[7+id].stages[j][1],teal='#00796f',coral='#df603e',pct=v=>(100*v).toFixed(0)+'%',e3=v=>v.toFixed(3);
+ const line=(x1,y1,x2,y2,stroke='#d8e5e3',w=1.2)=>el('line',{x1,y1,x2,y2,stroke,'stroke-width':w});
+ if(!id&&!j){
+  const S=T.splits(),lo=Math.min(...S),hi=Math.max(...S),top=Math.ceil(hi*20)/20,X=v=>130+v/top*430,R=S.map((v,k)=>[text(40,66+k*29,'Split '+(k+1),0,'start'),el('circle',{cx:X(v),cy:66+k*29,r:8,fill:coral}),text(X(v)+15,66+k*29,e3(v),0,'start')]);
+  text(340,20,'Same model, same data, eight random splits',1);[0,.25,.5,.75,1].forEach(q=>{line(X(q*top),48,X(q*top),285);text(X(q*top),300,(q*top).toFixed(2))});const out=text(340,334,'',1);
+  return t=>{R.forEach((r,k)=>r.forEach(e=>set(e,'opacity',ease((t-.5-k*.6)/.4))));out.textContent=t>5.8?'Validation error from '+e3(lo)+' to '+e3(hi)+': one split is not enough':''}
  }
- if(id===0){
-  const paint=cells();points(T.tr);frame();const ks=[1,3,7,15,31,59],F=ks.map(k=>T.knn(T.tr,k)),S=F.map(f=>[T.acc(f,T.tr),T.acc(f,T.va)]),h=text(400,50,'',1,'start'),a=meter(100,'Training accuracy',teal),b=meter(170,'Validation accuracy',coral),out=text(400,250,'',0,'start');let last=-1;
-  return t=>{const k=steps(t,6);if(k===last)return;last=k;paint(F[k]);h.textContent='k = '+ks[k];a(S[k][0]);b(S[k][1]);out.textContent=k<1?'Too small: follows the noise':k>4?'Too large: ignores the shape':k===2?'Best validation accuracy':''}
+ if(!id&&j===1){
+  const S=T.folds(3),R=S.map((v,i)=>[...Array.from({length:5},(_,k)=>{const e=shape('rect',k===i?'coral':'teal',{x:110+k*86,y:52+i*46,width:80,height:34,rx:5,'stroke-width':1.5}),l=text(150+k*86,69+i*46,k===i?'Check':'Train');return [e,l]}).flat(),text(40,69+i*46,'Round '+(i+1),0,'start'),text(560,69+i*46,e3(v),1,'start')]);text(340,22,'Each part is used once for checking',1);const out=text(340,322,'',1);
+  return t=>{R.forEach((r,k)=>r.forEach(e=>set(e,'opacity',ease((t-.4-k*1.2)/.5))));out.textContent=t>6.4?'Mean error '+e3(T.mean(S))+' · standard deviation '+e3(T.sd(S)):''}
  }
- if(id===1&&!j){
-  const b=T.best(T.tr,[1]);points(T.tr);frame();const l=line(30,0,360,0,'#132f38',3),h=text(400,60,'',1,'start'),g=text(400,100,'',0,'start'),out=text(400,150,'',1,'start');text(400,220,'Impurity 0: one class only',0,'start');text(400,246,'Impurity 0.5: half and half',0,'start');
-  return t=>{const p=cl((t-.6)/(D-2.4)),fin=p>=1,v=fin?b.v:.08+.84*p,y=Y(v);set(l,'y1',y);set(l,'y2',y);h.textContent='Is y greater than '+v.toFixed(2)+'?';g.textContent='Impurity after the split: '+T.cost(T.tr,1,v).toFixed(3);out.textContent=fin?'Best question found':''}
- }
- if(id===1){
-  const wood=j===2,V=wood?[1,2,3,5,10,25]:[1,2,3,5,12],F=V.map(v=>wood?T.wood(v):T.tree(T.tr,v)),G=wood?V.map(v=>T.vote(v)):F,S=F.map(f=>[T.acc(f,T.tr),T.acc(f,T.va)]),paint=cells();points(T.tr);frame();
-  const h=text(400,50,'',1,'start'),a=meter(100,'Training accuracy',teal),b=meter(170,'Validation accuracy',coral);if(wood)text(400,250,'One full tree: '+pct(T.acc(T.tree(T.tr,12),T.va))+' in validation',0,'start');let last=-1;
-  return t=>{const k=steps(t,V.length);if(k===last)return;last=k;paint(G[k]);h.textContent=wood?V[k]+(V[k]>1?' trees vote':' tree'):'Depth '+V[k];a(S[k][0]);b(S[k][1])}
- }
- if(id===2&&!j){
-  const S=T.splits(7),lo=Math.min(...S),hi=Math.max(...S),X=v=>80+(v-.5)*1040,R=S.map((v,k)=>[text(40,66+k*29,'Split '+(k+1),0,'start'),el('circle',{cx:X(v),cy:66+k*29,r:8,fill:coral}),text(X(v)+15,66+k*29,pct(v),0,'start')]);
-  text(340,20,'Same model, same data, eight random splits',1);[.6,.7,.8,.9,1].forEach(v=>{line(X(v),48,X(v),285);text(X(v),300,pct(v))});const out=text(340,334,'',1);
-  return t=>{R.forEach((r,k)=>r.forEach(e=>set(e,'opacity',ease((t-.5-k*.6)/.4))));out.textContent=t>5.8?'Scores from '+pct(lo)+' to '+pct(hi)+': one split is not enough':''}
- }
- if(id===2&&j===1){
-  const S=T.folds(7),R=S.map((v,i)=>[...Array.from({length:5},(_,k)=>{const e=shape('rect',k===i?'coral':'teal',{x:110+k*86,y:52+i*46,width:80,height:34,rx:5,'stroke-width':1.5}),l=text(150+k*86,69+i*46,k===i?'Check':'Train');return [e,l]}).flat(),text(40,69+i*46,'Round '+(i+1),0,'start'),text(560,69+i*46,pct(v),1,'start')]);text(340,22,'Each part is used once for checking',1);const out=text(340,322,'',1);
-  return t=>{R.forEach((r,k)=>r.forEach(e=>set(e,'opacity',ease((t-.4-k*1.2)/.5))));out.textContent=t>6.4?'Mean '+pct(T.mean(S))+' · standard deviation '+pct(T.sd(S)):''}
- }
- if(id===2){
-  const K=T.ks,A=K.map(k=>T.mean(T.folds(k))),b=A.indexOf(Math.max(...A)),X=i=>80+i*48,Y=v=>280-(v-.5)*500;[.5,.6,.7,.8,.9].forEach(v=>{line(70,Y(v),620,Y(v));text(40,Y(v),pct(v))});K.forEach((k,i)=>text(X(i),300,k));text(345,322,'Neighbors k',1);text(345,20,'Mean accuracy over five rounds',1);
-  const P=el('path',{fill:'none',stroke:teal,'stroke-width':3.5}),C=K.map((_,i)=>el('circle',{cx:X(i),cy:Y(A[i]),r:5,fill:teal})),m=el('circle',{cx:X(b),cy:Y(A[b]),r:11,fill:'none',stroke:coral,'stroke-width':3.5}),tx=text(345,344,'',1);const test=T.acc(T.knn(T.all,K[b]),T.te);
-  return t=>{const n=Math.round(cl(t/(D*.55))*(K.length-1));set(P,'d',K.slice(0,n+1).map((_,i)=>(i?'L':'M')+X(i)+' '+Y(A[i])).join(''));C.forEach((e,i)=>set(e,'opacity',i<=n?1:0));set(m,'opacity',t>D*.6?1:0);tx.textContent=t>D*.82?'Choose k = '+K[b]+'. Test once, on 100 new points: '+pct(test):''}
+ if(!id){
+  const K=T.degrees,A=K.map(k=>T.mean(T.folds(k))),B=K.map(T.train),b=A.indexOf(Math.min(...A)),top=Math.min(.5,Math.ceil(Math.max(...A)*10)/10),X=i=>95+i*70,Y=v=>280-Math.min(v,top)/top*210;
+  el('rect',{x:60,y:60,width:X(b)-35-60,height:220,fill:'#f0b429',opacity:.13});el('rect',{x:X(b)-35,y:60,width:70,height:220,fill:teal,opacity:.13});el('rect',{x:X(b)+35,y:60,width:620-X(b)-35,height:220,fill:coral,opacity:.13});
+  text((60+X(b)-35)/2,48,'Underfitting',1);text(X(b),48,'Best',1);text((X(b)+655)/2,48,'Toward overfitting',1);
+  for(let v=0;v<=top+.01;v+=.1){line(60,Y(v),620,Y(v));text(35,Y(v),v.toFixed(1))};K.forEach((k,i)=>text(X(i),298,k));text(345,316,'Polynomial degree',1);
+  el('line',{x1:150,y1:16,x2:180,y2:16,stroke:teal,'stroke-width':4});text(188,16,'Training',0,'start');el('line',{x1:330,y1:16,x2:360,y2:16,stroke:coral,'stroke-width':4,'stroke-dasharray':'6 5'});text(368,16,'Mean of the 5 rounds',0,'start');
+  const P=[B,A].map((_,i)=>el('path',{fill:'none',stroke:i?coral:teal,'stroke-width':3.5,'stroke-dasharray':i?'7 5':'none'})),C=K.map((_,i)=>el('circle',{cx:X(i),cy:Y(A[i]),r:5,fill:coral})),tx=text(345,338,'',1),test=T.mse(T.te,T.fit(K[b],0,T.all));
+  return t=>{const n=Math.round(cl(t/(D*.55))*(K.length-1));[B,A].forEach((V,q)=>set(P[q],'d',K.slice(0,n+1).map((_,i)=>(i?'L':'M')+X(i)+' '+Y(V[i])).join('')));C.forEach((e,i)=>set(e,'opacity',i<=n?1:0));tx.textContent=t>D*.7?'Choose degree '+K[b]+'. Test once, on 100 new points: '+e3(test):''}
  }
  if(!j){
   const R=Array.from({length:100},(_,i)=>shape(i<80?'circle':'rect',i<80?'teal':'coral',i<80?{cx:70+i%20*28,cy:80+Math.floor(i/20)*34,r:9,'stroke-width':1.5}:{x:61+i%20*28,y:71+Math.floor(i/20)*34,width:18,height:18,'stroke-width':1.5}));text(340,34,'100 training examples',1);const out=text(340,275,'',1);text(340,312,'Group A: circles · Group B: squares');
@@ -10025,14 +9998,14 @@ const nextLabel6='Next step <kbd>Enter ↵</kbd>',dropFocus=e=>{if(e?.detail)e.c
 function paintIntro6(n){
  const X=INTRO6[n-1],$$=q=>page.querySelector(q);
  page.className='lesson guidedCourse newCourse integrated6 intro6'+(focus?' focus':'');
- page.innerHTML=`<div class="copy"><div class="over">${n>10?'Part 7 · Model selection and ethics':'Part 6 · Deep learning'} <em>/</em> ${n>=3?108+n:107+n}</div><h1>${X.title}</h1><p class="lead">${X.lead}</p>
+ page.innerHTML=`<div class="copy"><div class="over">${part56(n>=3?n+2:n+1)} <em>/</em> ${num6(n>=3?n+2:n+1)}</div><h1>${X.title}</h1><p class="lead">${X.lead}</p>
 <div class="bioSteps" role="group" aria-label="Animation steps">${X.stages.map((s,k)=>`<button data-stage6="${k}">${k+1} · ${s[0]}</button>`).join('')}</div>
 <div class="remarks6">${X.stages.map(s=>`<div class="example27"><b>${s[2]}</b>${s[3]}<strong>${s[4]}</strong></div>`).join('')}</div>
 <div class="check"><div class="key">${icon('ask')} Question</div><p>${X.q}</p><div class="test85">${X.options.map((o,j)=>`<button data-opt="${j}">${o}</button>`).join('')}<div role="status"></div></div>
 <div class="flex"><button class="link answer6">Reveal answer ${icon('down')}</button><button class="terms" data-go="terms">Glossary</button></div><p class="answerText6" hidden>${X.options[X.answer]} · ${X.feedback}</p></div></div>
 <section id="dl85" class="panel28 part6panel"><div class="labhead"><h2>${X.panel}</h2><div class="flex"><button class="lablink run6"></button>${icButton('reset','reset','Restart the animation (R)')+icButton('focus','full','Enlarge visual (Z)')}</div></div>
 <div id="viz6"><svg viewBox="0 0 760 392" role="img" aria-label="${X.panel}. The remarks beside the animation describe each step."><g transform="scale(1.1176)"></g></svg></div>
-<div class="time6"><i></i></div>${n===2?'<div class="pick26"><button data-scale6="log">Log scale</button><button data-scale6="lin">Linear scale</button><span class="scaleNote6" aria-live="polite"></span></div>':''}<button id="reset26" hidden></button><p class="labnote26">${X.note}</p>${n>10?'<div class="flex"><button class="primary" data-deep-lab="iris">Try it: Iris lab ↗</button><button class="terms" data-deep-lab="project">Engineering projects ↗</button></div>':n>8?'<div class="flex"><button class="primary" data-deep-lab="poly">Try it: polynomial lab ↗</button><button class="terms" data-deep-lab="ann">Neural network studio ↗</button></div>':n===3||n>=6?'<div class="flex"><button class="primary" data-deep-lab="cnn">Open CNN Studio ↗</button>'+(n===3?'<button class="terms" data-deep-lab="lstm">Open LSTM Studio ↗</button>':'')+'</div>':''}</section>`;
+<div class="time6"><i></i></div>${n===2?'<div class="pick26"><button data-scale6="log">Log scale</button><button data-scale6="lin">Linear scale</button><span class="scaleNote6" aria-live="polite"></span></div>':''}<button id="reset26" hidden></button><p class="labnote26">${X.note}</p>${n>11?'<div class="flex"><button class="primary" data-deep-lab="project">Engineering projects ↗</button></div>':n>8?'<div class="flex"><button class="primary" data-deep-lab="poly">Try it: polynomial lab ↗</button><button class="terms" data-deep-lab="ann">Neural network studio ↗</button></div>':n===3||n>=6?'<div class="flex"><button class="primary" data-deep-lab="cnn">Open CNN Studio ↗</button>'+(n===3?'<button class="terms" data-deep-lab="lstm">Open LSTM Studio ↗</button>':'')+'</div>':''}</section>`;
  page.querySelectorAll('[data-deep-lab]').forEach(b=>b.onclick=()=>{returnLesson=part6Index;network.launch(b.dataset.deepLab)});
  const root=$$('#viz6'),g=root.querySelector('g'),make=scenes6(g)[n-1],run=$$('.run6'),bar=$$('.time6 i');
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;let playing=!still,k=0,t=0,prev=0,raf,update,scale='log';
@@ -10049,7 +10022,7 @@ function paintIntro6(n){
  stage(0,playing?0:end(0));if(n===2){setScale('log');page.querySelectorAll('[data-scale6]').forEach(b=>b.onclick=()=>setScale(b.dataset.scale6))}
  sync();
  $$('.answer6').onclick=()=>{const a=$$('.answerText6');a.hidden=!a.hidden;$$('.answer6').textContent=a.hidden?'Reveal answer':'Hide answer'};
- page.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.opt===X.answer;page.querySelectorAll('[data-opt]').forEach(o=>{o.setAttribute('aria-pressed',String(o===b));o.classList.remove('good85')});b.classList.toggle('good85',ok);$$('[role=status]').textContent=ok?'Correct. '+X.feedback:'Try again.';if(ok){done[9+n]=true;save(n>=3?n+2:last)}});
+ page.querySelectorAll('[data-opt]').forEach(b=>b.onclick=()=>{const ok=+b.dataset.opt===X.answer;page.querySelectorAll('[data-opt]').forEach(o=>{o.setAttribute('aria-pressed',String(o===b));o.classList.remove('good85')});b.classList.toggle('good85',ok);$$('[role=status]').textContent=ok?'Correct. '+X.feedback:'Try again.';if(ok){done[n>10?11+n:9+n]=true;save(n>8?last:n>=3?n+2:last)}});
  page.scrollTop=0
 }
 let part6Index=0;
@@ -10057,16 +10030,16 @@ const part6Active=()=>!!part6Index&&!networkOpen&&!isLecture();
 function show(n){
  if(modal.open)modal.close();deckClose();if(networkOpen)network.stop();networkOpen=false;
  set81=null;mode='originals';inLab=false;walk27=null;focus=false;explainIndex=0;returnFrom=0;
- part6Index=Math.max(1,Math.min(16,Number(n)||1));if(part6Index===4)return go(107,'originals');render()
+ part6Index=Math.max(1,Math.min(14,Number(n)||1));if(part6Index===4)return go(107,'originals');render()
 }
 const normalGo=go,normalSelect=selectSlide,normalTurn=turn,normalCmd=cmd,normalCourse=renderCourse28;
 go=function(...args){part6Index=0;return normalGo(...args)};
 selectSlide=function(...args){part6Index=0;return normalSelect(...args)};
 turn=function(d){
  if(part6Active()){
- let j=part6Index+d;
- if(j<1||j>16)return go(j<1?106:108,'originals');
- return show(j)
+ const j=num6(part6Index)+d;
+ if(j<107||j>120)return go(j<107?106:108,'originals');
+ return show(j<111?j-96:j-110)
  }
 
  return normalTurn(d)
@@ -10084,38 +10057,38 @@ cmd=function(a){
 const baseNumber=$('number').onkeydown;
 $('number').onkeydown=function(e){
  if((networkOpen||isLecture())&&e.key==='Enter'){const n=Number(this.value),max=networkOpen?$('progress').children.length:lectureTotal();if(Number.isInteger(n)&&n>=1&&n<=max){if(networkOpen)$('progress').children[n-1].click();else selectSlide(n)}else{this.value=pad(networkOpen?$('progress').querySelectorAll('[style*="100%"]').length:idx);toast('Enter a number from 1 to '+max)}return}
- if(!isLecture()&&!networkOpen&&e.key==='Enter'){let n=Number(this.value);if(Number.isInteger(n)&&n>=1&&n<=137){if(n<107)go(n,'originals');else if(n<123)show(n-106);else go(n-15,'originals')}else{this.value=pad(part6Active()?106+part6Index:no6(orig));toast('Enter a number from 1 to 137')}return}
+ if(!isLecture()&&!networkOpen&&e.key==='Enter'){let n=Number(this.value);if(Number.isInteger(n)&&n>=1&&n<=135){if(n<107)go(n,'originals');else if(n<121)show(n<111?n-96:n-110);else go(n-13,'originals')}else{this.value=pad(part6Active()?num6(part6Index):no6(orig));toast('Enter a number from 1 to 135')}return}
  return baseNumber.call(this,e)
 };
-const blurNumber=$('number').onblur;$('number').onblur=function(e){if(part6Active())this.value=pad(106+part6Index);else if(!isLecture())this.value=pad(no6(orig));else this.value=pad(networkOpen?$('progress').querySelectorAll('[style*="100%"]').length:idx)};
+const blurNumber=$('number').onblur;$('number').onblur=function(e){if(part6Active())this.value=pad(num6(part6Index));else if(!isLecture())this.value=pad(no6(orig));else this.value=pad(networkOpen?$('progress').querySelectorAll('[style*="100%"]').length:idx)};
 renderCourse28=function(){if(part6Active())return paint6(part6Index);return normalCourse.apply(this,arguments)};
-window.part6Outline=()=>titles6.map((t,j)=>[j+1,t,j+1===part6Index]);
+window.part6Outline=()=>titles6.map((t,j)=>[j+1,t,j+1===part6Index]).sort((a,b)=>num6(a[0])-num6(b[0]));
 window.part6Footer=function(){
  if(!part6Active())return false;
  let n=part6Index,title=titles6[n-1];
- $('number').parentElement.hidden=false;$('number').value=pad(106+n);$('total').textContent='137';$('prev').disabled=false;$('next').disabled=false;
+ $('number').parentElement.hidden=false;$('number').value=pad(num6(n));$('total').textContent='135';$('prev').disabled=false;$('next').disabled=false;
  $('next').innerHTML='<span>'+'Next'+'</span>'+icon('right');
  $('ref').innerHTML=icon(focus?'shrink':'full')+'<span>'+(focus?'Show lesson':'Enlarge')+'</span>';
  $('outline').innerHTML=icon('book')+'<span>Outline</span>';
- $('progress').innerHTML=progress6(106+n);
- page.setAttribute('aria-label',(n>12?'Part 7 · ':'Part 6 · Deep learning · ')+title);document.title=title+(n>12?' · Part 7':' · Part 6')+' · ML Studio';
+ $('progress').innerHTML=progress6(num6(n));
+ page.setAttribute('aria-label',part56(n)+' · '+title);document.title=title+(n>10?' · Part 5':' · Part 6')+' · ML Studio';
  setPace();page.classList.add('in');document.activeElement?.blur();
  history.replaceState(null,'','#deep-learning-'+n);return true
 };
 window.openSix=show;
 window.part6Print=()=>titles6.map((t,k)=>k+1).filter(n=>n!==4).map(n=>{
- const part=n>12?'Part 7 · Model selection and ethics':'Part 6 · Deep learning',top=part+' &nbsp; / &nbsp; '+(106+n)+' of 137',m=n>=5?n-2:n-1,X=n===1?null:INTRO6[m-1];
- const g=document.createElementNS('http://www.w3.org/2000/svg','g'),pick=n===1?[2,0]:[m-1,{1:3,3:6,9:2,10:0,11:2,12:1,13:1,14:1}[m]??X.stages.length-1];
- g.setAttribute('transform','scale(1.1176)');scenes6(g)[pick[0]][pick[1]]()(m===11?3.7:X?X.stages[pick[1]][1]:9,'log');
- let fig='<svg viewBox="0 0 760 392">'+g.outerHTML+'</svg>';for(const c of ['clip6','clipFit'])fig=fig.replaceAll(c,c+'_p'+n);
+ const part=part56(n),top=part+' &nbsp; / &nbsp; '+num6(n)+' of 135',m=n>=5?n-2:n-1,X=n===1?null:INTRO6[m-1];
+ const g=document.createElementNS('http://www.w3.org/2000/svg','g'),pick=n===1?[2,0]:[m-1,{1:3,3:6,9:0,10:0,11:2,12:1}[m]??X.stages.length-1];
+ g.setAttribute('transform','scale(1.1176)');scenes6(g)[pick[0]][pick[1]]()(X?X.stages[pick[1]][1]:9,'log');
+ let fig='<svg viewBox="0 0 760 392">'+g.outerHTML+'</svg>';for(const c of ['clip6','clipFit0','clipFit1','clipFit2'])fig=fig.replaceAll(c,c+'_p'+n);
  const L=lessons[0],q=X?X.q:L[5],opts=X?X.options:L[6],a=X?X.answer:L[7],why=X?X.feedback:L[8],body=X?X.stages.map(s=>'<p class="p6"><b>'+s[2]+'.</b> '+(X.stages.length>3?s[3].split(/(?<=[.?]) (?=[A-Z])/).slice(0,X.stages.length>4?1:2).join(' '):s[3])+'</p>').join(''):'<p class="p6">'+L[4]+'</p>';
- return [top,'<div class="pBody"><div class="pCopy"><div class="pLabel">'+part+' &nbsp; / &nbsp; '+(106+n)+'</div><h1>'+(X?X.title:'From a neuron to a network')+'</h1><p>'+(X?X.lead:L[3])+'</p>'+body+'<div class="pQuestion"><b>Question</b><p>'+q+'<br>'+opts.map((o,i)=>'ABC'[i]+'. '+o).join(' &nbsp; ')+'</p></div></div><div class="pVisual"><h3>'+(X?X.panel+' · '+X.stages[pick[1]][0]:'A small neural network')+'</h3><div class="pGraph p6g">'+fig+'</div></div></div><div class="pAnswer"><b>Answer</b><span>'+opts[a]+'. '+why+'</span></div>','lesson'+(106+n)]});
+ return [top,'<div class="pBody"><div class="pCopy"><div class="pLabel">'+part+' &nbsp; / &nbsp; '+num6(n)+'</div><h1>'+(X?X.title:'From a neuron to a network')+'</h1><p>'+(X?X.lead:L[3])+'</p>'+body+'<div class="pQuestion"><b>Question</b><p>'+q+'<br>'+opts.map((o,i)=>'ABC'[i]+'. '+o).join(' &nbsp; ')+'</p></div></div><div class="pVisual"><h3>'+(X?X.panel+' · '+X.stages[pick[1]][0]:'A small neural network')+'</h3><div class="pGraph p6g">'+fig+'</div></div></div><div class="pAnswer"><b>Answer</b><span>'+opts[a]+'. '+why+'</span></div>','lesson'+num6(n)]});
 function paint6(n){
 if(n>=2)return paintIntro6(n>=5?n-2:n-1);
 const dialog=page;
 i=Math.max(0,Math.min(9,n-1));
 let [title,a,b,intro,why,q,options,answer,feedback]=lessons[i];
-const resume=i===0&&last>1&&last<=16?last:0;if(!resume)save();
+const resume=i===0&&last>1&&last<=10?last:0;if(!resume)save();
 const [unit,min,max,initial,step]=[['Threshold',0,2,1,.1],['Hidden layers',1,2,1,1],['Bias',-.1,.2,.01,.01],['Forward pass',1,4,1,1],['Weight pair',0,2,1,1],['Score z',-6,6,0,.1],['Dense layer',1,3,1,1],['Updates',1,100,20,1],['Error',-4,4,3,.1],['Gradient',-3,3,2,.1]][i];
 value=settings26[i]?.value??initial;
 const notes=['Train a small network on XOR and inspect its decision boundary.','Train this architecture on XOR. The lab uses two inputs and a sigmoid output.','The lab uses these three products and your bias. Open Python to verify the calculation.','The lab starts at the selected step with the same inputs, weights and bias.','The lab receives the selected weights, inputs and bias.','Choose a hidden activation to try on XOR. The graph compares all three at the same score.','Use the Keras lab to explore a smaller model. Run the MNIST script below in Python with TensorFlow.','Select a method to train on XOR. The lab’s Momentum option uses standard momentum. The chart uses Nesterov.','Train a regression model with MSE. Compare its residuals with the losses above.','Train with Adam at a learning rate of 0.001. The AdamW and Nadam alternatives are discussed here.'][i];
@@ -10123,7 +10096,7 @@ let choices=i===5?['relu','tanh','sigmoid']:i===7?['SGD','Momentum','RMSprop']:[
 let $=q=>dialog.querySelector(q);
 page.className='lesson guidedCourse newCourse integrated6'+(focus?' focus':'');
 const first=i===0;
-dialog.innerHTML=`<div class="copy"><div class="over">Part 6 · Deep learning <em>/</em> ${pad(106+n)}</div><h1>${first?'From a neuron to a network':title}</h1>
+dialog.innerHTML=`<div class="copy"><div class="over">Part 6 · Deep learning <em>/</em> ${pad(num6(n))}</div><h1>${first?'From a neuron to a network':title}</h1>
 <p class="lead">${first?'A biological neuron receives signals, combines them and may send an impulse to other cells. How does this inspire an artificial neuron?':intro}</p>
 ${first?'<div id="bioText6"></div><div class="flex"><button class="terms compare6">Compare ML, DL &amp; LLMs</button></div>':`<div class="example27">${why}</div>
 <div class="check"><div class="key">${icon('ask')} Question</div><p>${q}</p>
@@ -10131,7 +10104,7 @@ ${first?'<div id="bioText6"></div><div class="flex"><button class="terms compare
 <div class="flex"><button class="teach explain6">${icon('book')} Explain</button><button class="link answer6">Reveal answer ${icon('down')}</button><button class="terms" data-go="terms">Glossary</button></div>
 <p class="answerText6" hidden>${options[answer]} · ${feedback}</p></div>
 ${i===6?'<details><summary>View MNIST code · Python</summary><pre class="mlPython" id="mnist26"></pre><button id="download26">Download Python</button></details>':''}`}
-${resume?'<button class="terms" id="continuePart6">Resume lesson '+(106+slot6(resume))+' →</button>':''}</div>
+${resume?'<button class="terms" id="continuePart6">Resume lesson '+num6(slot6(resume))+' →</button>':''}</div>
 <section id="dl85" class="panel28 part6panel">
 ${first?'<section id="bioLab"></section>':`<div class="labhead"><h2>${unit}</h2><div class="flex"><button class="lablink lab85" title="Open ${[2,3,4].includes(i)?'forward pass':i===6?'Keras':'neural network'} lab">${icon('flask')}Lab</button>${icButton('reset','reset','Restore the example (R)')+icButton('focus','full','Enlarge visual (Z)')}</div></div>
 <div id="viz26" aria-live="polite"></div>
@@ -10242,13 +10215,13 @@ page.scrollTop=0
 }
 dialog.oncancel=e=>{e.preventDefault();leave()};
 document.addEventListener('click',e=>{let b=e.target.closest('[data-dl]');if(b){e.preventDefault();e.stopImmediatePropagation();document.querySelector('#engRoom[open]')?.close();document.dispatchEvent(new Event('dl85open'));show(b.dataset.dl==='resume'?1:b.dataset.dl)}},true);
-function route(h){let m=h.match(/^#deep-learning(?:-([1-9]|1[0-6]))?$/);if(m)show(m[1]||1);else if(h==='#deep-learning-compare')before86();else if(dialog.open)dialog.close()}
+function route(h){let m=h.match(/^#deep-learning(?:-([1-9]|1[0-4]))?$/);if(m)show(m[1]||1);else if(h==='#deep-learning-compare')before86();else if(dialog.open)dialog.close()}
 window.addEventListener('hashchange',e=>route(new URL(e.newURL).hash));
 let initial=window.__hubHash||location.hash;if(initial.startsWith('#deep-learning'))setTimeout(()=>route(initial),0);
 new MutationObserver(()=>{progress85();if(!returnLesson)return;
 let bar=page.querySelector('.nbar');if(!bar){returnLesson=0;return}
 if(bar.querySelector('.backAnn26'))return;
-let btn=document.createElement('button');btn.className='backAnn26';btn.textContent='← Part '+(returnLesson>12?7:6)+' · Lesson '+(106+returnLesson);
+let btn=document.createElement('button');btn.className='backAnn26';btn.textContent='← Part '+(returnLesson>10?5:6)+' · Lesson '+num6(returnLesson);
 btn.onclick=e=>{e.stopPropagation();let n=returnLesson;returnLesson=0;network.close();if(!part6Active())show(n)};bar.prepend(btn)
 }).observe(page,{childList:true});progress85();
 })();
@@ -10303,7 +10276,7 @@ window.__v42={S,TRY,PARTS,openDeck:deckOpenAt,prGen,prOk,PRT,chTargets:k=>CH.ite
 #page details.v82try{display:block;margin:.2rem 0}#page .cq:not(.done)+details.v82try:not([open]){display:none}#page details.v82try summary{cursor:pointer;font-size:14px;padding:.2rem 0}
 @media(max-width:760px){#page .cq button{min-height:42px;font-size:15px}}
 #page .v42kt span{font-size:12.5px}
-#tiles .topic81:nth-of-type(7){grid-column:1/-1}#tiles .topic81:nth-of-type(7) .thumb81{flex-basis:8.6rem}
+
 .paper .p6{font-size:.9em!important;margin-top:.45em}.paper .p6 b{color:#00695f}.paper .p6g svg{height:auto;max-height:380px}
 </style>
 <script id="deduceLab">
@@ -10498,7 +10471,7 @@ const deduction=(()=>{
   q:'How many species can a tree of depth 1 predict?',o:['1','2','3'],a:1,
   run:once('i1',()=>trVa([['Depth 1',1],['Depth 2',2],['Depth 4',4],['Depth 10',10]],v=>{const m=project('iris',{depth:v})[3];return [m.tr,m.va]},'Tree',pc)),
   d:'Depth 10 gives the same scores as depth 4. Why?',p:['The groups are already pure or too small to split','The tree refuses depth 10','The seed is wrong'],b:0,
-  w:'One question gives two answers, so depth 1 always misses a species. Later splits stop when a group is pure or too small. The maximum depth is a limit, not a target. Scores are macro F1.',six:14},
+  w:'One question gives two answers, so depth 1 always misses a species. Later splits stop when a group is pure or too small. The maximum depth is a limit, not a target. Scores are macro F1.',six:11},
  {t:'Strong L2 penalty',s:'Softmax regression on Iris. Only the L2 penalty changes.',
   q:'What does an L2 penalty of 1 do?',o:['Validation F1 rises','Training and validation F1 both fall','Only training F1 falls'],a:1,
   run:once('i2',()=>trVa([['L2 = 0.0001',.0001],['L2 = 0.01',.01],['L2 = 1',1]],v=>{const m=project('iris',{alpha:v})[1];return [m.tr,m.va]},'Penalty',pc)),
@@ -10509,12 +10482,12 @@ const deduction=(()=>{
   q:'With k = 1, what is the training error?',o:['Zero','The same as the validation error','The highest of all'],a:0,
   run:once('j1',()=>trVa([['k = 1',1],['k = 5',5],['k = 15',15],['k = 25',25]],v=>{const m=project('project',{k:v})[2];return [m.tr,m.va]},'Neighbors')),
   d:'Is k = 1 the best model?',p:['Yes, it makes no error','No, its validation error is the highest','We need more neighbors than rows'],b:1,
-  w:'With k = 1, each training building is its own nearest neighbor, so its error is zero by construction. The validation error is the useful one.',six:13},
+  w:'With k = 1, each training building is its own nearest neighbor, so its error is zero by construction. The validation error is the useful one.',six:11},
  {t:'Is a gap always bad?',s:'Building energy, regression tree. Only the depth changes. Scores are RMSE in kWh.',
   q:'From depth 4 to depth 10, the gap between training and validation grows. What about the validation error?',o:['It must rise','It still falls','It becomes zero'],a:1,
   run:once('j2',()=>trVa([['Depth 1',1],['Depth 4',4],['Depth 10',10]],v=>{const m=project('project',{depth:v})[3];return [m.tr,m.va]},'Tree')),
   d:'Which tree do you choose?',p:['Depth 1, the smallest gap','Depth 4, a compromise','Depth 10, the lowest validation error'],b:2,
-  w:'A larger gap is a signal, not a verdict. The model is chosen on the validation error. Then compare it with the other models in the lab before opening the test set.',six:14}]
+  w:'A larger gap is a signal, not a verdict. The model is chosen on the validation error. Then compare it with the other models in the lab before opening the test set.',six:13}]
  };
  const KEY='mlstudio-deduce-v1',LOG='mlstudio-deduce-log-v1';let done={},log={},box,key,at,st;const keepLog=()=>{try{profile26.store.setItem(LOG,JSON.stringify(log))}catch{}};try{log=JSON.parse(profile26.store.getItem(LOG))||{}}catch{}
  try{done=JSON.parse(profile26.store.getItem(KEY))||{}}catch{}
@@ -10544,7 +10517,7 @@ const deduction=(()=>{
 <section><h3><i>1</i> Predict</h3><p>${h(e.q)}</p>${opts(e.o,'pred',st.pred,st.ran?e.a:null)}${st.ran?`<p class="ddNote${st.pred===e.a?' good':''}">${st.pred===e.a?'Your prediction matches the result.':'The result is different: '+h(e.o[e.a])+'. Look at the evidence.'}</p>`:`<button class="primary" data-dd="run" ${st.pred==null?'disabled':''}>${icon('play')}${st.busy?'Running…':'Run the experiment'}</button>`}</section>
 ${r?`<section><h3><i>2</i> Observe</h3><div class="ddEv ${r.lines||r.bars?'':'one'}"><div class="ddTable"><table><tr>${r.cols.map(c=>`<th>${h(c)}</th>`).join('')}</tr>${r.rows.map(a=>`<tr>${a.map(v=>`<td>${h(String(v))}</td>`).join('')}</tr>`).join('')}</table></div>${chart(r)}</div>${r.note?`<p class="ddNote">${h(r.note)}</p>`:''}</section>
 <section><h3><i>3</i> Deduce</h3><p>${h(e.d)}</p>${opts(e.p,'ded',st.ded,st.ded==null?null:e.b)}<div role="status">${st.ded==null?'':st.ded===e.b?`<p class="ddWhy"><b>Correct.</b> ${h(e.w)}</p>`:'<p class="ddNote">Not yet. Read the table again, then try another answer.</p>'}</div>
-${st.ded===e.b?`<div class="ddEnd">${e.six?`<button data-dd="six" data-v="${e.six}">${icon('book')}Open lesson ${106+e.six}</button>`:e.go?`<button data-dd="lesson" data-v="${e.go}">${icon('book')}Open lesson ${no6(e.go)}</button>`:''}<button class="primary" data-dd="${at+1<n?'go':'close'}" data-v="${at+1}">${at+1<n?'Next question':'Back to the lab'}${icon('right')}</button></div>`:''}</section>`:''}</div>`;
+${st.ded===e.b?`<div class="ddEnd">${e.six?`<button data-dd="six" data-v="${e.six}">${icon('book')}Open lesson ${num6(e.six)}</button>`:e.go?`<button data-dd="lesson" data-v="${e.go}">${icon('book')}Open lesson ${no6(e.go)}</button>`:''}<button class="primary" data-dd="${at+1<n?'go':'close'}" data-v="${at+1}">${at+1<n?'Next question':'Back to the lab'}${icon('right')}</button></div>`:''}</section>`:''}</div>`;
   if(focus)box.querySelector(focus)?.focus()
  }
  function go(i){at=i;st={};draw();box.scrollTop=0}
